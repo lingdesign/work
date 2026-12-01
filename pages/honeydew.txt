@@ -1,0 +1,20 @@
+# Honeydew · Senior Product Designer · teledermatology (licensed dermatologists, treatments, ongoing support)
+# The post asks for: end-to-end ownership from problem framing to final specs, a design system that scales,
+# leading design reviews, startup experience creating structure from scratch, AI-assisted tools,
+# lightweight research and usability testing, healthcare and e-commerce, accessible care, best outcome.
+# Healthcare is a plus here, so "patients" is fine on this page.
+
+headline: Designing care people trust,
+headline2: from first visit to lasting results.
+
+hello: Hi, I'm Ling. I design healthcare products end to end, from framing the problem with patients to the flows, prototypes and specs that ship.
+
+order: monument, goals, provider
+
+lines:
+- Redesigned onboarding and its payment page: 25% more insured users reached a first visit.
+- Tested a clearer treatment choice at checkout after support flagged it, fail rate from 33% to 0%.
+- Designed patients' daily habits around their emotional connection with their dietitian.
+- Built a patient research practice from zero, insights that shaped acquisition and retention.
+- Led 4 designers and an engineer to build a security company's first design system.
+- Prototyped license management for providers live with an engineer, shipped in a day.

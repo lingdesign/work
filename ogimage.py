@@ -52,6 +52,12 @@ def render(jobs):
         if old not in keep: old.unlink()
 
 
+def keep(s):
+    """Words joined by a non-breaking space stay on one line; a nowrap span, since Idealist draws that space too wide."""
+    import re
+    return re.sub(r"(\S+(?:\u00a0\S+)+)", lambda m: '<span style="white-space:nowrap">' + m.group(1).replace("\u00a0", " ") + "</span>", s)
+
+
 async def _render(jobs):
     from playwright.async_api import async_playwright
     idealist = (HERE / "idealist.css").read_text()
@@ -60,7 +66,7 @@ async def _render(jobs):
         page = await browser.new_page(viewport={"width": 2400, "height": 1260})
         for out, title in jobs:
             tmp = HERE / "_render.html"
-            tmp.write_text(PAGE.format(idealist=idealist, width=PHONE_LEFT - GAP - 128, title=html.escape(title, quote=False).replace("\u00a0", " ")))
+            tmp.write_text(PAGE.format(idealist=idealist, width=PHONE_LEFT - GAP - 128, title=keep(html.escape(title, quote=False))))
             await page.goto(tmp.as_uri())
             fs = await page.evaluate(FIT)
             if not fs:
