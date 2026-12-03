@@ -5,6 +5,10 @@ NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 
 # /work landing page
 WORK_EDITS = [
+  # the rotating line pauses only while a mouse rests on the sentence itself: the line's row spans the whole hero,
+  # and on a phone a tap or scroll over it fired pointerenter with no pointerleave, so it stopped for good
+  ("sides.addEventListener('pointerenter', () => { held = true; restart(); }); sides.addEventListener('pointerleave', () => { held = false; restart(); });",
+   "const hold = sides.querySelector('.sides-list'); hold.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; held = true; restart(); }); hold.addEventListener('pointerleave', () => { held = false; restart(); });"),
   # meta
   ('<meta name="description" content="Ling-Hsuan Wang, product designer in New York. Selected work.">',
    '<meta name="description" content="Ling-Hsuan Wang, senior product designer in New York. Consumer apps and expert tools. Selected work.">'),

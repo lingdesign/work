@@ -1059,7 +1059,7 @@ html.gal-open{overflow:hidden}
     title.addEventListener('animationend', () => { title.classList.remove('entering'); queueBackdrop(60, false); }, {once:true});   // the sculpture's glass reads the settled title
     items[0].addEventListener('animationend', () => sides.classList.remove('entering'), {once:true});
     requestAnimationFrame(() => requestAnimationFrame(() => sides.classList.remove('settling')));
-    sides.addEventListener('pointerenter', () => { held = true; restart(); }); sides.addEventListener('pointerleave', () => { held = false; restart(); });
+    const hold = sides.querySelector('.sides-list'); hold.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; held = true; restart(); }); hold.addEventListener('pointerleave', () => { held = false; restart(); });
     if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { seen = en.isIntersecting; restart(); }, {threshold:.4}).observe(sides);
     else { seen = true; restart(); }
     queueBackdrop(1200);
