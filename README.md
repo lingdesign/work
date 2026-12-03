@@ -73,6 +73,7 @@ longer finds its text on the main site.
 | /work/doordash | Staff Product Designer, Support | | |
 | /work/etsy | Staff Product Designer, Buyer | | |
 | /work/honeydew | Senior Product Designer | | |
+| /work/liftoff | Senior Product Designer | | |
 
 When a role closes for good, keep its page a few months (recruiters reopen links), then delete its
 `pages/` file and add a redirect to /work.

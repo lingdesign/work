@@ -1,0 +1,19 @@
+# Liftoff · Senior Product Designer · AI hiring and networking through people you trust (warm intros)
+# What they care about: trust ("through people you trust"), every side of the network (hiring teams, connectors,
+# candidates), signal over noise, AI + human insight, incentives that reward real value, sign-up inside a shared
+# workflow, a network that compounds. Early stage, so building from zero matters.
+
+headline: Designing products people trust,
+headline2: for every side of the network.
+
+hello: Hi, I'm Ling. I design products for both sides of a relationship, from onboarding that earns trust to notifications that cut through the noise.
+
+order: goals, provider, monument
+
+lines:
+- Redesigned onboarding for a recovery treatment service, signup-to-paid from 26.7% to 56%.
+- Prototyped AI goal writing, a dietitian confirms before anything is sent.
+- Replaced a goals prize draw with goals from patients' dietitians and progress they can see.
+- Used data to show one requested to-do would pile up 36 at once, then redefined it.
+- Built a research practice from zero, insights any team can ask AI about.
+- Built the provider appointment redesign in Claude Code and merged it to production myself.
