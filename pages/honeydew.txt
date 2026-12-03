@@ -9,7 +9,7 @@ headline2: from first visit to lasting results.
 
 hello: Hi, I'm Ling. I design healthcare products end to end, from framing the problem with patients to the flows, prototypes and specs that ship.
 
-order: monument, goals, provider
+order: goals, monument, provider
 
 lines:
 - Redesigned onboarding and its payment page: 25% more insured users reached a first visit.
