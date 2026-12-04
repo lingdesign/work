@@ -1034,7 +1034,7 @@ html.gal-open{overflow:hidden}
         <div class="cs-body"><p>Just before this screen, a patient has named what they’ve been struggling with: emotional eating, gut health, an eating disorder, or the moment they finally decided to work on their weight. From my research, I knew many had already tried a lot that didn’t work. So we designed the wait for that moment: calm, and building confidence, with “One small step today. A healthier you over time.” The next screen gives them small steps they can start right away.</p><p>Putting the goals together takes a moment, so we made the wait part of the message. I directed the animation with our Rive motion contractor Akash, and my design colleague Tori turned my direction into a storyboard spec. I then worked with our mobile engineers to build it into our onboarding.</p></div>
       </div>
       <figure class="cs-fig"><div class="cs-before cs-lilac" role="group" aria-label="The loading animation in the app, with what the engineer who built it said"><div class="cb-phones"><span class="phone"><video class="onboard" src="https://lingdesign.github.io/assets/goals/onboarding.mp4" poster="https://lingdesign.github.io/assets/goals/onboarding-poster.webp" muted loop playsinline autoplay preload="auto"></video></span></div><figure class="cs-qcard bubble"><svg class="q-tail" viewBox="0 0 38 57" aria-hidden="true" focusable="false"><path d="M38 0 H37 C37 17.16 19.6 28.78 3.8 22.22 L2.02 21.48 C0.88 21 0.06 22.6 1.11 23.25 L27.54 39.63 C33.43 43.28 37 49.71 37 56.63 V57 H38 Z"/></svg><svg class="q-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><filter id="ink" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="0.55" xChannelSelector="R" yChannelSelector="G" result="edge"/><feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.8 2.6" result="speck"/><feComposite in="edge" in2="speck" operator="in"/></filter></defs><g filter="url(#ink)" fill="currentColor" stroke="none"><circle cx="24" cy="48" r="10"/><path d="M14.1 46.6 C14.4 33 20 24.4 31.2 19.6 L32.6 22.4 C25.4 26.4 21.6 32 21.4 40 Z"/><circle cx="54" cy="48" r="10"/><path d="M44.1 46.6 C44.4 33 50 24.4 61.2 19.6 L62.6 22.4 C55.4 26.4 51.6 32 51.4 40 Z"/></g></svg><blockquote><p>This is my favorite screen in our app.</p></blockquote><figcaption>Caleb<i class="dot"></i>Mobile engineer, on this screen he built</figcaption></figure></div><div class="cs-plain"><img style="--lq:url(data:image/webp;base64,UklGRpoAAABXRUJQVlA4WAoAAAAQAAAAEwAAAwAAQUxQSCIAAAABH6CQbQTI33Ieu0cjIuJHGGQbqfcndv5cDxHR/wgdzgsdVlA4IFIAAABwAwCdASoUAAQAPu1qrU8ppiQiMAgBMB2JYwAAW4zjuybGCCAA+wX+4n0igxLbm0joF2D4eHDg8bYmuOi58ZQQbfDXyJ88y1M6R4J4whFYoAAA)" class="lq" src="https://lingdesign.github.io/assets/goals/motion-storyboard.webp" alt="The storyboard, in two stages: the line draws in over 800 milliseconds, then a looping state for slow connections." width="3577" height="720" loading="lazy" decoding="async"></div><figcaption>The loading animation, and the storyboard behind it.</figcaption></figure>
-    <figure class="cs-fig mo-fig"><div class="mo-strip" tabindex="0" role="group" aria-label="How I directed the animation: light and dark, then three rounds of feedback"><figure class="mo-card"><div class="mo-imgs"><img src="spec-light.webp" alt="" loading="lazy" decoding="async"><img src="spec-dark.webp" alt="" loading="lazy" decoding="async"></div><figcaption><span class="mo-kick">Light and dark</span>Specced on our color tokens, so one animation works in both.</figcaption></figure><figure class="mo-card"><div class="mo-imgs"><img src="r1.webp" alt="" loading="lazy" decoding="async"></div><figcaption><span class="mo-kick">Feedback 1 of 3</span>Slow the draw-in so the words can fade in with it, let each dot land with a little life, and soften the line’s sharp front edge.</figcaption></figure><figure class="mo-card"><div class="mo-imgs"><img src="r2.webp" alt="" loading="lazy" decoding="async"></div><figcaption><span class="mo-kick">Feedback 2 of 3</span>Keep the gap between the line and the fill even all the way along.</figcaption></figure><figure class="mo-card"><div class="mo-imgs"><img src="r3-dark.webp" alt="" loading="lazy" decoding="async"><img src="r3-loop.webp" alt="" loading="lazy" decoding="async"></div><figcaption><span class="mo-kick">Feedback 3 of 3</span>Soften the straight seam in dark mode’s gradient, and hide the circle moving through the loop.</figcaption></figure></div><figcaption>How I directed it: three rounds of feedback with Akash, from first cut to ship. Scroll sideways to follow it.</figcaption></figure>
+    <figure class="cs-fig ms-fig"><div class="ms-stage"><div class="ms-panel" id="ms-0" role="tabpanel" aria-labelledby="ms-t0"><p class="ms-title">Specced on our color tokens, so one animation works in both</p><div class="ms-frame"><img src="lightdark.webp" alt="" loading="eager" decoding="async"></div></div><div class="ms-panel" id="ms-1" role="tabpanel" aria-labelledby="ms-t1" hidden><p class="ms-title">Slow the draw-in, let each dot land with a little life, and soften the line’s front edge</p><div class="ms-frame"><img src="fb1.webp" alt="" loading="lazy" decoding="async"></div></div><div class="ms-panel" id="ms-2" role="tabpanel" aria-labelledby="ms-t2" hidden><p class="ms-title">Keep the gap between the line and the fill even all the way along</p><div class="ms-frame"><img src="fb2.webp" alt="" loading="lazy" decoding="async"></div></div><div class="ms-panel" id="ms-3" role="tabpanel" aria-labelledby="ms-t3" hidden><p class="ms-title">Hide the seam in dark mode’s gradient and the circle visible in the loop</p><div class="ms-frame"><img src="fb3.webp" alt="" loading="lazy" decoding="async"></div></div><div class="ms-tabs" role="tablist" aria-label="How I directed the animation"><button type="button" role="tab" id="ms-t0" aria-controls="ms-0" aria-selected="true">Light and dark</button><button type="button" role="tab" id="ms-t1" aria-controls="ms-1" aria-selected="false" tabindex="-1">Feedback 1</button><button type="button" role="tab" id="ms-t2" aria-controls="ms-2" aria-selected="false" tabindex="-1">Feedback 2</button><button type="button" role="tab" id="ms-t3" aria-controls="ms-3" aria-selected="false" tabindex="-1">Feedback 3</button></div></div><figcaption>How I directed it with Akash: the spec for light and dark, then three rounds of feedback, from first cut to ship.</figcaption></figure>
     </section>
     <section class="cs-sec grid" aria-labelledby="s6">
       <p class="cs-kicker">06<i class="dot"></i>Building it</p>
@@ -1048,10 +1048,10 @@ html.gal-open{overflow:hidden}
       <p class="cs-kicker">07<i class="dot"></i>Outcome</p>
       <div class="cs-text">
         <h2 id="s7">Patients now practice their dietitian’s goals, and dietitians can see how it’s going</h2>
-        <div class="cs-body"><p>Patients used to chase a prize draw. Now they practice the goals their dietitian set in the appointment, and track their progress over time.</p><p>Dietitians see that progress since the last appointment, so they know how a patient is doing and can adjust the plan together. Goals that count for something, and goals a dietitian manages with the patient: a stronger care relationship between appointments.</p></div>
+        <div class="cs-body"><p>Patients used to chase a prize draw. Now they practice the goals their dietitian set in the appointment, and track their progress over time.</p><p>Dietitians see that progress since the last appointment, so they know how a patient is doing and can adjust the plan together. Goals that count for something, and goals a dietitian manages with the patient: a stronger care relationship between appointments.</p><p>After launch, the redesign was shared at the company meeting as the shift from gamification to care. The team now builds around appointments, with more tracking and richer post-appointment summaries.</p></div>
       </div>
       <figure class="cs-fig"><div class="cs-before cs-lilac" role="group" aria-label="Progress since the last appointment: the patient’s goals screen, beside the dietitian’s goals tab with progress for each goal they assigned"><div class="cb-phones"><span class="phone"><img style="--lq:url(data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACwBACdASoUACkAPu1mrk2ppaSiKqwBMB2JZwDRRBZuvQmDb52xwAFAFNhPrucAAP7x9fVNsxSrV7tp8pxfHv2XgK0UwHCw4JfJLvte+/wmXTpyj9eKmU0M+rGn0kpUEgdKX0P1OXHGuS7tTf+a7g7/1lgegydOedB7zMgSahabrwAA)" class="lq" src="https://lingdesign.github.io/assets/goals/my-goals.webp" alt="" width="464" height="950" loading="lazy" decoding="async"></span></div><div class="cb-web"><video class="onboard" src="https://lingdesign.github.io/assets/goals/rd-progress.mp4" poster="https://lingdesign.github.io/assets/goals/rd-progress-poster.webp" width="1200" height="1050" muted loop playsinline autoplay preload="auto"></video></div></div><figcaption>Progress since the last appointment, on the patient’s phone and in the dietitian’s portal.</figcaption></figure>
-    <figure class="cs-fig oc-fig"><div class="oc-grid"><div class="oc-col"><p class="oc-kick">Patients</p><figure class="oc-quote"><blockquote><p>“I’m already looking forward to my next session and will focus on a few small changes until then.”</p></blockquote><figcaption>★★★★★<i class="dot"></i>App Store review, July</figcaption></figure><figure class="oc-quote"><blockquote><p>“We set up goals for me to work on for the week. Look forward to my next visit.”</p></blockquote><figcaption>★★★★★<i class="dot"></i>App Store review, July</figcaption></figure></div><div class="oc-col"><p class="oc-kick">Product</p><div class="oc-shot"><img src="profile.webp" alt="The patient profile, with appointments and healthy days in the same card pattern as goal progress" loading="lazy" decoding="async"></div><p class="oc-note">The goal progress pattern now carries to the patient profile.</p></div><div class="oc-col"><p class="oc-kick">Company</p><p class="oc-big">Shared at the company meeting as the shift from gamification to care.</p><p class="oc-note">The team now builds around appointments: more tracking, and richer post-appointment summaries.</p></div></div><figcaption>What changed after launch: for patients, in the product, and at the company.</figcaption></figure>
+    <figure class="cs-fig oc-fig"><div class="oc-stage"><div class="oc-reviews"><figure class="ocr"><div class="ocr-top"><span class="ocr-stars" aria-label="5 stars">★★★★★</span><img class="ocr-store" src="appstore.png" alt="App Store"></div><blockquote><p>“I’m already looking forward to my next session and will focus on a few small changes until then.”</p></blockquote><figcaption>Rebecca HV~NY<i class="dot"></i>Jul 30</figcaption></figure><figure class="ocr"><div class="ocr-top"><span class="ocr-stars" aria-label="5 stars">★★★★★</span><img class="ocr-store" src="appstore.png" alt="App Store"></div><blockquote><p>“We set up goals for me to work on for the week. Look forward to my next visit.”</p></blockquote><figcaption>MsBostonD<i class="dot"></i>Jul 18</figcaption></figure><figure class="ocr"><div class="ocr-top"><span class="ocr-stars" aria-label="5 stars">★★★★★</span><img class="ocr-store" src="googleplay.png" alt="Google Play"></div><blockquote><p>“…helps me capitalize on my wins while giving me realistic goals to help through my challenges.”</p></blockquote><figcaption>Briana F.<i class="dot"></i>Nov 7</figcaption></figure></div><figure class="oc-phone"><span class="phone ph-own"><img src="profile-full.webp" alt="The patient profile, with appointments and healthy days in the goal progress card pattern" loading="lazy" decoding="async"></span><figcaption>Same pattern, on the profile</figcaption></figure></div><figcaption>What patients wrote after launch, and the goal progress pattern carried to the profile.</figcaption></figure>
     </section>
     <section class="cs-live grid" id="get-app" aria-label="Get the app">
       <div class="cs-live-card">
@@ -1370,21 +1370,52 @@ html.gal-open{overflow:hidden}
 </script>
 </body>
 </html><style>
-.cs-sec .cs-fig.mo-fig,.cs-sec .cs-fig.oc-fig{grid-row:4!important;margin-top:var(--s-6)}
-.mo-strip{display:flex;gap:var(--s-5);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding-bottom:var(--s-3)}
-.mo-card{flex:none;margin:0;display:flex;flex-direction:column;gap:var(--s-3)}
-.mo-imgs{display:flex;gap:var(--s-2);background:#E7E4FA;border-radius:var(--radius);padding:var(--s-4)}
-.mo-imgs img{display:block;height:clamp(180px, 24vw, 300px);width:auto;border-radius:10px}
-.mo-card figcaption{color:var(--ink-2);font-size:var(--fs-small);line-height:1.5;max-width:30ch}
-.mo-kick,.oc-kick{display:block;margin:0 0 4px;text-transform:uppercase;letter-spacing:.08em;font-size:var(--fs-label);color:var(--ink)}
-.oc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5)}
-.oc-col{display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-5);border-radius:var(--radius);background:#E7E4FA;color:#17151F}
-.oc-col .oc-kick{color:#17151F}
-.oc-quote{margin:0;padding:var(--s-4);border-radius:20px;background:#fff}
-.oc-quote blockquote{margin:0}.oc-quote p{margin:0;font-size:var(--fs-body);line-height:1.45}
-.oc-quote figcaption{margin-top:var(--s-2);font-size:var(--fs-label);color:#5D5970;letter-spacing:.04em}
-.oc-shot img{display:block;width:min(100%, 240px);margin:0 auto;border-radius:24px;box-shadow:0 0 0 1px rgba(23,21,31,.06),0 6px 16px rgba(104,92,214,.08)}
-.oc-big{margin:0;font-size:var(--fs-lead);line-height:1.35}
-.oc-note{margin:0;font-size:var(--fs-small);line-height:1.5;color:#5D5970}
-@media (max-width:820px){.oc-grid{grid-template-columns:minmax(0,1fr)}}
+.cs-sec .cs-fig.ms-fig,.cs-sec .cs-fig.oc-fig{grid-row:4!important;margin-top:var(--s-7)}
+.ms-stage,.oc-stage{position:relative;border-radius:var(--radius);background:#E7E4FA url(https://lingdesign.github.io/assets/goals/cover-bg.webp) center / cover no-repeat;color:#17151F}
+.ms-stage{padding:var(--s-8) var(--s-7) var(--s-6);display:flex;flex-direction:column;align-items:center;gap:var(--s-6)}
+.ms-panel{width:100%;display:flex;flex-direction:column;align-items:center;gap:var(--s-6)}
+.ms-panel[hidden]{display:none}
+.ms-title{margin:0;max-width:24em;text-align:center;font-family:var(--display);font-size:var(--fs-lead);line-height:1.3;text-wrap:balance}
+.ms-frame{width:100%;max-width:880px;padding:10px;border-radius:22px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 10px 40px rgba(104,92,214,.14)}
+.ms-frame img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;border-radius:14px;background:#fff}
+.ms-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s-2)}
+.ms-tabs button{font:inherit;font-size:var(--fs-small);padding:8px 18px;border-radius:999px;border:0;cursor:pointer;color:#17151F;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(23,21,31,.08);transition:background .3s ease,color .3s ease}
+.ms-tabs button[aria-selected="true"]{background:#4A4FC8;color:#fff;box-shadow:none}
+.ms-tabs button:focus-visible{outline:2px solid #4A4FC8;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.ms-panel:not([hidden]){animation:ms-in .6s cubic-bezier(.2,.7,.2,1)}}
+@keyframes ms-in{from{opacity:0;transform:translateY(8px)}}
+.oc-stage{padding:var(--s-8) var(--s-7);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:var(--s-8);align-items:center}
+.oc-reviews{display:flex;flex-direction:column;gap:var(--s-5)}
+.ocr{margin:0;padding:var(--s-5) var(--s-6);border-radius:22px;background:#fff;box-shadow:0 1px 2px rgba(23,21,31,.04),0 8px 24px rgba(104,92,214,.08)}
+.ocr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s-3)}
+.ocr-stars{letter-spacing:.12em;color:#17151F}
+.ocr-store{height:20px;width:auto}
+.ocr blockquote{margin:0}.ocr blockquote p{margin:0;font-size:var(--fs-lead);line-height:1.45;text-wrap:pretty}
+.ocr figcaption{margin-top:var(--s-3);color:#5D5970;font-size:var(--fs-small)}
+.oc-phone{margin:0;display:flex;flex-direction:column;align-items:center;gap:var(--s-4);container-type:inline-size}
+.oc-phone .phone{--w:min(78cqw, 300px)}
+.oc-phone .phone img{aspect-ratio:600/1304}
+.oc-phone figcaption{color:#17151F;font-size:var(--fs-body)}
+@media (max-width:820px){
+  .ms-stage{padding:var(--s-6) var(--s-4) var(--s-5)}
+  .oc-stage{grid-template-columns:minmax(0,1fr);padding:var(--s-6) var(--s-4)}
+  .oc-phone .phone{--w:min(70cqw, 280px)}
+}
 </style>
+<script>
+document.querySelectorAll('.ms-stage').forEach(stage => {
+  const tabs = [...stage.querySelectorAll('[role=tab]')];
+  const pick = (t, focus) => tabs.forEach(b => {
+    const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+    stage.querySelector('#' + b.getAttribute('aria-controls')).hidden = !on;
+    if (on && focus) b.focus();
+  });
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => pick(b));
+    b.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+});
+</script>
