@@ -965,8 +965,7 @@ html[data-depth="tldr"] .dive-only,html[data-depth="dive"] .tldr-only{display:no
 .depth-tg.ready .dp-bead{transition:transform .5s cubic-bezier(.3,1.45,.5,1)}
 html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
 @media (prefers-reduced-motion:reduce){.depth-tg .dp-bead{transition:none!important}}
-.depth-row{display:none}
-@media (max-width:1023px){.cs-top .depth-tg{display:none}.depth-row{display:flex;margin-top:var(--s-5)}}
+.depth-row{grid-column:1 / -1;display:flex;margin-top:var(--s-5)}
 </style>
 </head>
 <body>
@@ -978,10 +977,9 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
     <a href="./#work">Work</a>
     <a href="./#about">About</a>
     <a href="#contact">Contact</a>
-    <div class="depth-tg" role="radiogroup" aria-label="How much detail"><span class="dp-bead" aria-hidden="true"></span><button type="button" role="radio" data-depth="tldr" aria-checked="true">TLDR</button><button type="button" role="radio" data-depth="dive" aria-checked="false">Dive in</button></div>
+    
   </nav>
 </header>
-<div class="wrap depth-row"><div class="depth-tg" role="radiogroup" aria-label="How much detail"><span class="dp-bead" aria-hidden="true"></span><button type="button" role="radio" data-depth="tldr" aria-checked="true">TLDR</button><button type="button" role="radio" data-depth="dive" aria-checked="false">Dive in</button></div></div>
 
 <nav class="cs-index ix-a" aria-label="On this page"><p class="ix-title">Onboarding redesign for alcohol recovery treatment</p><p class="ix-sub">Health and wellness · Consumer product</p><div class="ix-list"><span class="ix-track" aria-hidden="true"><span class="ix-fill"></span></span><span class="ix-mark" aria-hidden="true"></span><ol><li><a href="#s1" data-for="s1"><span class="ix-n">01</span><span class="ix-t">The big picture</span></a></li><li><a href="#s2" data-for="s2"><span class="ix-n">02</span><span class="ix-t">Mapping the journey</span></a></li><li><a href="#s3" data-for="s3"><span class="ix-n">03</span><span class="ix-t">Finding the problems</span></a></li><li><a href="#s4" data-for="s4"><span class="ix-n">04</span><span class="ix-t">Sign-up</span></a></li><li><a href="#s5" data-for="s5"><span class="ix-n">05</span><span class="ix-t">Treatment selection</span></a></li><li><a href="#s6" data-for="s6"><span class="ix-n">06</span><span class="ix-t">Insurance</span></a></li><li><a href="#s7" data-for="s7"><span class="ix-n">07</span><span class="ix-t">Payment</span></a></li><li><a href="#s8" data-for="s8"><span class="ix-n">08</span><span class="ix-t">Outcome</span></a></li></ol></div></nav>
 <main class="wrap" id="main">
@@ -989,6 +987,7 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
     <p class="cs-kicker">Health and wellness<i class="dot"></i>Consumer product</p>
     <h1 class="cs-title">Onboarding redesign for alcohol recovery treatment</h1>
     <p class="cs-thesis">From signup to treatment in 2 days, down from 11.</p>
+    <div class="depth-row"><div class="depth-tg" role="radiogroup" aria-label="How much detail"><span class="dp-bead" aria-hidden="true"></span><button type="button" role="radio" data-depth="tldr" aria-checked="true">TLDR</button><button type="button" role="radio" data-depth="dive" aria-checked="false">Dive in</button></div></div>
     <dl class="pre-facts">
       <div><dt>Company</dt><dd>Monument Inc.</dd></div>
       <div><dt>Role</dt><dd>Lead designer, the only designer on the project</dd></div>
