@@ -6,7 +6,7 @@ import re, shutil, sys, pathlib
 src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 here = pathlib.Path(__file__).resolve().parent
-OWN = ["lightdark.webp", "fb1.webp", "fb2.webp", "fb3.webp", "profile-full.webp", "appstore.png", "googleplay.png"]
+OWN = ["research-journey.webp", "goals-loop.webp", "lightdark.webp", "fb1.webp", "fb2.webp", "fb3.webp", "profile-full.webp", "appstore.png", "googleplay.png"]
 for n in OWN:
     shutil.copy2(here / n, out / n)
 
@@ -110,6 +110,7 @@ s = after_fig(s, "Patients now practice their dietitian", outcome)
 a = "a stronger care relationship between appointments.</p>"
 if s.count(a) != 1: raise SystemExit("outcome text changed on the main site")
 s = s.replace(a, a + company)
+s = s.replace("assets/goals/research-journey.webp", "research-journey.webp").replace("assets/goals/goals-loop.webp", "goals-loop.webp")
 s = s.rstrip() + css
 s = s.replace("<head>", '<head><meta name="robots" content="noindex, nofollow">', 1)
 own = "|".join(re.escape(n) for n in OWN + ["goals.html", "provider.html", "monument.html"])
