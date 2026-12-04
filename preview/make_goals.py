@@ -112,8 +112,17 @@ if s.count(a) != 1: raise SystemExit("outcome text changed on the main site")
 s = s.replace(a, a + company)
 s = s.rstrip() + css
 s = s.replace("<head>", '<head><meta name="robots" content="noindex, nofollow">', 1)
-own = "|".join(re.escape(n) for n in OWN)
+own = "|".join(re.escape(n) for n in OWN + ["goals.html", "provider.html", "monument.html"])
 s = re.sub(r'((?:src|href|poster)=")(?!https?:|data:|#|mailto:|(?:' + own + r')")([^"]+)', r'\1https://lingdesign.github.io/\2', s)
 s = re.sub(r"url\((['\"]?)(?!https?:|data:|#)(assets/[^)'\"]+)", r"url(\1https://lingdesign.github.io/\2", s)
 (out / "goals.html").write_text(s)
 print("wrote", out / "goals.html")
+
+# the other case studies, from local drafts when there are any, linking to each other inside the review folder
+for name in ["provider", "monument"]:
+    draft = here / f"{name}-src.html"
+    if not draft.exists(): continue
+    t = draft.read_text().replace("<head>", '<head><meta name="robots" content="noindex, nofollow">', 1)
+    t = re.sub(r'((?:src|href|poster)=")(?!https?:|data:|#|mailto:|(?:goals|provider|monument)\.html)([^"]+)', r'\1https://lingdesign.github.io/\2', t)
+    t = re.sub(r"url\((['\"]?)(?!https?:|data:|#)(assets/[^)'\"]+)", r"url(\1https://lingdesign.github.io/\2", t)
+    (out / f"{name}.html").write_text(t)
