@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Monument Onboarding</title>
 <meta name="robots" content="noindex, nofollow">
+<script id="depth-boot">(function(){var d;var m=location.search.match(/[?&]view=(tldr|dive)/);if(m)d=m[1];if(!d){try{d=localStorage.getItem("depth")}catch(e){}}document.documentElement.setAttribute("data-depth",d==="dive"?"dive":"tldr")})()</script>
 <script id="theme-boot">(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(!t){var m=location.search.match(/[?&]theme=(dark|light)/);if(m)t=m[1]}if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)})()</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Onboarding redesign for alcohol recovery treatment: a case study by Ling-Hsuan Wang, lead designer.">
@@ -950,6 +951,27 @@ html.gal-open{overflow:hidden}
 @media (min-width:640px){ .cs-next-text{grid-column:1 / span 4} .cs-next .cs-next-cover{grid-column:5 / -1} }
 @media (min-width:1024px){ .cs-next-text{grid-column:1 / span 5} .cs-next .cs-next-cover{grid-column:6 / -1} }
 </style>
+<style id="depth-css">
+html[data-depth="tldr"] .dive-only,html[data-depth="dive"] .tldr-only{display:none!important}
+.depth-tg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;flex:none;height:34px;padding:4px;border-radius:999px;
+  background:var(--tg-track);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+  box-shadow:inset 0 0 0 1px rgba(23,21,31,.06)}
+.depth-tg button{position:relative;z-index:1;min-width:64px;padding:0 12px;border:0;border-radius:999px;background:none;cursor:pointer;
+  font:inherit;font-size:var(--fs-small);line-height:26px;color:var(--ink-2);transition:color .3s}
+.depth-tg button[aria-checked="true"]{color:var(--ink)}
+.depth-tg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.depth-tg .dp-bead{position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:26px;border-radius:999px;
+  background:radial-gradient(120% 120% at 32% 22%,var(--tg-thumb-hi),var(--tg-thumb) 60%);
+  box-shadow:inset 0 1px 0 var(--tg-thumb-hi),inset 0 -1px 2px rgba(0,0,0,.08),0 1px 3px rgba(23,21,31,.2),0 4px 10px rgba(23,21,31,.12)}
+.depth-tg.ready .dp-bead{transition:transform .5s cubic-bezier(.3,1.45,.5,1)}
+html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
+@media (prefers-reduced-motion:reduce){.depth-tg .dp-bead{transition:none!important}}
+.depth-row{grid-column:1 / -1;display:flex;margin-top:var(--s-5)}
+.ix-depth{margin:calc(var(--s-6) * -1 + var(--s-4)) 0 var(--s-6)}
+.ix-depth .depth-tg{height:30px;padding:3px}
+.ix-depth .depth-tg button{min-width:0;padding:0 10px;line-height:24px;font-size:var(--fs-label)}
+.ix-depth .depth-tg .dp-bead{top:3px;left:3px;height:24px;width:calc(50% - 3px)}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the case study</a>
@@ -960,16 +982,17 @@ html.gal-open{overflow:hidden}
     <a href="./#work">Work</a>
     <a href="./#about">About</a>
     <a href="#contact">Contact</a>
-    <button class="theme-tg" type="button" aria-pressed="false" aria-label="Switch to dark mode"><span class="tg-bead" aria-hidden="true"></span><svg class="tg-sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></svg><svg class="tg-moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.6 10.4A6 6 0 0 1 5.6 2.4a6 6 0 1 0 8 8z"/></svg></button>
+    
   </nav>
 </header>
 
-<nav class="cs-index ix-a" aria-label="On this page"><p class="ix-title">Onboarding redesign for alcohol recovery treatment</p><p class="ix-sub">Health and wellness · Consumer product</p><div class="ix-list"><span class="ix-track" aria-hidden="true"><span class="ix-fill"></span></span><span class="ix-mark" aria-hidden="true"></span><ol><li><a href="#s1" data-for="s1"><span class="ix-n">01</span><span class="ix-t">The big picture</span></a></li><li><a href="#s2" data-for="s2"><span class="ix-n">02</span><span class="ix-t">Mapping the journey</span></a></li><li><a href="#s3" data-for="s3"><span class="ix-n">03</span><span class="ix-t">Finding the problems</span></a></li><li><a href="#s4" data-for="s4"><span class="ix-n">04</span><span class="ix-t">Sign-up</span></a></li><li><a href="#s5" data-for="s5"><span class="ix-n">05</span><span class="ix-t">Treatment selection</span></a></li><li><a href="#s6" data-for="s6"><span class="ix-n">06</span><span class="ix-t">Insurance</span></a></li><li><a href="#s7" data-for="s7"><span class="ix-n">07</span><span class="ix-t">Payment</span></a></li><li><a href="#s8" data-for="s8"><span class="ix-n">08</span><span class="ix-t">Outcome</span></a></li></ol></div></nav>
+<nav class="cs-index ix-a" aria-label="On this page"><p class="ix-title">Onboarding redesign for alcohol recovery treatment</p><p class="ix-sub">Health and wellness · Consumer product</p><div class="ix-depth"><div class="depth-tg" role="radiogroup" aria-label="How much detail"><span class="dp-bead" aria-hidden="true"></span><button type="button" role="radio" data-depth="tldr" aria-checked="true">TLDR</button><button type="button" role="radio" data-depth="dive" aria-checked="false">Dive in</button></div></div><div class="ix-list"><span class="ix-track" aria-hidden="true"><span class="ix-fill"></span></span><span class="ix-mark" aria-hidden="true"></span><ol><li><a href="#s1" data-for="s1"><span class="ix-n">01</span><span class="ix-t">The big picture</span></a></li><li><a href="#s2" data-for="s2"><span class="ix-n">02</span><span class="ix-t">Mapping the journey</span></a></li><li><a href="#s3" data-for="s3"><span class="ix-n">03</span><span class="ix-t">Finding the problems</span></a></li><li><a href="#s4" data-for="s4"><span class="ix-n">04</span><span class="ix-t">Sign-up</span></a></li><li><a href="#s5" data-for="s5"><span class="ix-n">05</span><span class="ix-t">Treatment selection</span></a></li><li><a href="#s6" data-for="s6"><span class="ix-n">06</span><span class="ix-t">Insurance</span></a></li><li><a href="#s7" data-for="s7"><span class="ix-n">07</span><span class="ix-t">Payment</span></a></li><li><a href="#s8" data-for="s8"><span class="ix-n">08</span><span class="ix-t">Outcome</span></a></li></ol></div></nav>
 <main class="wrap" id="main">
   <header class="cs-head grid">
     <p class="cs-kicker">Health and wellness<i class="dot"></i>Consumer product</p>
     <h1 class="cs-title">Onboarding redesign for alcohol recovery treatment</h1>
     <p class="cs-thesis">From signup to treatment in 2 days, down from 11.</p>
+    <div class="depth-row"><div class="depth-tg" role="radiogroup" aria-label="How much detail"><span class="dp-bead" aria-hidden="true"></span><button type="button" role="radio" data-depth="tldr" aria-checked="true">TLDR</button><button type="button" role="radio" data-depth="dive" aria-checked="false">Dive in</button></div></div>
     <dl class="pre-facts">
       <div><dt>Company</dt><dd>Monument Inc.</dd></div>
       <div><dt>Role</dt><dd>Lead designer, the only designer on the project</dd></div>
@@ -997,7 +1020,7 @@ html.gal-open{overflow:hidden}
       <p class="cs-kicker">01<i class="dot"></i>The big picture</p>
       <div class="cs-text">
         <h2 id="s1">Steep barriers stood between people and treatment</h2>
-        <div class="cs-body"><p>Only about 10% of people in the US with alcohol or drug use disorders receive treatment. Shame, cost and hard-to-reach options keep many away. Monument offers affordable online therapy and doctor’s appointments, but its own onboarding added to the barriers.</p><p>The challenge: make the path from sign-up to treatment simple, within the limits of checking insurance benefits, and balancing what we asked about sensitive health against what proper treatment needs.</p></div>
+        <div class="cs-body dive-only"><p>Only about 10% of people in the US with alcohol or drug use disorders receive treatment. Shame, cost and hard-to-reach options keep many away. Monument offers affordable online therapy and doctor’s appointments, but its own onboarding added to the barriers.</p><p>The challenge: make the path from sign-up to treatment simple, within the limits of checking insurance benefits, and balancing what we asked about sensitive health against what proper treatment needs.</p></div><div class="cs-body tldr-only"><p>Only about 10% of people in the US with alcohol or drug use disorders receive treatment. Monument offers affordable online care, but its own onboarding added to the barriers.</p></div>
       </div>
       <figure class="cs-fig"><div class="cs-plain"><img style="--lq:url(data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoUAAsAPu1iqU2ppaQiMAgBMB2JZwDG9CKV2lVnbksngAD+8D7cle7bLGo1yV6rJ+Ucrcfs4CK/U+MRKcOmZE7LICoAAA==)" class="lq" src="assets/monument/barriers.webp" alt="People who want to reduce or quit drinking face steep barriers to treatment: a person on a small hill looks across the water at a mountain, past triggers, shame and fear of judgement, high cost and rigid care options, to treatment and support, and the sun: start getting better." width="1600" height="898" loading="lazy" decoding="async"></div></figure>
     </section>
@@ -1005,7 +1028,7 @@ html.gal-open{overflow:hidden}
       <p class="cs-kicker">02<i class="dot"></i>Mapping the journey</p>
       <div class="cs-text">
         <h2 id="s2">Onboarding was lengthy, confusing and emotionally taxing</h2>
-        <div class="cs-body"><p>To see it the way members did, I went through every onboarding step myself, interviewed newly joined members, read the data for each step, and talked with internal experts.</p></div>
+        <div class="cs-body dive-only"><p>To see it the way members did, I went through every onboarding step myself, interviewed newly joined members, read the data for each step, and talked with internal experts.</p></div><div class="cs-body tldr-only"><p>I went through every step myself, interviewed new members and read the data: onboarding was long, confusing and emotionally taxing.</p></div>
       </div>
       <figure class="cs-fig"><div class="cs-plain"><img style="--lq:url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAwCdASoUAAsAPu1iqU2ppaQiMAgBMB2JZwAAYf0fa4Cdu+W1zgAA/ufuLW/bjUQDDFLbIYaddb657MXzemFyiV8f8dyaCZgVKuXw1vTdUIAA)" class="lq" src="assets/monument/before.webp" alt="The old onboarding, screen by screen, with what members said at each step: the quiz was difficult and long, it was unclear what to sign up for, insurance took days to verify, and choosing a treatment was confusing." width="1600" height="862" loading="lazy" decoding="async"></div><figcaption>The old onboarding, step by step, with what members told us at each one. Key numbers are modified to protect confidential data.</figcaption></figure>
     </section>
@@ -1013,7 +1036,7 @@ html.gal-open{overflow:hidden}
       <p class="cs-kicker">03<i class="dot"></i>Finding the problems</p>
       <div class="cs-text">
         <h2 id="s3">Three drop-offs worth fixing first</h2>
-        <div class="cs-body"><p>With a growth colleague, I analysed the data for each onboarding step and picked the three biggest drop-offs: sign-up, choosing a treatment, and payment.</p><p>Then I ran a workshop with product, engineering, marketing, customer support and ops on what could be behind each one, and what we didn’t know yet.</p></div>
+        <div class="cs-body dive-only"><p>With a growth colleague, I analysed the data for each onboarding step and picked the three biggest drop-offs: sign-up, choosing a treatment, and payment.</p><p>Then I ran a workshop with product, engineering, marketing, customer support and ops on what could be behind each one, and what we didn’t know yet.</p></div><div class="cs-body tldr-only"><p>With a growth colleague, I picked the three biggest drop-offs: sign-up, choosing a treatment and payment. Then I brought five teams together to find the causes.</p></div>
       </div>
       <figure class="cs-fig"><div class="cs-plain"><img style="--lq:url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoUAA4APu1iqU2ppaQiMAgBMB2JZwAAW+gr71m4AoBxhoAAAP3hWL/aRVpMLi/cY5IbSn2VKAHCufsrMyKkpiYflFVeEamYxlCl1ZAQAAA=)" class="lq" src="assets/monument/funnel.webp" alt="The onboarding funnel mapped from sign-up to first appointment, with known issues, unknowns and opportunities, and the three highest drop-offs called out: sign-up, select treatment, and payment." width="1600" height="785" loading="lazy" decoding="async"></div><figcaption>The funnel analysis, with the three highest drop-offs.</figcaption></figure>
     </section>
@@ -1021,7 +1044,7 @@ html.gal-open{overflow:hidden}
       <p class="cs-kicker">04<i class="dot"></i>Sign-up</p>
       <div class="cs-text">
         <h2 id="s4">Our most visited page had the lowest sign-up rate</h2>
-        <div class="cs-body"><p>With my marketing colleagues, I redesigned the landing page: an information architecture based on how each part performed, clear messaging that care is covered by insurance, fewer calls to action, and member photography in place of stock images, for a warmer, more human feel.</p><p>Inside onboarding, I removed the long diagnostic quiz at the start. Members we interviewed remembered it as hard, and it spent their energy before they reached care.</p></div>
+        <div class="cs-body dive-only"><p>With my marketing colleagues, I redesigned the landing page: an information architecture based on how each part performed, clear messaging that care is covered by insurance, fewer calls to action, and member photography in place of stock images, for a warmer, more human feel.</p><p>Inside onboarding, I removed the long diagnostic quiz at the start. Members we interviewed remembered it as hard, and it spent their energy before they reached care.</p></div><div class="cs-body tldr-only"><p>With marketing, I redesigned the landing page around what performed, with real member photos. Inside onboarding, I cut the long diagnostic quiz at the start.</p></div>
       </div>
       
     </section>
@@ -1029,7 +1052,7 @@ html.gal-open{overflow:hidden}
       <p class="cs-kicker">05<i class="dot"></i>Treatment selection</p>
       <div class="cs-text">
         <h2 id="s5">One action at a time: from a 33% fail rate to none</h2>
-        <div class="cs-body"><p>Customer support had long seen people struggle to choose a treatment. Across four rounds of usability testing, I simplified the screen and its copy so people do one thing at a time.</p><p>The fail rate went from 33.3% to 0%, and the time to complete from 29 seconds to 12.</p></div>
+        <div class="cs-body dive-only"><p>Customer support had long seen people struggle to choose a treatment. Across four rounds of usability testing, I simplified the screen and its copy so people do one thing at a time.</p><p>The fail rate went from 33.3% to 0%, and the time to complete from 29 seconds to 12.</p></div><div class="cs-body tldr-only"><p>Over four rounds of usability testing, I simplified the screen to one action at a time. The fail rate went from 33.3% to 0%.</p></div>
       </div>
       <figure class="cs-fig"><div class="cs-plain"><img style="--lq:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwAwCdASoUAAoAPu1iqU2ppaOiMAgBMB2JaQAAXBXMmhwwAP7wh8gMtJDkp/kxQcAg/0xtmEp+N75LKkOmGhArEjrX5vc9z7ddbJXnpMQHHOvNoAAAAA==)" class="lq" src="assets/monument/usability.webp" alt="Four versions of the treatment selection screen with their usability results: 33.3% fail rate and 29 seconds, 60% and 18 seconds, 20% and 8 seconds, then 0% and 12 seconds." width="1600" height="839" loading="lazy" decoding="async"></div><div class="cs-pair"><div class="cs-plain"><img style="--lq:url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQBACdASoUABQAPu1irFAppSQisBgIATAdiWcAzNAPY9Bx3I72ssCIGevgAP7x1z3PoqzWRhk4SYqOLcmnX2Lfq/jObVoIbs6CcBVmCploAAAA)" class="lq" src="assets/monument/plan-old.webp" alt="Old: therapy, medication and a community membership as add-ons on one long screen; the medication option fell below the fold on smaller phones." width="1000" height="1000" loading="lazy" decoding="async"></div><div class="cs-plain"><img style="--lq:url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAwCdASoUABQAPu1mqk2ppaQiMAgBMB2JZwDO7B7A7S5HztzCwwAA/svX7/mw9o9B8lX9dwUY0GhCryRp7ds4scJJamWsV9cbCNtOB9RwAAAA)" class="lq" src="assets/monument/plan-new.webp" alt="New: choose doctor or therapist appointments, $25 each, and how often to see the therapist." width="1000" height="1000" loading="lazy" decoding="async"></div></div><figcaption>Four rounds of usability testing, then the old plan selection beside the new treatment selection.</figcaption></figure>
     </section>
@@ -1037,7 +1060,7 @@ html.gal-open{overflow:hidden}
       <p class="cs-kicker">06<i class="dot"></i>Insurance</p>
       <div class="cs-text">
         <h2 id="s6">Show what insurance saves, instead of letting people skip it</h2>
-        <div class="cs-body"><p>Insurance was a blocker for many people, after bad experiences with healthcare. The old design let people skip it, which left their intent unclear and created several flows and statuses for submitting insurance later. The new design separates the insurance and non-insurance paths, and states the value plainly: a more affordable price.</p></div>
+        <div class="cs-body dive-only"><p>Insurance was a blocker for many people, after bad experiences with healthcare. The old design let people skip it, which left their intent unclear and created several flows and statuses for submitting insurance later. The new design separates the insurance and non-insurance paths, and states the value plainly: a more affordable price.</p></div><div class="cs-body tldr-only"><p>The new design separates the insurance and non-insurance paths, and says plainly what insurance saves.</p></div>
       </div>
       <figure class="cs-fig"><div class="cs-pair"><div class="cs-plain"><img style="--lq:url(data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQBACdASoUABQAPu1kq06ppaQiKA1RMB2JZQAALqd+IEQjtM34bYjbsfYAAPyyg5LQGG7qDt61Dzmjs0ft/287bgU1lB6MmtK+zU407y2/V5wPnOArVLSlBFbIfhFEBAA=)" class="lq" src="assets/monument/insurance-old.webp" alt="Old: insurance screens with two ways to skip, leaving it unclear whether people had no insurance or wanted to add it later." width="1000" height="1000" loading="lazy" decoding="async"></div><div class="cs-plain"><img style="--lq:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwBACdASoUABQAPtlepE2oJaOiN/qoAQAbCWcAAFtSyiJlr1BEEiROkAAA/sBLO3caWQIIKuedrODhDf8uYdNjMeWzeIesDTbFp7GncSVeicOs5g1GQJfoYEiXptCx0fq9A0HvhbigAA==)" class="lq" src="assets/monument/insurance-new.webp" alt="New: one question, whether to check insurance coverage, with the value stated: most people with insurance pay $25 a visit." width="1000" height="1000" loading="lazy" decoding="async"></div></div><figcaption>Insurance: the old screens on the left, the new question on the right.</figcaption></figure>
     </section>
@@ -1045,7 +1068,7 @@ html.gal-open{overflow:hidden}
       <p class="cs-kicker">07<i class="dot"></i>Payment</p>
       <div class="cs-text">
         <h2 id="s7">Let people pick a time before they pay</h2>
-        <div class="cs-body"><p>Payment now comes after scheduling. Seeing open times first assures people an appointment is there for them, and they complete payment so they don’t lose their slot with their therapist or doctor.</p></div>
+        <div class="cs-body dive-only"><p>Payment now comes after scheduling. Seeing open times first assures people an appointment is there for them, and they complete payment so they don’t lose their slot with their therapist or doctor.</p></div><div class="cs-body tldr-only"><p>Payment now comes after scheduling, so people see an open time before they pay.</p></div>
       </div>
       <figure class="cs-fig"><div class="cs-pair"><div class="cs-plain"><img style="--lq:url(data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAwCdASoUABQAPu1sqk8ppqOiMBgIATAdiWcAAC50gSXTIXKoiAAA/vHbaD//U/wSYOCj7RJm/PqMiCVAm1+XnuAAAA==)" class="lq" src="assets/monument/payment-old.webp" alt="Old: payment came right after choosing a treatment, before intake and scheduling." width="1000" height="1000" loading="lazy" decoding="async"></div><div class="cs-plain"><img style="--lq:url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBACdASoUABQAPu1kq06ppaQiKA1RMB2JZwAAKtDdBsJkycmHG7/lX7wAAP65S4MYmWXqFrxXuEIzkIZKqP08VFu+WF3OAK7bUeba2PnzeryymS9BYRbciNkjD2NqiIRVwhhkuoaXuUkS/t2gAAAA)" class="lq" src="assets/monument/payment-new.webp" alt="New: choose a treatment, schedule, then pay, for appointments people have already picked." width="1000" height="1000" loading="lazy" decoding="async"></div></div><figcaption>Payment: the old order on the left, the new on the right.</figcaption></figure>
     </section>
@@ -1053,7 +1076,7 @@ html.gal-open{overflow:hidden}
       <p class="cs-kicker">08<i class="dot"></i>Outcome</p>
       <div class="cs-text">
         <h2 id="s8">More people reached a first appointment, sooner</h2>
-        <div class="cs-body"><p>The number that mattered most was first appointments completed, the closest sign of people actually getting care.</p><p>Afterwards, I carried the work beyond onboarding, redesigning the dashboard and appointment management for existing members to improve attendance.</p></div>
+        <div class="cs-body dive-only"><p>The number that mattered most was first appointments completed, the closest sign of people actually getting care.</p><p>Afterwards, I carried the work beyond onboarding, redesigning the dashboard and appointment management for existing members to improve attendance.</p></div><div class="cs-body tldr-only"><p>More people reached a first appointment, sooner. I then carried the work to the member dashboard and appointment management.</p></div>
       </div>
       <figure class="cs-fig"><div class="cs-stats">
   <div class="cs-stat"><b><svg class="ar ar-up" viewBox="0 0 12 32" aria-hidden="true"><path d="M6 31V2M1.5 7L6 1.5L10.5 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>2.1x</b><span>sign-ups paying for care, one week after launch</span></div>
@@ -1369,4 +1392,35 @@ html.gal-open{overflow:hidden}
 })();
 </script>
 </body>
+<script id="depth-js">
+(() => {
+  // TLDR / Dive in: remembered across case studies; on a switch, the section you were reading stays in view
+  const root = document.documentElement;
+  if (!document.querySelector('.depth-tg')) return;
+  const tgs = [...document.querySelectorAll('.depth-tg')], btns = tgs.flatMap(t => [...t.querySelectorAll('button')]);
+  const sync = () => btns.forEach(b => { const on = b.dataset.depth === root.dataset.depth; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+  const set = d => {
+    if (d === root.dataset.depth) return;
+    // keep the heading you were reading at the same place on screen
+    const hs = [...document.querySelectorAll('.cs-sec h2, .cs-kicker')].filter(h => h.offsetParent);
+    const here = hs.filter(h => h.getBoundingClientRect().top < innerHeight * .6).pop();
+    const off = here ? here.getBoundingClientRect().top : 0;
+    root.dataset.depth = d; sync();
+    try { localStorage.setItem('depth', d); } catch (e) {}
+    const u = new URL(location.href); u.searchParams.delete('view'); history.replaceState(null, '', u);
+    if (here && scrollY > 0) scrollBy(0, here.getBoundingClientRect().top - off);
+  };
+  sync(); requestAnimationFrame(() => tgs.forEach(t => t.classList.add('ready')));
+  // every ask and approach card on the desk takes the height of the tallest
+  const faces = [...document.querySelectorAll('.qs-desk .q3-text')];
+  const even = () => { faces.forEach(f => f.style.minHeight = ''); const h = Math.max(...faces.map(f => f.offsetHeight)); faces.forEach(f => f.style.minHeight = h + 'px'); };
+  if (faces.length) { even(); addEventListener('resize', even); document.fonts && document.fonts.ready.then(even); }
+  btns.forEach(b => {
+    b.addEventListener('click', () => set(b.dataset.depth));
+    b.addEventListener('keydown', e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
+      e.preventDefault(); const own = [...b.parentNode.querySelectorAll('button')]; const n = own[(own.indexOf(b) + k + own.length) % own.length];
+      set(n.dataset.depth); n.focus(); });
+  });
+})();
+</script>
 </html>
