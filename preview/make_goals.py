@@ -10,7 +10,8 @@ OWN = ["lightdark.webp", "fb1.webp", "fb2.webp", "fb3.webp", "profile-full.webp"
 for n in OWN:
     shutil.copy2(here / n, out / n)
 
-s = (src / "goals.html").read_text()
+# a local draft of the page, when there is one, stands in for the live page
+s = ((here / "goals-src.html") if (here / "goals-src.html").exists() else (src / "goals.html")).read_text()
 
 # 05: one stage, a step at a time, as in the deck
 steps = [
@@ -26,7 +27,7 @@ panels = "".join(
 tabs = "".join(
     f'<button type="button" role="tab" id="ms-t{i}" aria-controls="ms-{i}" aria-selected="{"true" if i == 0 else "false"}"' + ("" if i == 0 else ' tabindex="-1"') + f'>{label}</button>'
     for i, (label, _, _) in enumerate(steps))
-motion = ('<figure class="cs-fig ms-fig"><div class="ms-stage">' + panels
+motion = ('<figure class="dive-only cs-fig ms-fig"><div class="ms-stage">' + panels
           + f'<div class="ms-tabs" role="tablist" aria-label="How I directed the animation">{tabs}</div></div>'
           '<figcaption>How I directed it with Akash: the spec for light and dark, then three rounds of feedback, from first cut to ship.</figcaption></figure>')
 
