@@ -21,7 +21,7 @@ steps = [
 ]
 panels = "".join(
     f'<div class="ms-panel" id="ms-{i}" role="tabpanel" aria-labelledby="ms-t{i}"{"" if i == 0 else " hidden"}>'
-    f'<p class="ms-title">{t}</p><div class="ms-frame"><img src="{img}" alt="" loading="{"eager" if i == 0 else "lazy"}" decoding="async"></div></div>'
+    f'<div class="ms-frame"><img src="{img}" alt="" loading="{"eager" if i == 0 else "lazy"}" decoding="async"></div></div>'
     for i, (_, img, t) in enumerate(steps))
 tabs = "".join(
     f'<button type="button" role="tab" id="ms-t{i}" aria-controls="ms-{i}" aria-selected="{"true" if i == 0 else "false"}"' + ("" if i == 0 else ' tabindex="-1"') + f'>{label}</button>'
