@@ -74,6 +74,7 @@ longer finds its text on the main site.
 | /work/etsy | Staff Product Designer, Buyer | | |
 | /work/honeydew | Senior Product Designer | | |
 | /work/liftoff | Senior Product Designer | | |
+| /work/garner | Staff Product Designer | | |
 
 When a role closes for good, keep its page a few months (recruiters reopen links), then delete its
 `pages/` file and add a redirect to /work.

@@ -1,0 +1,20 @@
+# Garner · Staff Product Designer, member area · employer health benefits that steer members to top-quality doctors
+# The post asks for: leading the member app (onboarding, the Garner assistant, notifications) to get members signed up
+# and finding top doctors; hands-on craft, motion and polish so the app "looks, moves and feels like the best consumer
+# apps" and feels "fast and trustworthy"; evolving the design system; mentoring 1-2 designers; evidence from users and
+# metrics; AI tools and working in code. Healthcare company, so "patients" is fine on this page.
+
+headline: Designing care people trust,
+headline2: from sign-up to first visit.
+
+hello: Hi, I'm Ling. I design consumer health apps that feel calm and clear, from onboarding and notifications to the motion and small details that make people trust them.
+
+order: goals, monument, provider
+
+lines:
+- Redesigned onboarding and its payment page: 25% more insured users reached a first visit.
+- Redesigned onboarding for a recovery treatment service, signup-to-paid from 26.7% to 56%.
+- Directed an onboarding animation that sets a calm pace, our engineer's favorite screen.
+- Used data to show one requested to-do would pile up 36 at once, then redefined it.
+- Built the provider appointment redesign in Claude Code and merged it to production myself.
+- Led 4 designers and an engineer to build a security company's first design system.
