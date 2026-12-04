@@ -1410,6 +1410,10 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
     if (here && scrollY > 0) scrollBy(0, here.getBoundingClientRect().top - off);
   };
   sync(); requestAnimationFrame(() => tgs.forEach(t => t.classList.add('ready')));
+  // every ask and approach card on the desk takes the height of the tallest
+  const faces = [...document.querySelectorAll('.qs-desk .q3-text')];
+  const even = () => { faces.forEach(f => f.style.minHeight = ''); const h = Math.max(...faces.map(f => f.offsetHeight)); faces.forEach(f => f.style.minHeight = h + 'px'); };
+  if (faces.length) { even(); addEventListener('resize', even); document.fonts && document.fonts.ready.then(even); }
   btns.forEach(b => {
     b.addEventListener('click', () => set(b.dataset.depth));
     b.addEventListener('keydown', e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
