@@ -591,6 +591,31 @@ html.gal-open{overflow:hidden}
 .linkbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media (min-width:1024px){ .site-foot h2{grid-column:1 / span 7} .foot-note{grid-column:8 / -1;grid-row:1;align-self:end} .contact{grid-column:8 / -1;align-self:start} }
 
+/* ── cursor light: one soft blob of light (~160px radius) that trails the pointer across the paper, drawn on a canvas.
+   It moves like a drop of liquid with some resistance: the body lags the cursor on a spring, its outline stretches out
+   behind the motion and flattens a little in front, then wobbles back to round when it stops. Its brightest point sits
+   toward the cursor, so the light always leads. Fine grain is punched out of it so it reads as light on paper.
+   Behind the content (z-index -1): it lifts only the paper, never cards, covers or text. Mouse only; off for reduced motion.
+   Colours (design system, set by Ling in the tuner): rose at the core; light mode lilac, mist blue, cornflower; dark mode mist blue, lilac, sky, blue. ── */
+.glow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .7s ease}
+.glow.on{opacity:var(--glow-o)}
+:root{--glow-grain:.55;--glow-o:.95;--glow-core:#FCD8E0;--glow-ice:#EEDDF6;--glow-lilac:#EEDDF6;--glow-mist:#B0CDF1;--glow-deep:#92BAEC}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--glow-o:.4;--glow-core:#FCD8E0;--glow-ice:#B0CDF1;--glow-lilac:#EEDDF6;--glow-mist:#699FCB;--glow-deep:#365CBD;--glow-grain:.27} }
+:root[data-theme="dark"]{--glow-o:.4;--glow-core:#FCD8E0;--glow-ice:#B0CDF1;--glow-lilac:#EEDDF6;--glow-mist:#699FCB;--glow-deep:#365CBD;--glow-grain:.27}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion: reduce){ .glow{display:none} }
+
+/* hairlines catch the cursor light: the part of a rule under the light turns lilac (dark) or cornflower (light: a pale line
+   on pale paper needs colour, not more white). One gradient, fixed to the viewport, centred where the light's bright point is;
+   the script sets --gx/--gy/--ga. With no light running (touch, reduced motion) --ga stays 0 and nothing shows. */
+:root{--rule-hi:146 186 236;--rule-a:1}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--rule-hi:238 221 246;--rule-a:.58} }
+:root[data-theme="dark"]{--rule-hi:238 221 246;--rule-a:.58}
+.project{position:relative}
+.project::before,.cs-next::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;pointer-events:none}
+.project::before,.cs-next::before,.pre-facts::before{
+  background-image:radial-gradient(200px circle at var(--gx,-999px) var(--gy,-999px),rgb(var(--rule-hi) / calc(var(--ga,0) * var(--rule-a))),rgb(var(--rule-hi) / 0) 100%);
+  background-attachment:fixed}
+
 /* ── grid overlay (press G) ── */
 .overlay{position:fixed;inset:0;pointer-events:none;z-index:30}
 .overlay .wrap,.overlay .grid{height:100%}
@@ -636,7 +661,6 @@ html.gal-open{overflow:hidden}
       </div>
       <div class="hero-foot small">
         <div class="tools">
-          <p class="study"><i>Equipoise.</i> Good product design is keeping forces in balance.</p>
           <button class="btn btn-2 icon-btn" id="regen" type="button" ><svg class="rocker" viewBox="3.5 5.5 17 17" aria-hidden="true" focusable="false"><g fill="currentColor"><g><animateTransform attributeName="transform" type="translate" dur="5.5s" begin="indefinite" calcMode="linear" keyTimes="0.0000;0.0091;0.0182;0.0273;0.0364;0.0455;0.0545;0.0636;0.0727;0.0818;0.0909;0.1000;0.1091;0.1182;0.1273;0.1364;0.1455;0.1545;0.1636;0.1727;0.1818;0.1909;0.2000;0.2091;0.2182;0.2273;0.2364;0.2455;0.2545;0.2636;0.2727;0.2818;0.2909;0.3000;0.3091;0.3182;0.3273;0.3364;0.3455;0.3545;0.3636;0.3727;0.3818;0.3909;0.4000;0.4091;0.4182;0.4273;0.4364;0.4455;0.4545;0.4636;0.4727;0.4818;0.4909;0.5000;0.5091;0.5182;0.5273;0.5364;0.5455;0.5545;0.5636;0.5727;0.5818;0.5909;0.6000;0.6091;0.6182;0.6273;0.6364;0.6455;0.6545;0.6636;0.6727;0.6818;0.6909;0.7000;0.7091;0.7182;0.7273;0.7364;0.7455;0.7545;0.7636;0.7727;0.7818;0.7909;0.8000;0.8091;0.8182;0.8273;0.8364;0.8455;0.8545;0.8636;0.8727;0.8818;0.8909;0.9000;0.9091;0.9182;0.9273;0.9364;0.9455;0.9545;0.9636;0.9727;0.9818;0.9909;1.0000" values="0.000 0;0.095 0;0.352 0;0.713 0;0.832 0;0.881 0;0.863 0;0.783 0;0.652 0;0.484 0;0.294 0;0.096 0;-0.093 0;-0.260 0;-0.396 0;-0.493 0;-0.546 0;-0.556 0;-0.524 0;-0.457 0;-0.361 0;-0.247 0;-0.123 0;-0.000 0;0.114 0;0.210 0;0.284 0;0.332 0;0.351 0;0.344 0;0.312 0;0.260 0;0.193 0;0.117 0;0.038 0;-0.037 0;-0.104 0;-0.158 0;-0.196 0;-0.218 0;-0.221 0;-0.209 0;-0.182 0;-0.144 0;-0.098 0;-0.049 0;-0.000 0;0.045 0;0.084 0;0.113 0;0.132 0;0.140 0;0.137 0;0.124 0;0.104 0;0.077 0;0.047 0;0.015 0;-0.015 0;-0.041 0;-0.063 0;-0.078 0;-0.087 0;-0.088 0;-0.083 0;-0.073 0;-0.057 0;-0.039 0;-0.020 0;0.000 0;0.018 0;0.033 0;0.045 0;0.053 0;0.056 0;0.055 0;0.050 0;0.041 0;0.031 0;0.019 0;0.006 0;-0.006 0;-0.016 0;-0.025 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0"/><g><animateTransform attributeName="transform" type="rotate" dur="5.5s" begin="indefinite" calcMode="linear" keyTimes="0.0000;0.0091;0.0182;0.0273;0.0364;0.0455;0.0545;0.0636;0.0727;0.0818;0.0909;0.1000;0.1091;0.1182;0.1273;0.1364;0.1455;0.1545;0.1636;0.1727;0.1818;0.1909;0.2000;0.2091;0.2182;0.2273;0.2364;0.2455;0.2545;0.2636;0.2727;0.2818;0.2909;0.3000;0.3091;0.3182;0.3273;0.3364;0.3455;0.3545;0.3636;0.3727;0.3818;0.3909;0.4000;0.4091;0.4182;0.4273;0.4364;0.4455;0.4545;0.4636;0.4727;0.4818;0.4909;0.5000;0.5091;0.5182;0.5273;0.5364;0.5455;0.5545;0.5636;0.5727;0.5818;0.5909;0.6000;0.6091;0.6182;0.6273;0.6364;0.6455;0.6545;0.6636;0.6727;0.6818;0.6909;0.7000;0.7091;0.7182;0.7273;0.7364;0.7455;0.7545;0.7636;0.7727;0.7818;0.7909;0.8000;0.8091;0.8182;0.8273;0.8364;0.8455;0.8545;0.8636;0.8727;0.8818;0.8909;0.9000;0.9091;0.9182;0.9273;0.9364;0.9455;0.9545;0.9636;0.9727;0.9818;0.9909;1.0000" values="0.000 12 15;0.778 12 15;2.878 12 15;5.834 12 15;6.809 12 15;7.214 12 15;7.063 12 15;6.409 12 15;5.339 12 15;3.963 12 15;2.404 12 15;0.789 12 15;-0.758 12 15;-2.132 12 15;-3.244 12 15;-4.035 12 15;-4.472 12 15;-4.549 12 15;-4.289 12 15;-3.737 12 15;-2.955 12 15;-2.019 12 15;-1.007 12 15;-0.000 12 15;0.930 12 15;1.720 12 15;2.325 12 15;2.714 12 15;2.875 12 15;2.815 12 15;2.554 12 15;2.128 12 15;1.579 12 15;0.958 12 15;0.315 12 15;-0.302 12 15;-0.850 12 15;-1.293 12 15;-1.608 12 15;-1.782 12 15;-1.813 12 15;-1.709 12 15;-1.489 12 15;-1.178 12 15;-0.805 12 15;-0.401 12 15;-0.000 12 15;0.371 12 15;0.686 12 15;0.926 12 15;1.081 12 15;1.146 12 15;1.122 12 15;1.018 12 15;0.848 12 15;0.629 12 15;0.382 12 15;0.125 12 15;-0.120 12 15;-0.339 12 15;-0.515 12 15;-0.641 12 15;-0.710 12 15;-0.722 12 15;-0.681 12 15;-0.594 12 15;-0.469 12 15;-0.321 12 15;-0.160 12 15;0.000 12 15;0.148 12 15;0.273 12 15;0.369 12 15;0.431 12 15;0.457 12 15;0.447 12 15;0.406 12 15;0.338 12 15;0.251 12 15;0.152 12 15;0.050 12 15;-0.048 12 15;-0.135 12 15;-0.205 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15;0.000 12 15"/><path d="M5 15 A7 7 0 0 0 19 15 Z"/><g><animateTransform attributeName="transform" type="translate" dur="5.5s" begin="indefinite" calcMode="linear" keyTimes="0.0000;0.0091;0.0182;0.0273;0.0364;0.0455;0.0545;0.0636;0.0727;0.0818;0.0909;0.1000;0.1091;0.1182;0.1273;0.1364;0.1455;0.1545;0.1636;0.1727;0.1818;0.1909;0.2000;0.2091;0.2182;0.2273;0.2364;0.2455;0.2545;0.2636;0.2727;0.2818;0.2909;0.3000;0.3091;0.3182;0.3273;0.3364;0.3455;0.3545;0.3636;0.3727;0.3818;0.3909;0.4000;0.4091;0.4182;0.4273;0.4364;0.4455;0.4545;0.4636;0.4727;0.4818;0.4909;0.5000;0.5091;0.5182;0.5273;0.5364;0.5455;0.5545;0.5636;0.5727;0.5818;0.5909;0.6000;0.6091;0.6182;0.6273;0.6364;0.6455;0.6545;0.6636;0.6727;0.6818;0.6909;0.7000;0.7091;0.7182;0.7273;0.7364;0.7455;0.7545;0.7636;0.7727;0.7818;0.7909;0.8000;0.8091;0.8182;0.8273;0.8364;0.8455;0.8545;0.8636;0.8727;0.8818;0.8909;0.9000;0.9091;0.9182;0.9273;0.9364;0.9455;0.9545;0.9636;0.9727;0.9818;0.9909;1.0000" values="0.000 0;0.000 0;0.000 0;0.003 0;0.094 0;0.291 0;0.516 0;0.590 0;0.614 0;0.592 0;0.529 0;0.432 0;0.311 0;0.177 0;0.040 0;-0.089 0;-0.202 0;-0.292 0;-0.353 0;-0.384 0;-0.384 0;-0.357 0;-0.306 0;-0.236 0;-0.155 0;-0.068 0;0.017 0;0.094 0;0.158 0;0.206 0;0.235 0;0.245 0;0.236 0;0.211 0;0.172 0;0.124 0;0.070 0;0.016 0;-0.036 0;-0.081 0;-0.116 0;-0.141 0;-0.153 0;-0.153 0;-0.142 0;-0.122 0;-0.094 0;-0.062 0;-0.027 0;0.007 0;0.037 0;0.063 0;0.082 0;0.094 0;0.098 0;0.094 0;0.084 0;0.069 0;0.049 0;0.028 0;0.006 0;-0.014 0;-0.032 0;-0.046 0;-0.056 0;-0.061 0;-0.061 0;-0.057 0;-0.049 0;-0.038 0;-0.025 0;-0.011 0;0.003 0;0.015 0;0.025 0;0.033 0;0.037 0;0.039 0;0.037 0;0.033 0;0.027 0;0.020 0;0.011 0;0.003 0;-0.006 0;-0.013 0;-0.018 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0;0.000 0"/><circle cx="12" cy="10.5" r="3.5"/></g></g></g></g></svg><span class="btn-text">New sculpture</span></button>
         </div>
       </div>
@@ -677,9 +701,9 @@ html.gal-open{overflow:hidden}
         </header>
         <a class="p-visual cover cover-goals" href="../goals.html" aria-label="Goals redesign case study">
           <span class="stage" aria-hidden="true">
-            <span class="phone"><img style="--lq:url(data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAQBQCdASoUACkAPu1qsFCppaSiqrgKATAdiWUAxgQLL1xAC1tEZk9nXLhjLEFMS0rAAP7v/AQzZ7SKrRJHAK/3McNA9adGmBoW9G8mluJvSQ0NdIXi6/SGmPYxmQFFNm1QdGYQOMX0XxQ27Zx98Gr7OYyJU9WKGYK3+6TGNKnCO4h4sP6x310JRRl2lRI6YQQsyrBslUb5KFxqXpYCVOWNLSwh/BwknpT8NIvAOaeNP8hQAAA=)" class="lq" src="../assets/goals/new-goals.webp" alt="" width="464" height="950" loading="lazy" decoding="async"></span>
+            <span class="phone"><img style="--lq:url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAADQBQCdASoUACkAPu1qsFCppaSiqrgKATAdiWUAv+wLNCE/QjDWCUF/xBZPSyoPy5ynLU/O1xsAAP7v/J18XcjxOWiSOykKaeiJ9PNlDERdT61vzRJcOd82oNh8DOLL9A69i84i6s/xs6thWsU1O5Vf4EV4ulTveDNrf3yivZg+pAOQ39pe3pn2YLdEJ1/pqf4TxFQvD3yQnxBk60wv3Xbr4Wf1AX2rki8YashU9oF5sszn6iX+sEAA)" class="lq" src="../assets/goals/new-goals.webp" alt="" width="464" height="950" loading="lazy" decoding="async"></span>
             <span class="phone"><video class="onboard" src="../assets/goals/onboarding.mp4" poster="../assets/goals/onboarding-poster.webp" muted loop playsinline preload="metadata"></video></span>
-            <span class="phone"><img style="--lq:url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACwBACdASoUACkAPu1crU2ppKSiMBqqqTAdiWcA0UQeOsSsKxX/hE2ueWRrhRwAAP7waKD3GsuP0DlTHlqDCl+k/i6ClxjvDYeY0PkGLnrWqn3BVVDb+MCRKG1wfku8dqA7lZCO9m9dicsnCzqMDMnvs0h2JCY+20+yPaYHFgh+WYTYiAIWQMwkxqYAAA==)" class="lq" src="../assets/goals/my-goals.webp" alt="" width="464" height="950" loading="lazy" decoding="async"></span>
+            <span class="phone"><img style="--lq:url(data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACwBACdASoUACkAPu1mrk2ppaSiKqwBMB2JZwDRRBZuvQmDb52xwAFAFNhPrucAAP7x9fVNsxSrV7tp8pxfHv2XgK0UwHCw4JfJLvte+/wmXTpyj9eKmU0M+rGn0kpUEgdKX0P1OXHGuS7tTf+a7g7/1lgegydOedB7zMgSahabrwAA)" class="lq" src="../assets/goals/my-goals.webp" alt="" width="464" height="950" loading="lazy" decoding="async"></span>
           </span>
           <span class="sr">The moment a patient receives new goals from their dietitian, onboarding that sets their first daily goals, and goal tracking since the last appointment.</span>
         </a>
@@ -766,7 +790,7 @@ html.gal-open{overflow:hidden}
         </div>
       </li>
       <li class="spot">
-        <div class="cover  grain story"><div class="frame on stat"><b>25%</b><span>more covered new patients made it to a first appointment</span></div><div class="frame"><div class="pay"><span class="phone"><img style="--lq:url(data:image/webp;base64,UklGRjYBAABXRUJQVlA4ICoBAADQBgCdASoUACsAPu1usVKppiSipWmZMB2JQBcVkj60pCh2zfpFl0CeQ0FT9SWeILPcIh/urHv9ui0ksmVEejQA/kmyHl+AYi8p6zbaH9ZNXVnI2HkEfYP4LJNdF977UOdi+oxndynpxiiut3T46LCyIunwlqxezzdp3EsBo2ViLGorOjUx8aUIuMoyeA1G1q6TA9lmPsfey0R+bnBbn/YEf7UmuTBXTQdjmdpro3fRBnuisTp+JSkFYPFU5JajI0XvKLOxn4fg7cMSY5gDRVT2pL1TMe5ZW4vgAVynamGARERY7NSkMhfGeWmOaXdtlAXMjRkpnluU1tUMDmpdHoOSau4SYNBT7cLn4oXRZSpdtz30Qv5oHeqb/C4gWspT3xTnSZDpKGqEAAAA)" class="lq" src="../assets/spotlight/payment-login.webp" alt="Signing up on the phone: one field for a phone number, over a photo of a patient." width="563" height="1218" loading="lazy" decoding="async"></span><span class="phone"><img style="--lq:url(data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAAAQBgCdASoUACsAPu1oq0+ppaOiKqoBMB2JQBgbgvv87R8CsO7euoGkfRlp+SO1DLKtLpX0DG5r58AA/t/Dg2NXBKbnbNG2rcAX40ELTz0+Y3Un4ot+hI27m37xnG5LquyuzQznKu5arRKzOgSpW531oN8AawrWCVkiUF8i+g7BVjGtmyPcpiaSS1GSUgm0VAOfoQXOGoVH05uzSv/oIThYFowvBzAD4yPW8T6e3AmsTQyq5cHqFHADDv6NTY3HLvrFFoCpU9BJG8nQA9gAAA==)" class="lq" src="../assets/spotlight/payment-message.webp" alt="Before paying, the patient writes a first message to their dietitian, Jane, about what they hope to get from their sessions." width="563" height="1218" loading="lazy" decoding="async"></span><span class="phone"><img style="--lq:url(data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADwBQCdASoUACwAPtVWok2oJKMiOrmYAQAaiWcA0nMuCYTy43HbIBXGJzClZOS0VWLDQNm/+NzAAAD+86Oi5hGnXneCLv3SrA0wVCs3UJqSsPmYMn8+hN4+MgBzCcdaKAKwyorly2inDcwh/1pdLKWz/wLSDLNWmNFERN4NmqVPL8yF1ibckWqMjfNGGWAReX/7YJuLRTCafgcT0gRs7MRJgqii2FV1JBlieEGd1q/IZHTw3oQxxXmJz16AAA==)" class="lq" src="../assets/spotlight/payment-phone.webp" alt="The payment step on the phone: a card or Apple Pay, and a note that the patient pays $0 today." width="464" height="1022" loading="lazy" decoding="async"></span></div></div><span class="marks" aria-hidden="true"><i class="on"></i><i></i></span><button class="st-nav st-prev" type="button" aria-label="Previous image"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="16,5 16,19 6,12" fill="currentColor"/></svg></button><button class="st-nav st-next" type="button" aria-label="Next image"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="8,5 8,19 18,12" fill="currentColor"/></svg></button><button class="spot-plus" type="button" aria-label="Open this story full screen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5v-4h4M13.5 9.5v4h-4"/></svg></button></div>
+        <div class="cover  grain story"><div class="frame on stat"><b>25%</b><span>more covered new patients made it to a first appointment</span></div><div class="frame"><div class="pay"><span class="phone"><img style="--lq:url(data:image/webp;base64,UklGRjIBAABXRUJQVlA4ICYBAADQBgCdASoUACsAPu1wsVKppiSipWmZMB2JQBerMaBKHbN+kWXRxn82apFNPxc+iGvHsKi0TLgH1d1ejq8/jSAA/kmyHj8SVRwsoFbbsHN2q2Y9XlrNewTXgWhBxk1TcueqzDpXnwXfciTClnc7+2FLpoiQxDsVGSdvamCM6T9QtQkFtBr3mCgVGR0YIwtJF7X2gdxDvoDqoLkrsBJfEF5XbAQ1Jp4yOW6l7MzyQqoprQ0oZG/oO+Jrbl+Ti5A1uuoeAZGpZmPD0KDGGVtxzQQujTPi6POnD1Qu0t3yIUI9/2B+vv38e5dmpM2aXdtkkJEp6HgnIc3R2myQq7OYNCxUsvhzQdLe+sG0EQtRGBOZmMnwFJM0+7cshlasrjXsNx9CS6AAAAA=)" class="lq" src="../assets/spotlight/payment-login.webp" alt="Signing up on the phone: one field for a phone number, over a photo of a patient." width="563" height="1218" loading="lazy" decoding="async"></span><span class="phone"><img style="--lq:url(data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAAAwBgCdASoUACsAPu1orE+ppaQiKqoBMB2JQBerAvv86hMB4VGROwDK7NHj8uSsQjPL4C0l633z8OEAAP7fw4NjVwSm52zRtlIYvuYP8NC7XEdkzFGaN8YnS2xqFo7MzPV6SLKq1yaGQMwWhvxlPmDTQLlD3XNcEgMbDdsyWhsb/xEgVeJeBM6t0NTB4XpMWSjWrwzN2QR0hbBmR5CB3bDDbFOisShHG92Ej/UtgQEoxy8GOq3WNFHDFbGCgXnqF+wSUXVjfRD3mQ2QA4Rst4AA)" class="lq" src="../assets/spotlight/payment-message.webp" alt="Before paying, the patient writes a first message to their dietitian, Jane, about what they hope to get from their sessions." width="563" height="1218" loading="lazy" decoding="async"></span><span class="phone"><img style="--lq:url(data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAADwBQCdASoUACwAPtVYoU2oJSMiOrmYAQAaiWcA0jQehhPzL4/HMWt14sTNWX/TBvJUxr7/jHatIAD+86fGR56U7+V0UMoReuCXdanAyvEzOxj23Gbky9Sh1XiZGb853xxV/8tqDkX7sBkTe3IE6OUsqh84BJfn2wGthN61aRD3IjwtVsfR0wzmUgxpq0gvsYfm5w0MGDFtpTu4TGLXC38DHZIDgg8i32AtpCyA9PGg2Zu9JF/HmIK7DoODq6NadlOLc3QvXogAAA==)" class="lq" src="../assets/spotlight/payment-phone.webp" alt="The payment step on the phone: a card or Apple Pay, and a note that the patient pays $0 today." width="464" height="1022" loading="lazy" decoding="async"></span></div></div><span class="marks" aria-hidden="true"><i class="on"></i><i></i></span><button class="st-nav st-prev" type="button" aria-label="Previous image"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="16,5 16,19 6,12" fill="currentColor"/></svg></button><button class="st-nav st-next" type="button" aria-label="Next image"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="8,5 8,19 18,12" fill="currentColor"/></svg></button><button class="spot-plus" type="button" aria-label="Open this story full screen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5v-4h4M13.5 9.5v4h-4"/></svg></button></div>
         <div class="spot-text">
         <p class="spot-tag">Fay Nutrition<i class="dot"></i>iOS, Android, Web</p>
         <p class="spot-line">My onboarding redesign made one crucial change to the payment page, resulting in 25% more covered new patients making it to their first visit.</p>
@@ -865,6 +889,7 @@ html.gal-open{overflow:hidden}
 <div class="overlay" id="overlay" hidden aria-hidden="true">
   <div class="wrap grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 </div>
+<canvas class="glow" id="glow" aria-hidden="true"></canvas>
 
 <script>
 (()=>{
@@ -1078,6 +1103,95 @@ html.gal-open{overflow:hidden}
     const sel = ()=>{ const r=document.createRange(); r.selectNodeContents(document.getElementById('addr')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); done(false); };
     try { navigator.clipboard.writeText(addr).then(()=>done(true), sel); } catch(e){ sel(); }
   });
+
+  // cursor light: one soft body. Its centre chases the cursor on a slightly under-damped spring (a little lag, a little give).
+  // Its outline is 18 points, each with its own spring toward a target radius: longer behind the motion, a touch shorter in
+  // front, so it stretches, wobbles and settles like liquid. The outline is blurred (canvas shadow,
+  // which every browser supports) and coloured with gradients whose bright point sits toward the cursor.
+  // When the cursor stops it does not keep animating: it settles, then slowly dims away (about 5s), and comes back as soon as
+  // the cursor moves again.
+  const glow = document.getElementById('glow');
+  const startGlow = () => { if (window.glowLight || !glow || !glow.getContext) return;   // also started on demand by the preview's tuner
+    const g = glow.getContext('2d');
+    const R = 138, BLUR = 110, N = 18, M = 2 * (R * 2 + BLUR * 2), Q = .5;   // M: offscreen box (CSS px); Q: offscreen scale, soft light needs no more
+    const off = document.createElement('canvas'); off.height = Math.round(M * Q); off.width = off.height * 2;   // left half: the light; right half: the solid shape that casts it
+    const o = off.getContext('2d');
+    const P = Array.from({length:N}, (_, i) => ({ a:i / N * 6.2832, r:R, v:0, ph:i * 2.39 }));
+    const grain = document.createElement('canvas'); grain.width = grain.height = 128;   // fine 1px specks that knock tiny holes in the light
+    { const q = grain.getContext('2d');
+      const d = q.createImageData(128, 128); for (let i = 3; i < d.data.length; i += 4) d.data[i] = Math.random() ** 3 * 255; q.putImageData(d, 0, 0); }
+    const pat = g.createPattern(grain, 'repeat');
+    let frames = 0, tx = 0, ty = 0, cx = 0, cy = 0, vx = 0, vy = 0, raf = 0, last = 0, seen = false, col = {}, dim = 0, moved = 0, trav = 0, hold = null;
+    const readCols = () => { const cs = getComputedStyle(document.documentElement);
+      for (const k of ['core', 'ice', 'lilac', 'mist', 'deep']) col[k] = (cs.getPropertyValue('--glow-' + k) || '#fff').trim();
+      col.grain = parseFloat(cs.getPropertyValue('--glow-grain')) || .3; };   // grain shows more on light paper, less in dark
+    const rgba = (h, a) => { h = h.replace('#', ''); return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`; };
+    const size = () => { glow.width = innerWidth; glow.height = innerHeight; };
+    size(); addEventListener('resize', size);
+    const frame = t => {
+      const dt = Math.min(.033, (t - (last || t)) / 1000) || .016; last = t; frames++;
+      if (hold) { tx = hold[0]; ty = hold[1]; moved = t; }   // the preview's tuner parks the light where it can be seen
+      vx += (70 * (tx - cx) - 11 * vx) * dt; vy += (70 * (ty - cy) - 11 * vy) * dt;
+      cx += vx * dt; cy += vy * dt;
+      const sp = Math.hypot(vx, vy), dir = Math.atan2(vy, vx), st = Math.min(sp / 1400, .55);   // stretch grows with speed, capped
+      let moving = sp; trav += sp * dt;   // the colour washes turn with distance travelled, not time, so a still light stays still
+      for (const p of P) {
+        const c = Math.cos(p.a - dir);   // 1 = front (direction of travel), -1 = back
+        const target = R * (1 + st * (c < 0 ? 1.1 * c * c : -.28 * c * c) - st * .18 * (1 - c * c));   // long tail, flatter front, slimmer sides
+        p.v += (190 * (target - p.r) - 9 * p.v) * dt; p.r += p.v * dt;   // under-damped: it jiggles a little as it settles
+        moving += Math.abs(p.v);
+      }
+      // 1) the outline's blurred silhouette, offscreen (drawn far away, its shadow cast into view)
+      const h = off.height / 2, FAR = off.height;   // shape drawn in the right half, its blurred shadow cast into the left half (never off-canvas: some browsers skip those shadows)
+      o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, off.width, off.height);
+      o.save(); o.shadowColor = '#000'; o.shadowBlur = BLUR * Q; o.shadowOffsetX = -FAR; o.fillStyle = '#000';
+      o.beginPath();
+      const pt = i => { const p = P[(i + N) % N]; return [h + FAR + Math.cos(p.a) * p.r * Q, h + Math.sin(p.a) * p.r * Q]; };
+      const mid = i => { const [x1, y1] = pt(i), [x2, y2] = pt(i + 1); return [(x1 + x2) / 2, (y1 + y2) / 2]; };
+      o.moveTo(...mid(-1));
+      for (let i = 0; i < N; i++) o.quadraticCurveTo(...pt(i), ...mid(i));
+      o.fill(); o.restore();
+      // 2) colour it: ice core toward the cursor over a lilac → mist blue body, then two washes drifting in opposite directions,
+      //    cornflower (the darkest) and lilac (the lightest), so the three colours keep mixing as it moves
+      const lx = Math.max(-1, Math.min(1, (tx - cx) / R)) * R * .55, ly = Math.max(-1, Math.min(1, (ty - cy) / R)) * R * .55;
+      const fx = h + lx * Q, fy = h + ly * Q;
+      o.globalCompositeOperation = 'source-in';
+      let gr = o.createRadialGradient(fx, fy, 0, h, h, R * 1.7 * Q);
+      gr.addColorStop(0, rgba(col.core, 1)); gr.addColorStop(.3, rgba(col.ice, .9)); gr.addColorStop(.65, rgba(col.mist, .55)); gr.addColorStop(1, rgba(col.mist, 0));
+      o.fillStyle = gr; o.fillRect(0, 0, off.width, off.height);
+      o.globalCompositeOperation = 'source-atop';
+      const wash = (c, ang, dist, rad, a) => { const wx = h + Math.cos(ang) * dist * Q, wy = h + Math.sin(ang) * dist * Q;
+        const w = o.createRadialGradient(wx, wy, 0, wx, wy, rad * Q); w.addColorStop(0, rgba(c, a)); w.addColorStop(1, rgba(c, 0));
+        o.fillStyle = w; o.fillRect(0, 0, off.width, off.height); };
+      wash(col.deep, trav * .0012 + 2, R * .6, R * 1.6, .7);   // wide, low-contrast washes so the colours melt into each other
+      wash(col.lilac, -trav * .0016, R * .5, R * 1.5, .7);
+      wash(col.core, Math.atan2(ly, lx), Math.hypot(lx, ly) * .9, R * .8, .7);   // keeps the brightest point leading
+      // 3) onto the page, then grain
+      const x0 = cx - M / 2, y0 = cy - M / 2;
+      g.clearRect(0, 0, glow.width, glow.height);
+      const still = t - moved > 350;   // stopped: fade slowly (~5s); moving: back to full quickly (~0.3s)
+      dim = still ? Math.max(0, dim - dt / 5) : Math.min(1, dim + dt / .3);
+      const ga = dim * dim * (3 - 2 * dim), rs = document.documentElement.style;   // where the rules light up, and how much
+      rs.setProperty('--gx', (cx + lx * .6).toFixed(1) + 'px'); rs.setProperty('--gy', (cy + ly * .6).toFixed(1) + 'px'); rs.setProperty('--ga', (ga * (glow.classList.contains('on') ? 1 : 0)).toFixed(3));
+      g.globalAlpha = ga; g.drawImage(off, 0, 0, off.height, off.height, x0, y0, M, M); g.globalAlpha = 1;
+      g.globalCompositeOperation = 'destination-out'; g.globalAlpha = col.grain * dim; g.fillStyle = pat; g.fillRect(x0, y0, M, M); g.globalAlpha = 1;
+      g.globalCompositeOperation = 'source-over';
+      raf = (dim > 0 || moving > 3) ? requestAnimationFrame(frame) : (last = 0, 0);   // sleeps once it has settled and faded
+    };
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      tx = e.clientX; ty = e.clientY; moved = performance.now();
+      if (!seen) { seen = true; cx = tx; cy = ty; }
+      if (!glow.classList.contains('on')) { readCols(); glow.classList.add('on'); }
+      if (!raf) raf = requestAnimationFrame(frame);
+    }, {passive:true});
+    document.documentElement.addEventListener('mouseleave', () => glow.classList.remove('on'));
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readCols);
+    new MutationObserver(readCols).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+    window.glowLight = { readCols, state:() => ({ ...col, frames }), hold:p => { hold = p; moved = performance.now(); readCols(); if (p && !seen) { seen = true; cx = p[0]; cy = p[1]; } if (!raf) raf = requestAnimationFrame(frame); } };   // for the preview's tuner
+  };
+  if (matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference)').matches) startGlow();
+  window.glowStart = startGlow;
 
   // layout grid overlay: G key or footer toggle
   const ov = document.getElementById('overlay'), tg = document.getElementById('gridToggle');

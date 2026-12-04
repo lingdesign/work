@@ -22,7 +22,10 @@ function person(svg, d, img, x, y, r, name, sub, id) {
   const cp = mk("clipPath", {id}, d); mk("circle", {cx:x, cy:y, r}, cp);
   const g = mk("g", {}, svg);
   mk("circle", {class:"ring", cx:x, cy:y, r:r + 2}, g);
-  mk("image", {href:img, x:x - r, y:y - r, width:2 * r, height:2 * r, "clip-path":`url(#${id})`, preserveAspectRatio:"xMidYMid slice"}, g);
+  // the photos come pre-cut round, with a soft edge of their own; drawn 8% larger so the clip (same centre as the ring) makes the
+  // only edge. Otherwise a browser rounding the image's position by a pixel shows that soft edge, and the ring looks off-centre.
+  const s = r * 1.08;
+  mk("image", {href:img, x:x - s, y:y - s, width:2 * s, height:2 * s, "clip-path":`url(#${id})`, preserveAspectRatio:"xMidYMid slice"}, g);
   if (name) mk("text", {class:"who-n", x, y:y + r + 20, "text-anchor":"middle"}, g).textContent = name;
   if (sub) mk("text", {class:"who-s", x, y:y + r + 36, "text-anchor":"middle"}, g).textContent = sub;
   return g;

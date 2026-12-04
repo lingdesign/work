@@ -165,6 +165,10 @@ def main(main_dir):
     if OUT.exists(): shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copytree(main_dir / "assets", OUT / "assets")
+    # review copies of proposed main-site changes, unlinked and noindex (preview/make_goals.py)
+    if (ROOT / "preview" / "make_goals.py").exists():
+        import subprocess
+        subprocess.run([sys.executable, str(ROOT / "preview" / "make_goals.py"), str(main_dir), str(OUT / "preview")], check=True, stdout=subprocess.DEVNULL)
     for f in CASE_STUDIES + ["sculpture.html", ".nojekyll"]:
         shutil.copy2(main_dir / f, OUT / f)
 

@@ -581,6 +581,31 @@ html.gal-open{overflow:hidden}
 .linkbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media (min-width:1024px){ .site-foot h2{grid-column:1 / span 7} .foot-note{grid-column:8 / -1;grid-row:1;align-self:end} .contact{grid-column:8 / -1;align-self:start} }
 
+/* ── cursor light: one soft blob of light (~160px radius) that trails the pointer across the paper, drawn on a canvas.
+   It moves like a drop of liquid with some resistance: the body lags the cursor on a spring, its outline stretches out
+   behind the motion and flattens a little in front, then wobbles back to round when it stops. Its brightest point sits
+   toward the cursor, so the light always leads. Fine grain is punched out of it so it reads as light on paper.
+   Behind the content (z-index -1): it lifts only the paper, never cards, covers or text. Mouse only; off for reduced motion.
+   Colours (design system, set by Ling in the tuner): rose at the core; light mode lilac, mist blue, cornflower; dark mode mist blue, lilac, sky, blue. ── */
+.glow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .7s ease}
+.glow.on{opacity:var(--glow-o)}
+:root{--glow-grain:.55;--glow-o:.95;--glow-core:#FCD8E0;--glow-ice:#EEDDF6;--glow-lilac:#EEDDF6;--glow-mist:#B0CDF1;--glow-deep:#92BAEC}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--glow-o:.4;--glow-core:#FCD8E0;--glow-ice:#B0CDF1;--glow-lilac:#EEDDF6;--glow-mist:#699FCB;--glow-deep:#365CBD;--glow-grain:.27} }
+:root[data-theme="dark"]{--glow-o:.4;--glow-core:#FCD8E0;--glow-ice:#B0CDF1;--glow-lilac:#EEDDF6;--glow-mist:#699FCB;--glow-deep:#365CBD;--glow-grain:.27}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion: reduce){ .glow{display:none} }
+
+/* hairlines catch the cursor light: the part of a rule under the light turns lilac (dark) or cornflower (light: a pale line
+   on pale paper needs colour, not more white). One gradient, fixed to the viewport, centred where the light's bright point is;
+   the script sets --gx/--gy/--ga. With no light running (touch, reduced motion) --ga stays 0 and nothing shows. */
+:root{--rule-hi:146 186 236;--rule-a:1}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--rule-hi:238 221 246;--rule-a:.58} }
+:root[data-theme="dark"]{--rule-hi:238 221 246;--rule-a:.58}
+.project{position:relative}
+.project::before,.cs-next::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;pointer-events:none}
+.project::before,.cs-next::before,.pre-facts::before{
+  background-image:radial-gradient(200px circle at var(--gx,-999px) var(--gy,-999px),rgb(var(--rule-hi) / calc(var(--ga,0) * var(--rule-a))),rgb(var(--rule-hi) / 0) 100%);
+  background-attachment:fixed}
+
 /* ── grid overlay (press G) ── */
 .overlay{position:fixed;inset:0;pointer-events:none;z-index:30}
 .overlay .wrap,.overlay .grid{height:100%}
@@ -784,8 +809,9 @@ html.gal-open{overflow:hidden}
 .cs-qcard.bubble{position:relative;flex:1 1 100%;background:#fff;color:#17151F;border-radius:32px;padding:var(--s-5);filter:drop-shadow(0 1px 1px rgba(23,21,31,.05)) drop-shadow(0 6px 14px rgba(104,92,214,.08))}
 .q-tail{position:absolute;width:38px;height:57px;fill:#fff;left:calc(50% - 19px);top:-47px;transform:rotate(90deg)}   /* phones above it: the tail points up */
 .q-who{align-self:stretch;display:flex;align-items:center;justify-content:flex-start;gap:var(--s-3);text-align:left}   /* one line, from the left edge, like the quote */
-.q-av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px #fff,0 1px 3px rgba(23,21,31,.12)}
-.cs-before .q-av,.cb-web img.q-av{width:40px;height:40px;flex:none;margin:0;border-radius:50%;box-shadow:0 0 0 2px #fff,0 1px 3px rgba(23,21,31,.12)}   /* not the portal screenshot's sizing */
+.q-av{box-sizing:border-box;width:44px;height:44px;margin:-2px;border:2px solid #fff;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 1px 3px rgba(23,21,31,.12)}
+.q-av.lq{background:#fff!important}   /* ring is a border on the photo itself, so the two always share a centre; white (not the blurred preview) behind the photo's own round edge */
+.cs-before .q-av,.cb-web img.q-av{box-sizing:border-box;width:44px;height:44px;flex:none;margin:-2px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 3px rgba(23,21,31,.12)}   /* not the portal screenshot's sizing */
 .q-who b + span{font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase}
 .cs-qcard.bubble blockquote p{font-size:var(--fs-body)} .cs-qcard.bubble .q-icon{width:48px;height:48px} .cs-qcard.bubble figcaption{color:#5D5970} .cs-qcard.bubble .q-icon{color:#4A4FC8}
 /* a web view beside a phone */
@@ -916,7 +942,7 @@ html.gal-open{overflow:hidden}
 /* three phones in one frame */
 .cs-shot.three .phone{--w:min(27cqw, 41cqh)}
 /* next project */
-.cs-next{margin-top:var(--section);padding-block:var(--s-8) var(--section);row-gap:var(--s-6);align-items:center;border-top:1px solid var(--line)}   /* a hairline closes the case study */
+.cs-next{position:relative;margin-top:var(--section);padding-block:var(--s-8) var(--section);row-gap:var(--s-6);align-items:center;border-top:1px solid var(--line)}   /* a hairline closes the case study */
 .cs-next-text{grid-column:1 / -1;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-3)}
 .cs-next-text > *{margin:0} .cs-next .cs-kicker{color:var(--ink-2)} .cs-next .pill{margin-top:var(--s-4)}
 .cs-next-thesis{color:var(--ink-2);max-width:28em}
@@ -981,7 +1007,7 @@ html.gal-open{overflow:hidden}
         <h2 id="s2">One more item would have buried it, so I redesigned the appointment blade</h2>
         <div class="cs-body"><p>From interviewing providers and talking with the provider team, I knew the appointment blade on the calendar is the page providers look at most: they manage appointments and join calls from it. But it had been asked to hold so many actions and so much information that one more item would be easy to miss. The design team had wanted to redesign it for a long time; it had never been the priority.</p><p>In the second week, I hosted a jam with the design team to redesign it around the clearest main task a provider has at any moment, and got it approved by the PM. Who and when come first, then the one action that matters now, Join call, then chart notes. Nudges sit apart, at the bottom.</p></div>
       </div>
-      <figure class="cs-fig"><div class="ba-row"><div class="cs-before" role="group" aria-label="Before: the old appointment blade with the new nudge and reminder added on, at a laptop’s screen height. The fixed Edit appointment bar sits right under Join appointment, and the client falls below the screen."><p class="cb-tag">Before<i class="dot"></i>Adding to the old blade</p><div class="ba-shot"><img style="--lq:url(data:image/webp;base64,UklGRh4BAABXRUJQVlA4WAoAAAAQAAAAEwAANwAAQUxQSE0AAAABZ2AkktT07EsUiiAkoAQREa/ixjagqrZtiAYyyKABHUSQYCihAA10EGCM5fma/yL6PwG59WFyfbJBqX/C4MHYJ7WxQyUxAgkXIKMLBwBWUDggqgAAANAGAJ0BKhQAOAA+7WSpTqmlo6IwGAoBMB2JZwDQGBER80GJu6t89JrXIEwLViGsm3cnYFvyhZWeNhhAumDoAAD+8DnV/fs0x1s9CMZ7/gNZYIjaMuWNDDRhS/IREpCxqaQ4Yj5GYB1lVY+MtyyODmOCZSwc3rLA4+CXOOUDZ/fmn+voESFUaDI2F6RPTA0NLVyk16d9xNnbFvYpL/otEKUIT1l99VRc40gA)" class="lq" src="assets/provider/blade-crowded-fold.webp" alt="" width="700" height="1944" loading="lazy" decoding="async"><i class="ba-fold" aria-hidden="true"><span>Laptop screen ends</span></i></div><p class="st-l">No client on screen<span class="lp-note">The fixed Edit bar crowds Join appointment</span></p></div><div class="cs-before cs-sky" role="group" aria-label="After: the redesigned blade at the same height. The client comes first, Join call sits in the middle, and the health profile nudge at the bottom, all on screen."><p class="cb-tag">After<i class="dot"></i>Redesigned</p><div class="ba-shot"><img style="--lq:url(data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABQBQCdASoUACwAPu1ip02ppaOiMBqqqTAdiWUAAD2sqqrnLJ2Zxj6Y809UgA9MvhtGehwA/vA5xuGaV/wnIH5s7HX0zNoFqv2nJHZ0Ikbgs4WMe9BxLRRG9S7s4fBjPJjFpWMnOm3/Ma/DY9WTnAVEW0pL9gpThuBN38KLR/L2AA==)" class="lq" src="assets/provider/blade-after-panel.webp" alt="" width="700" height="1547" loading="lazy" decoding="async"><i class="ba-fold ba-fold-ok" aria-hidden="true"></i></div><p class="st-l">The client first, Join call in the middle<span class="lp-note">Everything a provider needs fits on screen</span></p></div></div><figcaption>The same screen height. Before, the fixed Edit bar crowds Join appointment and the client falls off screen. After, the blade starts with who the appointment is with.</figcaption></figure>
+      <figure class="cs-fig"><div class="ba-row"><div class="cs-before" role="group" aria-label="Before: the old appointment blade with the new nudge and reminder added on, at a laptop’s screen height. The fixed Edit appointment bar sits right under Join appointment, and the client falls below the screen."><p class="cb-tag">Before<i class="dot"></i>Adding to the old blade</p><div class="ba-shot"><img style="--lq:url(data:image/webp;base64,UklGRiABAABXRUJQVlA4WAoAAAAQAAAAEwAANwAAQUxQSEwAAAABX6CmkRQ4fAcd1a8DDYggIuJpekNdF0JVbdsQDWRQQQgNNCCBFhLI8AoM6nnvy/gX0f8JQB5TaEPJEoxP2JU8RKi5TFO0RnRB6RcOVlA4IK4AAACQBgCdASoUADgAPu1kqU6ppaOiMBgKATAdiWcA0QgREfM/3P7OLxdScGd5/QVt3vhSYyIM6fslEXNZB/uwAP7wOdGBH7KfvT4cyWdLr+35t+IOGKPXKrtNmmTTsKvBm2Z+xHR8kHXJTI+fx7NnG9HJcOGcrXzYMlUcHxJ++2Eq4WPoX0suMoF9oQjHz/9ONXpRlO+wMQ+x9vkThvFsjwB/ydbePsLV/PsBZTV+AAA=)" class="lq" src="assets/provider/blade-crowded-fold.webp" alt="" width="700" height="1944" loading="lazy" decoding="async"><i class="ba-fold" aria-hidden="true"><span>Laptop screen ends</span></i></div><p class="st-l">No client on screen<span class="lp-note">The fixed Edit bar crowds Join appointment</span></p></div><div class="cs-before cs-sky" role="group" aria-label="After: the redesigned blade at the same height. The client comes first, Join call sits in the middle, and the health profile nudge at the bottom, all on screen."><p class="cb-tag">After<i class="dot"></i>Redesigned</p><div class="ba-shot"><img style="--lq:url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBQCdASoUACwAPu1ip02ppaMiMBqqqTAdiWUAAD2ty8niy2Zd/axI2sFQpgscTxaIAAAAAP7wOcbhmlf8JyB+bOx19M0NRVuVxHXt9en8g7MERGqf0gfcBOIV/xYZ9x7OUd2xMaQTpadws5bPw2PVk5wR21Jtb6HtQumAN4S0FJWXgAA=)" class="lq" src="assets/provider/blade-after-panel.webp" alt="" width="700" height="1547" loading="lazy" decoding="async"><i class="ba-fold ba-fold-ok" aria-hidden="true"></i></div><p class="st-l">The client first, Join call in the middle<span class="lp-note">Everything a provider needs fits on screen</span></p></div></div><figcaption>The same screen height. Before, the fixed Edit bar crowds Join appointment and the client falls off screen. After, the blade starts with who the appointment is with.</figcaption></figure>
     </section>
     <section class="cs-sec grid" aria-labelledby="s3">
       <p class="cs-kicker">03<i class="dot"></i>States</p>
@@ -1087,6 +1113,7 @@ html.gal-open{overflow:hidden}
 
 <div class="overlay" id="overlay" hidden aria-hidden="true">
   <div class="wrap grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<canvas class="glow" id="glow" aria-hidden="true"></canvas>
 
 <script>
 /* Always open a case study at its top. The artifact viewer can keep the scroll position of the page you came from,
@@ -1158,6 +1185,95 @@ html.gal-open{overflow:hidden}
     const sel = ()=>{ const r=document.createRange(); r.selectNodeContents(document.getElementById('addr')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); done(false); };
     try { navigator.clipboard.writeText(addr).then(()=>done(true), sel); } catch(e){ sel(); }
   });
+
+  // cursor light: one soft body. Its centre chases the cursor on a slightly under-damped spring (a little lag, a little give).
+  // Its outline is 18 points, each with its own spring toward a target radius: longer behind the motion, a touch shorter in
+  // front, so it stretches, wobbles and settles like liquid. The outline is blurred (canvas shadow,
+  // which every browser supports) and coloured with gradients whose bright point sits toward the cursor.
+  // When the cursor stops it does not keep animating: it settles, then slowly dims away (about 5s), and comes back as soon as
+  // the cursor moves again.
+  const glow = document.getElementById('glow');
+  const startGlow = () => { if (window.glowLight || !glow || !glow.getContext) return;   // also started on demand by the preview's tuner
+    const g = glow.getContext('2d');
+    const R = 138, BLUR = 110, N = 18, M = 2 * (R * 2 + BLUR * 2), Q = .5;   // M: offscreen box (CSS px); Q: offscreen scale, soft light needs no more
+    const off = document.createElement('canvas'); off.height = Math.round(M * Q); off.width = off.height * 2;   // left half: the light; right half: the solid shape that casts it
+    const o = off.getContext('2d');
+    const P = Array.from({length:N}, (_, i) => ({ a:i / N * 6.2832, r:R, v:0, ph:i * 2.39 }));
+    const grain = document.createElement('canvas'); grain.width = grain.height = 128;   // fine 1px specks that knock tiny holes in the light
+    { const q = grain.getContext('2d');
+      const d = q.createImageData(128, 128); for (let i = 3; i < d.data.length; i += 4) d.data[i] = Math.random() ** 3 * 255; q.putImageData(d, 0, 0); }
+    const pat = g.createPattern(grain, 'repeat');
+    let frames = 0, tx = 0, ty = 0, cx = 0, cy = 0, vx = 0, vy = 0, raf = 0, last = 0, seen = false, col = {}, dim = 0, moved = 0, trav = 0, hold = null;
+    const readCols = () => { const cs = getComputedStyle(document.documentElement);
+      for (const k of ['core', 'ice', 'lilac', 'mist', 'deep']) col[k] = (cs.getPropertyValue('--glow-' + k) || '#fff').trim();
+      col.grain = parseFloat(cs.getPropertyValue('--glow-grain')) || .3; };   // grain shows more on light paper, less in dark
+    const rgba = (h, a) => { h = h.replace('#', ''); return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`; };
+    const size = () => { glow.width = innerWidth; glow.height = innerHeight; };
+    size(); addEventListener('resize', size);
+    const frame = t => {
+      const dt = Math.min(.033, (t - (last || t)) / 1000) || .016; last = t; frames++;
+      if (hold) { tx = hold[0]; ty = hold[1]; moved = t; }   // the preview's tuner parks the light where it can be seen
+      vx += (70 * (tx - cx) - 11 * vx) * dt; vy += (70 * (ty - cy) - 11 * vy) * dt;
+      cx += vx * dt; cy += vy * dt;
+      const sp = Math.hypot(vx, vy), dir = Math.atan2(vy, vx), st = Math.min(sp / 1400, .55);   // stretch grows with speed, capped
+      let moving = sp; trav += sp * dt;   // the colour washes turn with distance travelled, not time, so a still light stays still
+      for (const p of P) {
+        const c = Math.cos(p.a - dir);   // 1 = front (direction of travel), -1 = back
+        const target = R * (1 + st * (c < 0 ? 1.1 * c * c : -.28 * c * c) - st * .18 * (1 - c * c));   // long tail, flatter front, slimmer sides
+        p.v += (190 * (target - p.r) - 9 * p.v) * dt; p.r += p.v * dt;   // under-damped: it jiggles a little as it settles
+        moving += Math.abs(p.v);
+      }
+      // 1) the outline's blurred silhouette, offscreen (drawn far away, its shadow cast into view)
+      const h = off.height / 2, FAR = off.height;   // shape drawn in the right half, its blurred shadow cast into the left half (never off-canvas: some browsers skip those shadows)
+      o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, off.width, off.height);
+      o.save(); o.shadowColor = '#000'; o.shadowBlur = BLUR * Q; o.shadowOffsetX = -FAR; o.fillStyle = '#000';
+      o.beginPath();
+      const pt = i => { const p = P[(i + N) % N]; return [h + FAR + Math.cos(p.a) * p.r * Q, h + Math.sin(p.a) * p.r * Q]; };
+      const mid = i => { const [x1, y1] = pt(i), [x2, y2] = pt(i + 1); return [(x1 + x2) / 2, (y1 + y2) / 2]; };
+      o.moveTo(...mid(-1));
+      for (let i = 0; i < N; i++) o.quadraticCurveTo(...pt(i), ...mid(i));
+      o.fill(); o.restore();
+      // 2) colour it: ice core toward the cursor over a lilac → mist blue body, then two washes drifting in opposite directions,
+      //    cornflower (the darkest) and lilac (the lightest), so the three colours keep mixing as it moves
+      const lx = Math.max(-1, Math.min(1, (tx - cx) / R)) * R * .55, ly = Math.max(-1, Math.min(1, (ty - cy) / R)) * R * .55;
+      const fx = h + lx * Q, fy = h + ly * Q;
+      o.globalCompositeOperation = 'source-in';
+      let gr = o.createRadialGradient(fx, fy, 0, h, h, R * 1.7 * Q);
+      gr.addColorStop(0, rgba(col.core, 1)); gr.addColorStop(.3, rgba(col.ice, .9)); gr.addColorStop(.65, rgba(col.mist, .55)); gr.addColorStop(1, rgba(col.mist, 0));
+      o.fillStyle = gr; o.fillRect(0, 0, off.width, off.height);
+      o.globalCompositeOperation = 'source-atop';
+      const wash = (c, ang, dist, rad, a) => { const wx = h + Math.cos(ang) * dist * Q, wy = h + Math.sin(ang) * dist * Q;
+        const w = o.createRadialGradient(wx, wy, 0, wx, wy, rad * Q); w.addColorStop(0, rgba(c, a)); w.addColorStop(1, rgba(c, 0));
+        o.fillStyle = w; o.fillRect(0, 0, off.width, off.height); };
+      wash(col.deep, trav * .0012 + 2, R * .6, R * 1.6, .7);   // wide, low-contrast washes so the colours melt into each other
+      wash(col.lilac, -trav * .0016, R * .5, R * 1.5, .7);
+      wash(col.core, Math.atan2(ly, lx), Math.hypot(lx, ly) * .9, R * .8, .7);   // keeps the brightest point leading
+      // 3) onto the page, then grain
+      const x0 = cx - M / 2, y0 = cy - M / 2;
+      g.clearRect(0, 0, glow.width, glow.height);
+      const still = t - moved > 350;   // stopped: fade slowly (~5s); moving: back to full quickly (~0.3s)
+      dim = still ? Math.max(0, dim - dt / 5) : Math.min(1, dim + dt / .3);
+      const ga = dim * dim * (3 - 2 * dim), rs = document.documentElement.style;   // where the rules light up, and how much
+      rs.setProperty('--gx', (cx + lx * .6).toFixed(1) + 'px'); rs.setProperty('--gy', (cy + ly * .6).toFixed(1) + 'px'); rs.setProperty('--ga', (ga * (glow.classList.contains('on') ? 1 : 0)).toFixed(3));
+      g.globalAlpha = ga; g.drawImage(off, 0, 0, off.height, off.height, x0, y0, M, M); g.globalAlpha = 1;
+      g.globalCompositeOperation = 'destination-out'; g.globalAlpha = col.grain * dim; g.fillStyle = pat; g.fillRect(x0, y0, M, M); g.globalAlpha = 1;
+      g.globalCompositeOperation = 'source-over';
+      raf = (dim > 0 || moving > 3) ? requestAnimationFrame(frame) : (last = 0, 0);   // sleeps once it has settled and faded
+    };
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      tx = e.clientX; ty = e.clientY; moved = performance.now();
+      if (!seen) { seen = true; cx = tx; cy = ty; }
+      if (!glow.classList.contains('on')) { readCols(); glow.classList.add('on'); }
+      if (!raf) raf = requestAnimationFrame(frame);
+    }, {passive:true});
+    document.documentElement.addEventListener('mouseleave', () => glow.classList.remove('on'));
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readCols);
+    new MutationObserver(readCols).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+    window.glowLight = { readCols, state:() => ({ ...col, frames }), hold:p => { hold = p; moved = performance.now(); readCols(); if (p && !seen) { seen = true; cx = p[0]; cy = p[1]; } if (!raf) raf = requestAnimationFrame(frame); } };   // for the preview's tuner
+  };
+  if (matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference)').matches) startGlow();
+  window.glowStart = startGlow;
 
   // layout grid overlay: G key or footer toggle
   const ov = document.getElementById('overlay'), tg = document.getElementById('gridToggle');
