@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Goals Redesign</title>
 <meta name="robots" content="noindex, nofollow">
-<script id="depth-boot">(function(){var d;var m=location.search.match(/[?&]view=(tldr|dive)/);if(m)d=m[1];if(!d){try{d=localStorage.getItem("depth")}catch(e){}}document.documentElement.setAttribute("data-depth",d==="dive"?"dive":"tldr")})()</script>
+<script id="depth-boot">(function(){var d;var m=location.search.match(/[?&]view=(tldr|dive)/);if(m)d=m[1];if(!d&&matchMedia("(min-width:1200px)").matches){try{d=localStorage.getItem("depth")}catch(e){}}document.documentElement.setAttribute("data-depth",d==="dive"?"dive":"tldr")})()</script>
 <script id="theme-boot">(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(!t){var m=location.search.match(/[?&]theme=(dark|light)/);if(m)t=m[1]}if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)})()</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Goals redesign: a case study by Ling-Hsuan Wang, lead designer.">
@@ -966,7 +966,6 @@ html[data-depth="tldr"] .dive-only,html[data-depth="dive"] .tldr-only{display:no
 .depth-tg.ready .dp-bead{transition:transform .5s cubic-bezier(.3,1.45,.5,1)}
 html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
 @media (prefers-reduced-motion:reduce){.depth-tg .dp-bead{transition:none!important}}
-.depth-row{grid-column:1 / -1;display:flex;margin-top:var(--s-5)}
 .ix-depth{margin:calc(var(--s-6) * -1 + var(--s-4)) 0 var(--s-6)}
 .ix-depth .depth-tg{height:30px;padding:3px}
 .ix-depth .depth-tg button{min-width:0;padding:0 10px;line-height:24px;font-size:var(--fs-label)}
@@ -986,7 +985,7 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
     <a href="./#work">Work</a>
     <a href="./#about">About</a>
     <a href="#contact">Contact</a>
-    
+    <button class="theme-tg" type="button" aria-pressed="false" aria-label="Switch to dark mode"><span class="tg-bead" aria-hidden="true"></span><svg class="tg-sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></svg><svg class="tg-moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.6 10.4A6 6 0 0 1 5.6 2.4a6 6 0 1 0 8 8z"/></svg></button>
   </nav>
 </header>
 
@@ -996,7 +995,6 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
     <p class="cs-kicker">Patient and dietitian apps<i class="dot"></i><span class="nw">iOS, Android, Web</span></p>
     <h1 class="cs-title">Goals redesign</h1>
     <p class="cs-thesis">From a dopamine hit to strengthening the patient–provider relationship.</p>
-    <div class="depth-row"><div class="depth-tg" role="radiogroup" aria-label="How much detail"><span class="dp-bead" aria-hidden="true"></span><button type="button" role="radio" data-depth="tldr" aria-checked="true">TLDR</button><button type="button" role="radio" data-depth="dive" aria-checked="false">Dive in</button></div></div>
     <dl class="pre-facts">
       <div><dt>Company</dt><dd>Fay Nutrition</dd></div>
       <div><dt>Role</dt><dd>Lead designer</dd></div>
