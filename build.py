@@ -111,6 +111,14 @@ def company_page(work_html, slug, page):
                    lambda m: m.group(1) + esc(page["hello"]) + m.group(2), t)
     if n != 1: raise BuildError(f"{where}: bio not found")
 
+    # optional: leave the location out of the header and link preview text
+    if page.get("location", "").strip().lower() == "hide":
+        role = page.get("role", "Senior product designer")
+        t = edit_once(t, "Senior product designer, based in New York</span>", esc(role) + "</span>", f"{where}: location (header)")
+        if page.get("role-short"):
+            t = edit_once(t, '<span class="role-short" aria-hidden="true">Sr. product designer', '<span class="role-short" aria-hidden="true">' + esc(page["role-short"]), f"{where}: short role")
+        t = re.sub(r'<span class="loc"><svg class="pin".*?</svg>NYC</span>', '', t, count=1, flags=re.S)
+        t = t.replace("senior product designer in New York.", "senior product designer.").replace("Senior product designer, based in New York.", "Senior product designer.")
     # optional footer line, in place of the one every /work page shares
     if page.get("footer"):
         t = edit_once(t, "I’m looking for my next Staff or Senior role on a team building products people rely on. Always happy to talk about product, design, and creative practice.",

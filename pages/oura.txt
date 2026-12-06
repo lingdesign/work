@@ -3,6 +3,11 @@
 # a high craft bar; Figma and AI prototyping tested against real data; research and analytics; behavior change and motion
 # (nice to have). Not healthcare: no "patients". Copy reuses lines Ling already approved, unchanged.
 
+# no city in the header for this page
+location: hide
+role: Senior product designer in healthcare
+role-short: Sr. designer, healthcare
+
 headline: Designing products people trust,
 headline2: from onboarding to daily habit.
 
