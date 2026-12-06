@@ -1,0 +1,19 @@
+# Oura · Senior Product Designer, Movement team · ring + app turning sleep, readiness and activity data into daily action
+# The post asks for: turning complex biometric data into clear, actionable mobile experiences; end-to-end ownership with
+# a high craft bar; Figma and AI prototyping tested against real data; research and analytics; behavior change and motion
+# (nice to have). Not healthcare: no "patients". Copy reuses lines Ling already approved, unchanged.
+
+headline: Designing products people trust,
+headline2: from onboarding to daily habit.
+
+hello: Hi, I'm Ling. I design consumer mobile apps that are beautiful, intentional and clear, distilling complex workflows down to the details that make each step feel right.
+
+order: goals, provider, monument
+
+lines:
+- Redesigned daily goals for long-term retention, building DAU on real progress.
+- Designed daily habits around people's emotional connection with their provider.
+- Used data to show one requested to-do would pile up 36 at once, then redefined it.
+- Directed an onboarding animation that sets a calm pace, our engineer's favorite screen.
+- Saved a celebration animation from the cut by working out the technical fix with our engineers.
+- Built the provider appointment redesign in Claude Code and merged it to production myself.

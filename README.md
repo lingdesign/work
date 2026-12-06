@@ -75,6 +75,7 @@ longer finds its text on the main site.
 | /work/honeydew | Senior Product Designer | | |
 | /work/liftoff | Senior Product Designer | | |
 | /work/garner | Staff Product Designer | | |
+| /work/oura | Senior Product Designer, Movement | | |
 
 When a role closes for good, keep its page a few months (recruiters reopen links), then delete its
 `pages/` file and add a redirect to /work.
