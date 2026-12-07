@@ -90,7 +90,10 @@ if __name__ == "__main__":
         if not rules: continue
         olds = [r.split(">")[0].strip() for r in rules[0].split(";") if ">" in r]
         home = pathlib.Path(__file__).parent / "docs" / src.stem
+        role = re.findall(r'role-long">[^<]*<', (home / "index.html").read_text())
         for href in set(re.findall(r'href="([^"#:]+\.html)"', (home / "index.html").read_text())):
+            if re.findall(r'role-long">[^<]*<', (home / href).resolve().read_text()) != role:
+                problems.append(f"{src.stem}: {href} header role differs from the landing page")
             target = (home / href).resolve()
             text = re.sub(r'(?:src|href|poster)="[^"]*"|url\([^)]*\)', "", target.read_text())
             text = re.sub(r"<script\b.*?</script>|<style\b.*?</style>", "", text, flags=re.S)

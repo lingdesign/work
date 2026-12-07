@@ -108,6 +108,19 @@ def swap_words(t, rules):
     return t
 
 
+def header_role(t, page, where):
+    """Optional: a different role in the header and no location (e.g. "location: hide", "role: …", "role-short: …")."""
+    esc = lambda s: html.escape(s, quote=False)
+    if page.get("location", "").strip().lower() == "hide":
+        role = page.get("role", "Senior product designer")
+        t = edit_once(t, "Senior product designer, based in New York</span>", esc(role) + "</span>", f"{where}: location (header)")
+        if page.get("role-short"):
+            t = edit_once(t, '<span class="role-short" aria-hidden="true">Sr. product designer', '<span class="role-short" aria-hidden="true">' + esc(page["role-short"]), f"{where}: short role")
+        t = re.sub(r'<span class="loc"><svg class="pin".*?</svg>NYC</span>', '', t, count=1, flags=re.S)
+        t = t.replace("senior product designer in New York.", "senior product designer.").replace("Senior product designer, based in New York.", "Senior product designer.")
+    return t
+
+
 def company_page(work_html, slug, page):
     t, where = work_html, f"pages/{slug}.txt"
     esc = lambda s: html.escape(s, quote=False)
@@ -129,14 +142,7 @@ def company_page(work_html, slug, page):
                    lambda m: m.group(1) + esc(page["hello"]) + m.group(2), t)
     if n != 1: raise BuildError(f"{where}: bio not found")
 
-    # optional: leave the location out of the header and link preview text
-    if page.get("location", "").strip().lower() == "hide":
-        role = page.get("role", "Senior product designer")
-        t = edit_once(t, "Senior product designer, based in New York</span>", esc(role) + "</span>", f"{where}: location (header)")
-        if page.get("role-short"):
-            t = edit_once(t, '<span class="role-short" aria-hidden="true">Sr. product designer', '<span class="role-short" aria-hidden="true">' + esc(page["role-short"]), f"{where}: short role")
-        t = re.sub(r'<span class="loc"><svg class="pin".*?</svg>NYC</span>', '', t, count=1, flags=re.S)
-        t = t.replace("senior product designer in New York.", "senior product designer.").replace("Senior product designer, based in New York.", "Senior product designer.")
+    t = header_role(t, page, where)
     t = swap_words(t, page.get("swap", ""))
     # optional footer line, in place of the one every /work page shares
     if page.get("footer"):
@@ -219,10 +225,10 @@ def main(main_dir):
         if letter_src.exists():
             out_html = add_letter(out_html, letter_src, slug)
         (OUT / slug).mkdir()
-        if page.get("swap"):
+        if page.get("swap") or page.get("location", "").strip().lower() == "hide":
             # this company gets its own copies of the case studies, with its words, one folder down
             for f in CASE_STUDIES:
-                c = swap_words((OUT / f).read_text(), page["swap"])
+                c = swap_words(header_role((OUT / f).read_text(), page, f"{slug}/{f}"), page.get("swap", ""))
                 c = re.sub(r"""((?:src|href|poster)=["'])(?=assets/|sculpture\.html)""", r"\1../", c)
                 c = re.sub(r'url\((["\']?)(?=assets/)', r"url(\1../", c)
                 c = re.sub(r'href="index\.html', 'href="./', c)
