@@ -83,6 +83,20 @@ if __name__ == "__main__":
     shots = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
     if shots: shots.mkdir(parents=True, exist_ok=True)
     problems = asyncio.run(main(shots))
+    # a page that swaps words (e.g. patient > member) must link only to case studies that use its words too
+    import posixpath
+    for src in (pathlib.Path(__file__).parent / "pages").glob("*.txt"):
+        rules = re.findall(r"^swap:\s*(.+)$", src.read_text(), re.M)
+        if not rules: continue
+        olds = [r.split(">")[0].strip() for r in rules[0].split(";") if ">" in r]
+        home = pathlib.Path(__file__).parent / "docs" / src.stem
+        for href in set(re.findall(r'href="([^"#:]+\.html)"', (home / "index.html").read_text())):
+            target = (home / href).resolve()
+            text = re.sub(r'(?:src|href|poster)="[^"]*"|url\([^)]*\)', "", target.read_text())
+            text = re.sub(r"<script\b.*?</script>|<style\b.*?</style>", "", text, flags=re.S)
+            for w in olds:
+                if re.search(rf"(?i)\b{w}s?\b", text):
+                    problems.append(f"{src.stem}: links to {href}, which still says \"{w}\"")
     if problems:
         print("\n".join(problems)); sys.exit(f"{len(problems)} problem(s)")
     print("all pages pass")
