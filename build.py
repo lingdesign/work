@@ -90,6 +90,24 @@ def fit_headline(page_html, where, width="7.2em"):
 LONG_HEADLINE, HEADLINE_SCALE, HEADLINE_VW = 40, 0.8, 9.6
 
 
+def swap_words(t, rules):
+    """Swap words a company doesn't use (e.g. "patient > member") in what people read: text, alt text, labels, page
+    descriptions. Never in file names, links, classes, scripts or styles. Keeps capitals and a plural "s"."""
+    for rule in [r for r in rules.split(";") if ">" in r]:
+        old, new = [w.strip() for w in rule.split(">", 1)]
+        pat = re.compile(r"\b" + re.escape(old) + r"(s?)\b", re.I)
+        def word(m, new=new):
+            out = new + m.group(1)
+            return out[0].upper() + out[1:] if m.group(0)[0].isupper() else out
+        readable = re.compile(r'((?:alt|title|aria-label|placeholder)="|<meta (?:name|property)="(?:description|og:description|og:title|og:image:alt|twitter:[a-z:]+)" content=")([^"]*)')
+        def tag(m):
+            return readable.sub(lambda a: a.group(1) + pat.sub(word, a.group(2)), m.group(0))
+        parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>|<[^>]*>)", t, flags=re.S | re.I)
+        t = "".join(pat.sub(word, x) if i % 2 == 0 else (x if x[:7].lower() in ("<script", "<style>", "<style ") else tag(re.match(r".*", x, re.S)))
+                    for i, x in enumerate(parts))
+    return t
+
+
 def company_page(work_html, slug, page):
     t, where = work_html, f"pages/{slug}.txt"
     esc = lambda s: html.escape(s, quote=False)
@@ -119,18 +137,7 @@ def company_page(work_html, slug, page):
             t = edit_once(t, '<span class="role-short" aria-hidden="true">Sr. product designer', '<span class="role-short" aria-hidden="true">' + esc(page["role-short"]), f"{where}: short role")
         t = re.sub(r'<span class="loc"><svg class="pin".*?</svg>NYC</span>', '', t, count=1, flags=re.S)
         t = t.replace("senior product designer in New York.", "senior product designer.").replace("Senior product designer, based in New York.", "Senior product designer.")
-    # optional: swap words in the page's text and alt text, never in file paths or links (e.g. "swap: patient > member")
-    for rule in [r for r in page.get("swap", "").split(";") if ">" in r]:
-        old, new = [w.strip() for w in rule.split(">", 1)]
-        def word(m, old=old, new=new):
-            w = m.group(0)
-            out = new + w[len(old):]                       # keeps a plural "s"
-            return out[0].upper() + out[1:] if w[0].isupper() else out
-        pat = re.compile(r"\b" + re.escape(old) + r"s?\b", re.I)
-        parts = re.split(r'((?:src|href|srcset|poster|content|style)="[^"]*")', t)
-        t = "".join(x if i % 2 else pat.sub(word, x) for i, x in enumerate(parts))
-        # the page's own description and preview text are content="" attributes: swap those too
-        t = re.sub(r'(<meta (?:name|property)="(?:description|og:description|og:title|twitter:[a-z]+)" content=")([^"]*)', lambda m: m.group(1) + pat.sub(word, m.group(2)), t)
+    t = swap_words(t, page.get("swap", ""))
     # optional footer line, in place of the one every /work page shares
     if page.get("footer"):
         t = edit_once(t, "I’m looking for my next Staff or Senior role on a team building products people rely on. Always happy to talk about product, design, and creative practice.",
@@ -212,6 +219,15 @@ def main(main_dir):
         if letter_src.exists():
             out_html = add_letter(out_html, letter_src, slug)
         (OUT / slug).mkdir()
+        if page.get("swap"):
+            # this company gets its own copies of the case studies, with its words, one folder down
+            for f in CASE_STUDIES:
+                c = swap_words((OUT / f).read_text(), page["swap"])
+                c = re.sub(r"""((?:src|href|poster)=["'])(?=assets/|sculpture\.html)""", r"\1../", c)
+                c = re.sub(r'url\((["\']?)(?=assets/)', r"url(\1../", c)
+                c = re.sub(r'href="index\.html', 'href="./', c)
+                (OUT / slug / f).write_text(c)
+            out_html = re.sub(r'href="\.\./(' + "|".join(re.escape(f) for f in CASE_STUDIES) + ')', r'href="\1', out_html)
         (OUT / slug / "index.html").write_text(fit_headline(out_html, f"pages/{slug}.txt", page.get("headline-width", "7.2em")))
         images.append((OUT / slug / "og.jpg", title))
         print(f"  /work/{slug}/")
