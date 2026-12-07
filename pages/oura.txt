@@ -5,6 +5,8 @@
 
 # no city in the header for this page
 location: hide
+# Oura calls its users members
+swap: patient > member
 role: Senior product designer in healthcare
 role-short: Sr. designer, healthcare
 

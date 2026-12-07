@@ -119,6 +119,18 @@ def company_page(work_html, slug, page):
             t = edit_once(t, '<span class="role-short" aria-hidden="true">Sr. product designer', '<span class="role-short" aria-hidden="true">' + esc(page["role-short"]), f"{where}: short role")
         t = re.sub(r'<span class="loc"><svg class="pin".*?</svg>NYC</span>', '', t, count=1, flags=re.S)
         t = t.replace("senior product designer in New York.", "senior product designer.").replace("Senior product designer, based in New York.", "Senior product designer.")
+    # optional: swap words in the page's text and alt text, never in file paths or links (e.g. "swap: patient > member")
+    for rule in [r for r in page.get("swap", "").split(";") if ">" in r]:
+        old, new = [w.strip() for w in rule.split(">", 1)]
+        def word(m, old=old, new=new):
+            w = m.group(0)
+            out = new + w[len(old):]                       # keeps a plural "s"
+            return out[0].upper() + out[1:] if w[0].isupper() else out
+        pat = re.compile(r"\b" + re.escape(old) + r"s?\b", re.I)
+        parts = re.split(r'((?:src|href|srcset|poster|content|style)="[^"]*")', t)
+        t = "".join(x if i % 2 else pat.sub(word, x) for i, x in enumerate(parts))
+        # the page's own description and preview text are content="" attributes: swap those too
+        t = re.sub(r'(<meta (?:name|property)="(?:description|og:description|og:title|twitter:[a-z]+)" content=")([^"]*)', lambda m: m.group(1) + pat.sub(word, m.group(2)), t)
     # optional footer line, in place of the one every /work page shares
     if page.get("footer"):
         t = edit_once(t, "I’m looking for my next Staff or Senior role on a team building products people rely on. Always happy to talk about product, design, and creative practice.",
