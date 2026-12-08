@@ -106,7 +106,8 @@ def after_fig(html, marker, add):
     return html[:b] + add + "\n    " + html[b:]
 
 s = after_fig(s, "The loading moment sets the pace", motion)
-s = after_fig(s, "Patients now practice their dietitian", outcome)
+if "oc-fig" not in s:   # the main site now carries the reviews itself
+    s = after_fig(s, "Patients now practice their dietitian", outcome)
 a = "a stronger care relationship between appointments.</p>"
 if s.count(a) != 1: raise SystemExit("outcome text changed on the main site")
 s = s.replace(a, a + company)
