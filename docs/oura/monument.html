@@ -146,9 +146,13 @@ p{text-wrap:pretty}
   /* drawn as one wide ellipse (75% of the width, so it meets the sides at a slant) rather than two squashed corners,
      which bent sharply at the edges and ran flat across the middle */
   --arc:clamp(28px, 5vw, 72px);--ry:calc(var(--arc) * 3.93);display:flex;
-  -webkit-mask:linear-gradient(#000 0 0) top / 100% calc(100% - var(--arc) + 1px) no-repeat,radial-gradient(ellipse 75% var(--ry) at 50% calc(100% - var(--ry)),#000 calc(100% - 1.5px),transparent 100%);
-  mask:linear-gradient(#000 0 0) top / 100% calc(100% - var(--arc) + 1px) no-repeat,radial-gradient(ellipse 75% var(--ry) at 50% calc(100% - var(--ry)),#000 calc(100% - 1.5px),transparent 100%);
-  min-height:max(600px, min(100svh, 1000px));background:var(--w-base);
+  /* the edge deepens as the page scrolls (script sets --edge, 0 → --edge-max): the hero is --edge-max taller than it looks,
+     overlapping the next section, and the mask uncovers that extra painted texture as you scroll, so the hero itself grows.
+     --ew is the curve's width, --soft its feathered edge, eased (not a straight ramp, which reads as a hard line on dark). */
+  --edge-max:0px;--edge:0px;--ew:75%;--soft:1.5px;margin-bottom:calc(-1 * var(--edge-max));
+  -webkit-mask:linear-gradient(#000 0 0) top / 100% calc(100% - var(--edge-max) - var(--ry) + 1px) no-repeat,radial-gradient(ellipse var(--ew) calc(var(--ry) + var(--edge)) at 50% calc(100% - var(--edge-max) - var(--ry)),#000 calc(100% - var(--soft)),rgba(0,0,0,.86) calc(100% - var(--soft) * .75),rgba(0,0,0,.55) calc(100% - var(--soft) * .5),rgba(0,0,0,.22) calc(100% - var(--soft) * .25),rgba(0,0,0,.05) calc(100% - var(--soft) * .08),transparent 100%);
+  mask:linear-gradient(#000 0 0) top / 100% calc(100% - var(--edge-max) - var(--ry) + 1px) no-repeat,radial-gradient(ellipse var(--ew) calc(var(--ry) + var(--edge)) at 50% calc(100% - var(--edge-max) - var(--ry)),#000 calc(100% - var(--soft)),rgba(0,0,0,.86) calc(100% - var(--soft) * .75),rgba(0,0,0,.55) calc(100% - var(--soft) * .5),rgba(0,0,0,.22) calc(100% - var(--soft) * .25),rgba(0,0,0,.05) calc(100% - var(--soft) * .08),transparent 100%);
+  min-height:calc(max(600px, min(100svh, 1000px)) + var(--edge-max));background:var(--w-base);
   --hz:84%}
 .world{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--w-base)}
 /* watercolor field: a few broad horizontal purple washes (see paintWorld); one butter-yellow stroke marks the horizon the sculpture stands on */
@@ -161,7 +165,7 @@ p{text-wrap:pretty}
 .stage3d.ready{opacity:1}   /* hidden until the sculpture has its layout, light and backdrop, then fades in once */
 @media (prefers-reduced-motion: reduce){ .stage3d{transition:none} }   /* the system's scheme, like the sculpture page inside, so a frame never paints an opaque backdrop when the visitor picks the other look */
 
-.hero-grid{flex:1;width:100%;padding-block:var(--s-5) calc(var(--s-5) + var(--arc));grid-template-rows:auto 1fr auto auto var(--s-7) auto}
+.hero-grid{flex:1;width:100%;padding-block:var(--s-5) calc(var(--s-5) + var(--arc) + var(--edge-max));grid-template-rows:auto 1fr auto auto var(--s-7) auto}
 .hero-grid > *{position:relative;z-index:3}
 .hero-grid > .headline{z-index:1}
 /* top bar: wordmark left, role line centred on the page, nav right (desktop). Phones: role line top right, nav moves to the bottom row. */
@@ -216,11 +220,11 @@ p{text-wrap:pretty}
   .hero-grid{grid-template-rows:auto 1fr auto auto var(--s-7) auto}
   /* a little shorter than the screen, so the nav sits well above the fold and the next section peeks in;
      the sculpture's horizon follows the title up (see sendLayout) */
-  .hero{min-height:max(540px, min(calc(100svh - 64px), 1000px))}
+  .hero{min-height:calc(max(540px, min(calc(100svh - 64px), 1000px)) + var(--edge-max))}
   .top{display:contents}
   .top .mark{grid-row:1;grid-column:1 / span 2;align-self:center}
   .top .role{grid-row:1;grid-column:3 / -1;justify-self:end;align-self:center;text-align:right}
-  .hero-grid{padding-bottom:var(--s-7)}   /* the nav sits well clear of the fold */
+  .hero-grid{padding-bottom:calc(var(--s-7) + var(--edge-max))}   /* the nav sits well clear of the fold */
   .top .nav{grid-row:6;grid-column:1 / -1;justify-self:center;align-self:center;gap:0;font-size:var(--fs-body);line-height:1.5}
   .top .nav a{color:var(--ink);padding-block:var(--s-2)}   /* full ink: this is the page's main navigation on phones */
   .top .nav a + a::before{content:"";display:inline-block;width:.3em;height:.3em;border-radius:50%;background:var(--ink-2);vertical-align:.18em;margin:0 .9em}
@@ -554,11 +558,17 @@ html.gal-open{overflow:hidden}
 /* ── footer ── */
 /* the footer sits in the hero's world (its painted washes, captured as world-light / world-dark), with the hero's grain,
    and rises into the page on the same arc the hero ends with */
-.site-foot{position:relative;isolation:isolate;overflow:hidden;--arc:clamp(28px, 5vw, 72px);--grain:.5;
-  margin-top:var(--s-8);
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10C0 3.6 18 .5 46.6.7C48.4.8 49.3 1.9 50 2.9C50.7 1.9 51.6.8 53.4.7C82 .5 100 3.6 100 10Z'/%3E%3C/svg%3E") top / 100% var(--arc) no-repeat,linear-gradient(#000,#000) 0 calc(var(--arc) - 1px) / 100% 100% no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10C0 3.6 18 .5 46.6.7C48.4.8 49.3 1.9 50 2.9C50.7 1.9 51.6.8 53.4.7C82 .5 100 3.6 100 10Z'/%3E%3C/svg%3E") top / 100% var(--arc) no-repeat,linear-gradient(#000,#000) 0 calc(var(--arc) - 1px) / 100% 100% no-repeat;   /* an open book: two pages arc up and dip at the spine */
-  padding-block:calc(var(--s-9) + var(--arc) * .5) var(--s-7);background:#E6E3F3 url(../assets/world-light.webp) center 62% / cover no-repeat}
+/* the top edge mirrors the hero's: one wide ellipse with an eased, feathered edge, the glow colours along its rim, and it
+   rises further as the footer scrolls into view (script sets --fe, 0 → --fe-max; --fe-max of extra room sits above it) */
+.site-foot{position:relative;isolation:isolate;overflow:hidden;--arc:clamp(28px, 5vw, 72px);--ry:calc(var(--arc) * 3.93);--grain:.5;
+  --fe-max:0px;--fe:0px;--few:75%;--fsoft:1.5px;
+  margin-top:0;   /* the footer's own top room (for the rise) is the gap; the rise never covers the section above */
+  -webkit-mask:linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--fe-max) - var(--ry) + 1px) no-repeat,radial-gradient(ellipse var(--few) calc(var(--ry) + var(--fe)) at 50% calc(var(--fe-max) + var(--ry)),#000 calc(100% - var(--fsoft)),rgba(0,0,0,.86) calc(100% - var(--fsoft) * .75),rgba(0,0,0,.55) calc(100% - var(--fsoft) * .5),rgba(0,0,0,.22) calc(100% - var(--fsoft) * .25),rgba(0,0,0,.05) calc(100% - var(--fsoft) * .08),transparent 100%);
+  mask:linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--fe-max) - var(--ry) + 1px) no-repeat,radial-gradient(ellipse var(--few) calc(var(--ry) + var(--fe)) at 50% calc(var(--fe-max) + var(--ry)),#000 calc(100% - var(--fsoft)),rgba(0,0,0,.86) calc(100% - var(--fsoft) * .75),rgba(0,0,0,.55) calc(100% - var(--fsoft) * .5),rgba(0,0,0,.22) calc(100% - var(--fsoft) * .25),rgba(0,0,0,.05) calc(100% - var(--fsoft) * .08),transparent 100%);
+  padding-block:calc(var(--s-7) + var(--arc) * .5 + var(--fe-max) * .6) var(--s-7);background:#E6E3F3 url(../assets/world-light.webp) center 62% / cover no-repeat}
+/* the glow along the top: warmth at the very edge, then the far-edge colour, then a little of the middle colour, then the world */
+.site-foot::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(to bottom,var(--fg-4,transparent) 0,var(--fg-3,transparent) calc(var(--fe-max) + var(--arc) * .9),var(--fg-2,transparent) calc(var(--fe-max) + var(--arc) * 2.6),transparent calc(var(--fe-max) + var(--arc) * 5))}
 .site-foot::after{z-index:-1}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .site-foot{background-color:#16216F;background-image:url(../assets/world-dark.webp);--grain:.22} }
 :root[data-theme="dark"] .site-foot{background-color:#16216F;background-image:url(../assets/world-dark.webp);--grain:.22}
@@ -606,6 +616,15 @@ html.gal-open{overflow:hidden}
 .project::before,.cs-next::before,.pre-facts::before{
   background-image:radial-gradient(200px circle at var(--gx,-999px) var(--gy,-999px),rgb(var(--rule-hi) / calc(var(--ga,0) * var(--rule-a))),rgb(var(--rule-hi) / 0) 100%);
   background-attachment:fixed}
+
+/* ── liquid light in the project covers ──
+   When the cursor enters a cover, it brings the light in with it: soft pools of the palette drift and swirl behind the phones
+   like coloured liquid, stirred by the cursor's movement, with the brightest light where the cursor is. Behind the phones
+   and under the cover's grain; mouse only; off for reduced motion. */
+.cover-light{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s ease;filter:blur(14px);transform:scale(1.06)}
+.p-visual.lit .cover-light{opacity:var(--cl-o,.85)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--cl-o:.7} }
+:root[data-theme="dark"]{--cl-o:.7}
 
 /* ── grid overlay (press G) ── */
 .overlay{position:fixed;inset:0;pointer-events:none;z-index:30}
@@ -1278,6 +1297,83 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
   };
   if (matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference)').matches) startGlow();
   window.glowStart = startGlow;
+
+  // liquid light in the project covers: a handful of soft colour pools on a flow field, stirred by the cursor
+  if (matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference)').matches) {
+    const COLS = ['#EEDDF6', '#B0CDF1', '#FCD8E0', '#92BAEC', '#FFE1C0', '#EDEEFE', '#C5C4F2'];   // lilac, mist blue, rose, cornflower, peach, ice, hero lavender
+    const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    document.querySelectorAll('.p-visual.cover').forEach(cov => {
+      let cv = null, g, W = 0, H = 0, raf = 0, last = 0, mx = .5, my = .5, pmx = .5, pmy = .5, inside = false, fade = 0, T = Math.random() * 100, B = [];
+      const S = 5;   // draw at 1/5 size: soft light needs no detail, and the CSS blur smooths it
+      const setup = () => {
+        if (!cv) { cv = document.createElement('canvas'); cv.className = 'cover-light'; cv.setAttribute('aria-hidden', 'true'); cov.prepend(cv); g = cv.getContext('2d'); }
+        const r = cov.getBoundingClientRect(); W = Math.max(8, Math.round(r.width / S)); H = Math.max(8, Math.round(r.height / S)); cv.width = W; cv.height = H;
+        if (!B.length) B = COLS.map((c, i) => ({ c:hex(c), x:Math.random(), y:Math.random(), vx:0, vy:0, r:.32 + Math.random() * .22, ph:i * 1.7 }));
+      };
+      const frame = t => {
+        const dt = Math.min(.05, (t - (last || t)) / 1000) || .016; last = t; T += dt;
+        const sx = (mx - pmx) / Math.max(dt, .008), sy = (my - pmy) / Math.max(dt, .008); pmx = mx; pmy = my;   // the cursor's own velocity
+        fade += ((inside ? 1 : 0) - fade) * (1 - Math.exp(-dt / .5));
+        for (const b of B) {
+          // a slow swirling current (two crossed sine fields read as a curl), a gentle pull toward the cursor, and a stir from its motion
+          const fx = Math.sin(b.y * 5.1 + T * .7 + b.ph) + .6 * Math.sin(b.y * 2.3 - T * .45), fy = Math.cos(b.x * 4.7 - T * .6 + b.ph) + .6 * Math.cos(b.x * 2.1 + T * .5);
+          const dx = mx - b.x, dy = my - b.y, d2 = dx * dx + dy * dy, near = Math.exp(-d2 / .06);
+          b.vx += (fx * .18 + dx * .35 * inside + sx * near * 1.6) * dt; b.vy += (fy * .18 + dy * .35 * inside + sy * near * 1.6) * dt;
+          b.vx *= Math.exp(-dt * 1.6); b.vy *= Math.exp(-dt * 1.6);
+          b.x += b.vx * dt; b.y += b.vy * dt;
+          if (b.x < -.1 || b.x > 1.1) b.vx *= -.8, b.x = Math.min(1.1, Math.max(-.1, b.x));
+          if (b.y < -.1 || b.y > 1.1) b.vy *= -.8, b.y = Math.min(1.1, Math.max(-.1, b.y));
+        }
+        g.clearRect(0, 0, W, H);
+        const R = Math.max(W, H);
+        for (const b of B) {
+          const x = b.x * W, y = b.y * H, rr = b.r * R * (1 + .08 * Math.sin(T * 1.3 + b.ph)), gr = g.createRadialGradient(x, y, 0, x, y, rr);
+          gr.addColorStop(0, `rgba(${b.c},.85)`); gr.addColorStop(.5, `rgba(${b.c},.4)`); gr.addColorStop(1, `rgba(${b.c},0)`);
+          g.fillStyle = gr; g.fillRect(0, 0, W, H);
+        }
+        const lx = mx * W, ly = my * H, lr = R * .38, wl = g.createRadialGradient(lx, ly, 0, lx, ly, lr);   // the light the cursor carries in
+        wl.addColorStop(0, 'rgba(255,255,255,.9)'); wl.addColorStop(.4, 'rgba(255,255,255,.35)'); wl.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = wl; g.fillRect(0, 0, W, H);
+        raf = (inside || fade > .01) ? requestAnimationFrame(frame) : (last = 0, 0);
+      };
+      const pos = e => { const r = cov.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width; my = (e.clientY - r.top) / r.height; };
+      cov.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; setup(); pos(e); pmx = mx; pmy = my; inside = true; cov.classList.add('lit');
+        for (const b of B) if (fade < .05) { b.x = mx + (Math.random() - .5) * .5; b.y = my + (Math.random() - .5) * .5; }   // the light pours in from where the cursor entered
+        if (!raf) raf = requestAnimationFrame(frame); });
+      cov.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') pos(e); }, {passive:true});
+      cov.addEventListener('pointerleave', () => { inside = false; cov.classList.remove('lit'); });
+    });
+  }
+
+  // the footer's top edge: the hero's edge, mirrored. Same colours; it rises over the whole last stretch of scrolling
+  // (range 0: from the moment the footer appears until the page ends)
+  {
+    const foot = document.querySelector('.site-foot');
+    const FOOT = {
+      light:{ strength:.4, edge:1, expand:140, range:0, width:58, depth:16, soft:120, c2:'#B0CDF1', c3:'#FCD8E0', c4:'#FFEFCF' },
+      dark: { strength:.59, edge:.6, expand:140, range:0, width:75, depth:16, soft:180, c2:'#699FCB', c3:'#4B3F72', c4:'' }
+    };
+    const dk = () => { const t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+    const ra = (h, a) => h ? `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a.toFixed(3)})` : 'transparent';
+    const rm = matchMedia('(prefers-reduced-motion: reduce)');
+    let fp = 0, fr = 0, fl = 0;
+    const style = () => { const F = FOOT[dk() ? 'dark' : 'light'];
+      foot.style.setProperty('--fe-max', Math.round(F.depth + F.expand) + 'px'); foot.style.setProperty('--few', F.width + '%'); foot.style.setProperty('--fsoft', F.soft + 'px');
+      foot.style.setProperty('--fg-4', ra(F.c4 || F.c3, (F.c4 ? .75 : .9) * F.edge)); foot.style.setProperty('--fg-3', ra(F.c3, .7 * F.edge)); foot.style.setProperty('--fg-2', ra(F.c2, .35 * F.strength)); return F; };
+    const step = t => {
+      const F = FOOT[dk() ? 'dark' : 'light'], dt = Math.min(.05, (t - (fl || t)) / 1000) || .016; fl = t;
+      const fb = foot.getBoundingClientRect(), seen = innerHeight - fb.top, rng = F.range || Math.max(200, Math.min(fb.height, document.documentElement.scrollHeight - innerHeight - (fb.top + scrollY - innerHeight))), x = Math.min(1, Math.max(0, seen / rng)), goal = rm.matches ? 1 : x * x * (3 - 2 * x);   // even all the way to the bottom of the page
+      fp += (goal - fp) * (1 - Math.exp(-dt / .25));
+      foot.style.setProperty('--fe', (F.depth + F.expand * fp).toFixed(1) + 'px');
+      fr = Math.abs(goal - fp) > .0008 ? requestAnimationFrame(step) : (fl = 0, 0);
+    };
+    if (foot) {
+      style(); requestAnimationFrame(step);
+      addEventListener('scroll', () => { if (!fr) fr = requestAnimationFrame(step); }, {passive:true});
+      new MutationObserver(() => { style(); if (!fr) fr = requestAnimationFrame(step); }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', style);
+    }
+  }
 
   // layout grid overlay: G key or footer toggle
   const ov = document.getElementById('overlay'), tg = document.getElementById('gridToggle');

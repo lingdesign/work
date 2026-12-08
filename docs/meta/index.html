@@ -154,9 +154,13 @@ p{text-wrap:pretty}
   /* drawn as one wide ellipse (75% of the width, so it meets the sides at a slant) rather than two squashed corners,
      which bent sharply at the edges and ran flat across the middle */
   --arc:clamp(28px, 5vw, 72px);--ry:calc(var(--arc) * 3.93);display:flex;
-  -webkit-mask:linear-gradient(#000 0 0) top / 100% calc(100% - var(--arc) + 1px) no-repeat,radial-gradient(ellipse 75% var(--ry) at 50% calc(100% - var(--ry)),#000 calc(100% - 1.5px),transparent 100%);
-  mask:linear-gradient(#000 0 0) top / 100% calc(100% - var(--arc) + 1px) no-repeat,radial-gradient(ellipse 75% var(--ry) at 50% calc(100% - var(--ry)),#000 calc(100% - 1.5px),transparent 100%);
-  min-height:max(600px, min(100svh, 1000px));background:var(--w-base);
+  /* the edge deepens as the page scrolls (script sets --edge, 0 → --edge-max): the hero is --edge-max taller than it looks,
+     overlapping the next section, and the mask uncovers that extra painted texture as you scroll, so the hero itself grows.
+     --ew is the curve's width, --soft its feathered edge, eased (not a straight ramp, which reads as a hard line on dark). */
+  --edge-max:0px;--edge:0px;--ew:75%;--soft:1.5px;margin-bottom:calc(-1 * var(--edge-max));
+  -webkit-mask:linear-gradient(#000 0 0) top / 100% calc(100% - var(--edge-max) - var(--ry) + 1px) no-repeat,radial-gradient(ellipse var(--ew) calc(var(--ry) + var(--edge)) at 50% calc(100% - var(--edge-max) - var(--ry)),#000 calc(100% - var(--soft)),rgba(0,0,0,.86) calc(100% - var(--soft) * .75),rgba(0,0,0,.55) calc(100% - var(--soft) * .5),rgba(0,0,0,.22) calc(100% - var(--soft) * .25),rgba(0,0,0,.05) calc(100% - var(--soft) * .08),transparent 100%);
+  mask:linear-gradient(#000 0 0) top / 100% calc(100% - var(--edge-max) - var(--ry) + 1px) no-repeat,radial-gradient(ellipse var(--ew) calc(var(--ry) + var(--edge)) at 50% calc(100% - var(--edge-max) - var(--ry)),#000 calc(100% - var(--soft)),rgba(0,0,0,.86) calc(100% - var(--soft) * .75),rgba(0,0,0,.55) calc(100% - var(--soft) * .5),rgba(0,0,0,.22) calc(100% - var(--soft) * .25),rgba(0,0,0,.05) calc(100% - var(--soft) * .08),transparent 100%);
+  min-height:calc(max(600px, min(100svh, 1000px)) + var(--edge-max));background:var(--w-base);
   --hz:84%}
 .world{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--w-base)}
 /* watercolor field: a few broad horizontal purple washes (see paintWorld); one butter-yellow stroke marks the horizon the sculpture stands on */
@@ -169,7 +173,7 @@ p{text-wrap:pretty}
 .stage3d.ready{opacity:1}   /* hidden until the sculpture has its layout, light and backdrop, then fades in once */
 @media (prefers-reduced-motion: reduce){ .stage3d{transition:none} }   /* the system's scheme, like the sculpture page inside, so a frame never paints an opaque backdrop when the visitor picks the other look */
 
-.hero-grid{flex:1;width:100%;padding-block:var(--s-5) calc(var(--s-5) + var(--arc));grid-template-rows:auto 1fr auto auto var(--s-7) auto}
+.hero-grid{flex:1;width:100%;padding-block:var(--s-5) calc(var(--s-5) + var(--arc) + var(--edge-max));grid-template-rows:auto 1fr auto auto var(--s-7) auto}
 .hero-grid > *{position:relative;z-index:3}
 .hero-grid > .headline{z-index:1}
 /* top bar: wordmark left, role line centred on the page, nav right (desktop). Phones: role line top right, nav moves to the bottom row. */
@@ -224,11 +228,11 @@ p{text-wrap:pretty}
   .hero-grid{grid-template-rows:auto 1fr auto auto var(--s-7) auto}
   /* a little shorter than the screen, so the nav sits well above the fold and the next section peeks in;
      the sculpture's horizon follows the title up (see sendLayout) */
-  .hero{min-height:max(540px, min(calc(100svh - 64px), 1000px))}
+  .hero{min-height:calc(max(540px, min(calc(100svh - 64px), 1000px)) + var(--edge-max))}
   .top{display:contents}
   .top .mark{grid-row:1;grid-column:1 / span 2;align-self:center}
   .top .role{grid-row:1;grid-column:3 / -1;justify-self:end;align-self:center;text-align:right}
-  .hero-grid{padding-bottom:var(--s-7)}   /* the nav sits well clear of the fold */
+  .hero-grid{padding-bottom:calc(var(--s-7) + var(--edge-max))}   /* the nav sits well clear of the fold */
   .top .nav{grid-row:6;grid-column:1 / -1;justify-self:center;align-self:center;gap:0;font-size:var(--fs-body);line-height:1.5}
   .top .nav a{color:var(--ink);padding-block:var(--s-2)}   /* full ink: this is the page's main navigation on phones */
   .top .nav a + a::before{content:"";display:inline-block;width:.3em;height:.3em;border-radius:50%;background:var(--ink-2);vertical-align:.18em;margin:0 .9em}
@@ -563,11 +567,17 @@ html.gal-open{overflow:hidden}
 /* ── footer ── */
 /* the footer sits in the hero's world (its painted washes, captured as world-light / world-dark), with the hero's grain,
    and rises into the page on the same arc the hero ends with */
-.site-foot{position:relative;isolation:isolate;overflow:hidden;--arc:clamp(28px, 5vw, 72px);--grain:.5;
-  margin-top:var(--s-8);
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10C0 3.6 18 .5 46.6.7C48.4.8 49.3 1.9 50 2.9C50.7 1.9 51.6.8 53.4.7C82 .5 100 3.6 100 10Z'/%3E%3C/svg%3E") top / 100% var(--arc) no-repeat,linear-gradient(#000,#000) 0 calc(var(--arc) - 1px) / 100% 100% no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10C0 3.6 18 .5 46.6.7C48.4.8 49.3 1.9 50 2.9C50.7 1.9 51.6.8 53.4.7C82 .5 100 3.6 100 10Z'/%3E%3C/svg%3E") top / 100% var(--arc) no-repeat,linear-gradient(#000,#000) 0 calc(var(--arc) - 1px) / 100% 100% no-repeat;   /* an open book: two pages arc up and dip at the spine */
-  padding-block:calc(var(--s-9) + var(--arc) * .5) var(--s-7);background:#E6E3F3 url(../assets/world-light.webp) center 62% / cover no-repeat}
+/* the top edge mirrors the hero's: one wide ellipse with an eased, feathered edge, the glow colours along its rim, and it
+   rises further as the footer scrolls into view (script sets --fe, 0 → --fe-max; --fe-max of extra room sits above it) */
+.site-foot{position:relative;isolation:isolate;overflow:hidden;--arc:clamp(28px, 5vw, 72px);--ry:calc(var(--arc) * 3.93);--grain:.5;
+  --fe-max:0px;--fe:0px;--few:75%;--fsoft:1.5px;
+  margin-top:0;   /* the footer's own top room (for the rise) is the gap; the rise never covers the section above */
+  -webkit-mask:linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--fe-max) - var(--ry) + 1px) no-repeat,radial-gradient(ellipse var(--few) calc(var(--ry) + var(--fe)) at 50% calc(var(--fe-max) + var(--ry)),#000 calc(100% - var(--fsoft)),rgba(0,0,0,.86) calc(100% - var(--fsoft) * .75),rgba(0,0,0,.55) calc(100% - var(--fsoft) * .5),rgba(0,0,0,.22) calc(100% - var(--fsoft) * .25),rgba(0,0,0,.05) calc(100% - var(--fsoft) * .08),transparent 100%);
+  mask:linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--fe-max) - var(--ry) + 1px) no-repeat,radial-gradient(ellipse var(--few) calc(var(--ry) + var(--fe)) at 50% calc(var(--fe-max) + var(--ry)),#000 calc(100% - var(--fsoft)),rgba(0,0,0,.86) calc(100% - var(--fsoft) * .75),rgba(0,0,0,.55) calc(100% - var(--fsoft) * .5),rgba(0,0,0,.22) calc(100% - var(--fsoft) * .25),rgba(0,0,0,.05) calc(100% - var(--fsoft) * .08),transparent 100%);
+  padding-block:calc(var(--s-7) + var(--arc) * .5 + var(--fe-max) * .6) var(--s-7);background:#E6E3F3 url(../assets/world-light.webp) center 62% / cover no-repeat}
+/* the glow along the top: warmth at the very edge, then the far-edge colour, then a little of the middle colour, then the world */
+.site-foot::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(to bottom,var(--fg-4,transparent) 0,var(--fg-3,transparent) calc(var(--fe-max) + var(--arc) * .9),var(--fg-2,transparent) calc(var(--fe-max) + var(--arc) * 2.6),transparent calc(var(--fe-max) + var(--arc) * 5))}
 .site-foot::after{z-index:-1}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .site-foot{background-color:#16216F;background-image:url(../assets/world-dark.webp);--grain:.22} }
 :root[data-theme="dark"] .site-foot{background-color:#16216F;background-image:url(../assets/world-dark.webp);--grain:.22}
@@ -615,6 +625,15 @@ html.gal-open{overflow:hidden}
 .project::before,.cs-next::before,.pre-facts::before{
   background-image:radial-gradient(200px circle at var(--gx,-999px) var(--gy,-999px),rgb(var(--rule-hi) / calc(var(--ga,0) * var(--rule-a))),rgb(var(--rule-hi) / 0) 100%);
   background-attachment:fixed}
+
+/* ── liquid light in the project covers ──
+   When the cursor enters a cover, it brings the light in with it: soft pools of the palette drift and swirl behind the phones
+   like coloured liquid, stirred by the cursor's movement, with the brightest light where the cursor is. Behind the phones
+   and under the cover's grain; mouse only; off for reduced motion. */
+.cover-light{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s ease;filter:blur(14px);transform:scale(1.06)}
+.p-visual.lit .cover-light{opacity:var(--cl-o,.85)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--cl-o:.7} }
+:root[data-theme="dark"]{--cl-o:.7}
 
 /* ── grid overlay (press G) ── */
 .overlay{position:fixed;inset:0;pointer-events:none;z-index:30}
@@ -666,7 +685,7 @@ html.gal-open{overflow:hidden}
     </div>
   </section>
 
-  <section class="preface wrap" id="about" aria-label="About">
+  <section class="preface wrap" id="about" aria-label="About" style="position:relative">
     <div class="grid">
       <div class="pre">
         <svg class="pre-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><defs><filter id="ink" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="0.55" xChannelSelector="R" yChannelSelector="G" result="edge"/><feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.8 2.6" result="speck"/><feComposite in="edge" in2="speck" operator="in"/></filter></defs><g filter="url(#ink)" fill="currentColor" stroke="currentColor" stroke-linecap="round"><circle cx="40" cy="9" r="3" fill="none" stroke-width="2"/><line x1="40" y1="12" x2="40" y2="22" stroke-width="2"/><g><animateTransform attributeName="transform" type="rotate" dur="5.5s" begin="indefinite" calcMode="linear" keyTimes="0.0000;0.0083;0.0167;0.0250;0.0333;0.0417;0.0500;0.0583;0.0667;0.0750;0.0833;0.0917;0.1000;0.1083;0.1167;0.1250;0.1333;0.1417;0.1500;0.1583;0.1667;0.1750;0.1833;0.1917;0.2000;0.2083;0.2167;0.2250;0.2333;0.2417;0.2500;0.2583;0.2667;0.2750;0.2833;0.2917;0.3000;0.3083;0.3167;0.3250;0.3333;0.3417;0.3500;0.3583;0.3667;0.3750;0.3833;0.3917;0.4000;0.4083;0.4167;0.4250;0.4333;0.4417;0.4500;0.4583;0.4667;0.4750;0.4833;0.4917;0.5000;0.5083;0.5167;0.5250;0.5333;0.5417;0.5500;0.5583;0.5667;0.5750;0.5833;0.5917;0.6000;0.6083;0.6167;0.6250;0.6333;0.6417;0.6500;0.6583;0.6667;0.6750;0.6833;0.6917;0.7000;0.7083;0.7167;0.7250;0.7333;0.7417;0.7500;0.7583;0.7667;0.7750;0.7833;0.7917;0.8000;0.8083;0.8167;0.8250;0.8333;0.8417;0.8500;0.8583;0.8667;0.8750;0.8833;0.8917;0.9000;0.9083;0.9167;0.9250;0.9333;0.9417;0.9500;0.9583;0.9667;0.9750;0.9833;0.9917;1.0000" values="0.000 40 22;0.537 40 22;2.014 40 22;4.168 40 22;5.469 40 22;6.038 40 22;6.249 40 22;6.118 40 22;5.677 40 22;4.971 40 22;4.058 40 22;2.999 40 22;1.862 40 22;0.711 40 22;-0.392 40 22;-1.394 40 22;-2.249 40 22;-2.924 40 22;-3.396 40 22;-3.657 40 22;-3.706 40 22;-3.559 40 22;-3.236 40 22;-2.768 40 22;-2.190 40 22;-1.539 40 22;-0.857 40 22;-0.179 40 22;0.458 40 22;1.024 40 22;1.495 40 22;1.853 40 22;2.088 40 22;2.197 40 22;2.183 40 22;2.056 40 22;1.830 40 22;1.526 40 22;1.164 40 22;0.768 40 22;0.361 40 22;-0.035 40 22;-0.400 40 22;-0.717 40 22;-0.974 40 22;-1.160 40 22;-1.273 40 22;-1.310 40 22;-1.277 40 22;-1.179 40 22;-1.026 40 22;-0.831 40 22;-0.608 40 22;-0.368 40 22;-0.127 40 22;0.102 40 22;0.310 40 22;0.486 40 22;0.624 40 22;0.719 40 22;0.769 40 22;0.776 40 22;0.741 40 22;0.671 40 22;0.570 40 22;0.447 40 22;0.310 40 22;0.166 40 22;0.025 40 22;-0.107 40 22;-0.225 40 22;-0.321 40 22;-0.394 40 22;-0.441 40 22;-0.461 40 22;-0.456 40 22;-0.427 40 22;-0.378 40 22;-0.313 40 22;-0.237 40 22;-0.153 40 22;-0.068 40 22;0.015 40 22;0.090 40 22;0.156 40 22;0.208 40 22;0.246 40 22;0.268 40 22;0.275 40 22;0.266 40 22;0.245 40 22;0.212 40 22;0.170 40 22;0.123 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22;0.000 40 22"/><rect x="12" y="22" width="56" height="3.5" stroke="none"/></g><g><animateTransform attributeName="transform" type="translate" dur="5.5s" begin="indefinite" calcMode="linear" keyTimes="0.0000;0.0083;0.0167;0.0250;0.0333;0.0417;0.0500;0.0583;0.0667;0.0750;0.0833;0.0917;0.1000;0.1083;0.1167;0.1250;0.1333;0.1417;0.1500;0.1583;0.1667;0.1750;0.1833;0.1917;0.2000;0.2083;0.2167;0.2250;0.2333;0.2417;0.2500;0.2583;0.2667;0.2750;0.2833;0.2917;0.3000;0.3083;0.3167;0.3250;0.3333;0.3417;0.3500;0.3583;0.3667;0.3750;0.3833;0.3917;0.4000;0.4083;0.4167;0.4250;0.4333;0.4417;0.4500;0.4583;0.4667;0.4750;0.4833;0.4917;0.5000;0.5083;0.5167;0.5250;0.5333;0.5417;0.5500;0.5583;0.5667;0.5750;0.5833;0.5917;0.6000;0.6083;0.6167;0.6250;0.6333;0.6417;0.6500;0.6583;0.6667;0.6750;0.6833;0.6917;0.7000;0.7083;0.7167;0.7250;0.7333;0.7417;0.7500;0.7583;0.7667;0.7750;0.7833;0.7917;0.8000;0.8083;0.8167;0.8250;0.8333;0.8417;0.8500;0.8583;0.8667;0.8750;0.8833;0.8917;0.9000;0.9083;0.9167;0.9250;0.9333;0.9417;0.9500;0.9583;0.9667;0.9750;0.9833;0.9917;1.0000" values="0.000 0.000;-0.032 -0.225;-0.108 -0.846;-0.191 -1.754;-0.224 -2.303;-0.235 -2.544;-0.238 -2.633;-0.236 -2.578;-0.229 -2.391;-0.213 -2.093;-0.188 -1.707;-0.150 -1.261;-0.101 -0.782;-0.042 -0.298;0.025 0.164;0.092 0.583;0.156 0.939;0.210 1.220;0.250 1.416;0.272 1.523;0.276 1.544;0.264 1.483;0.236 1.349;0.197 1.155;0.151 0.914;0.103 0.644;0.055 0.358;0.011 0.075;-0.027 -0.192;-0.059 -0.430;-0.083 -0.627;-0.101 -0.778;-0.112 -0.877;-0.117 -0.923;-0.116 -0.917;-0.110 -0.863;-0.100 -0.768;-0.085 -0.640;-0.066 -0.488;-0.045 -0.322;-0.022 -0.151;0.002 0.015;0.025 0.167;0.046 0.300;0.063 0.407;0.076 0.485;0.084 0.532;0.086 0.548;0.084 0.534;0.077 0.493;0.067 0.429;0.053 0.348;0.038 0.254;0.023 0.154;0.008 0.053;-0.006 -0.043;-0.019 -0.130;-0.029 -0.204;-0.037 -0.261;-0.042 -0.301;-0.045 -0.323;-0.045 -0.325;-0.043 -0.311;-0.039 -0.281;-0.034 -0.239;-0.027 -0.187;-0.019 -0.130;-0.010 -0.070;-0.002 -0.010;0.007 0.045;0.014 0.094;0.020 0.135;0.025 0.165;0.028 0.185;0.029 0.193;0.029 0.191;0.027 0.179;0.024 0.158;0.020 0.131;0.015 0.099;0.009 0.064;0.004 0.028;-0.001 -0.006;-0.005 -0.038;-0.009 -0.065;-0.013 -0.087;-0.015 -0.103;-0.016 -0.112;-0.016 -0.115;-0.016 -0.112;-0.015 -0.102;-0.013 -0.089;-0.010 -0.071;-0.007 -0.051;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000"/><g><animateTransform attributeName="transform" type="rotate" dur="5.5s" begin="indefinite" calcMode="linear" keyTimes="0.0000;0.0083;0.0167;0.0250;0.0333;0.0417;0.0500;0.0583;0.0667;0.0750;0.0833;0.0917;0.1000;0.1083;0.1167;0.1250;0.1333;0.1417;0.1500;0.1583;0.1667;0.1750;0.1833;0.1917;0.2000;0.2083;0.2167;0.2250;0.2333;0.2417;0.2500;0.2583;0.2667;0.2750;0.2833;0.2917;0.3000;0.3083;0.3167;0.3250;0.3333;0.3417;0.3500;0.3583;0.3667;0.3750;0.3833;0.3917;0.4000;0.4083;0.4167;0.4250;0.4333;0.4417;0.4500;0.4583;0.4667;0.4750;0.4833;0.4917;0.5000;0.5083;0.5167;0.5250;0.5333;0.5417;0.5500;0.5583;0.5667;0.5750;0.5833;0.5917;0.6000;0.6083;0.6167;0.6250;0.6333;0.6417;0.6500;0.6583;0.6667;0.6750;0.6833;0.6917;0.7000;0.7083;0.7167;0.7250;0.7333;0.7417;0.7500;0.7583;0.7667;0.7750;0.7833;0.7917;0.8000;0.8083;0.8167;0.8250;0.8333;0.8417;0.8500;0.8583;0.8667;0.8750;0.8833;0.8917;0.9000;0.9083;0.9167;0.9250;0.9333;0.9417;0.9500;0.9583;0.9667;0.9750;0.9833;0.9917;1.0000" values="-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.002 16 25.5;-0.339 16 25.5;-1.183 16 25.5;-2.389 16 25.5;-3.038 16 25.5;-3.336 16 25.5;-3.438 16 25.5;-3.353 16 25.5;-3.098 16 25.5;-2.701 16 25.5;-2.192 16 25.5;-1.605 16 25.5;-0.978 16 25.5;-0.346 16 25.5;0.258 16 25.5;0.804 16 25.5;1.268 16 25.5;1.631 16 25.5;1.882 16 25.5;2.017 16 25.5;2.036 16 25.5;1.948 16 25.5;1.764 16 25.5;1.501 16 25.5;1.179 16 25.5;0.820 16 25.5;0.444 16 25.5;0.072 16 25.5;-0.276 16 25.5;-0.584 16 25.5;-0.839 16 25.5;-1.031 16 25.5;-1.155 16 25.5;-1.210 16 25.5;-1.197 16 25.5;-1.123 16 25.5;-0.996 16 25.5;-0.826 16 25.5;-0.625 16 25.5;-0.406 16 25.5;-0.182 16 25.5;0.035 16 25.5;0.234 16 25.5;0.406 16 25.5;0.544 16 25.5;0.644 16 25.5;0.703 16 25.5;0.721 16 25.5;0.699 16 25.5;0.643 16 25.5;0.557 16 25.5;0.449 16 25.5;0.325 16 25.5;0.193 16 25.5;0.061 16 25.5;-0.065 16 25.5;-0.178 16 25.5;-0.274 16 25.5;-0.348 16 25.5;-0.398 16 25.5;-0.424 16 25.5;-0.426 16 25.5;-0.406 16 25.5;-0.365 16 25.5;-0.309 16 25.5;-0.241 16 25.5;-0.165 16 25.5;-0.086 16 25.5;-0.008 16 25.5;0.064 16 25.5;0.128 16 25.5;0.180 16 25.5;0.219 16 25.5;0.244 16 25.5;0.254 16 25.5;0.250 16 25.5;0.233 16 25.5;0.206 16 25.5;0.169 16 25.5;0.127 16 25.5;0.081 16 25.5;0.034 16 25.5;-0.011 16 25.5;-0.053 16 25.5;-0.088 16 25.5;-0.116 16 25.5;-0.136 16 25.5;-0.148 16 25.5;-0.151 16 25.5;-0.146 16 25.5;-0.133 16 25.5;-0.115 16 25.5;-0.092 16 25.5;-0.066 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5;-0.000 16 25.5"/><line x1="16" y1="25.5" x2="16" y2="40" stroke-width="2"/><circle cx="16" cy="48" r="8" stroke="none"/></g></g><g><animateTransform attributeName="transform" type="translate" dur="5.5s" begin="indefinite" calcMode="linear" keyTimes="0.0000;0.0083;0.0167;0.0250;0.0333;0.0417;0.0500;0.0583;0.0667;0.0750;0.0833;0.0917;0.1000;0.1083;0.1167;0.1250;0.1333;0.1417;0.1500;0.1583;0.1667;0.1750;0.1833;0.1917;0.2000;0.2083;0.2167;0.2250;0.2333;0.2417;0.2500;0.2583;0.2667;0.2750;0.2833;0.2917;0.3000;0.3083;0.3167;0.3250;0.3333;0.3417;0.3500;0.3583;0.3667;0.3750;0.3833;0.3917;0.4000;0.4083;0.4167;0.4250;0.4333;0.4417;0.4500;0.4583;0.4667;0.4750;0.4833;0.4917;0.5000;0.5083;0.5167;0.5250;0.5333;0.5417;0.5500;0.5583;0.5667;0.5750;0.5833;0.5917;0.6000;0.6083;0.6167;0.6250;0.6333;0.6417;0.6500;0.6583;0.6667;0.6750;0.6833;0.6917;0.7000;0.7083;0.7167;0.7250;0.7333;0.7417;0.7500;0.7583;0.7667;0.7750;0.7833;0.7917;0.8000;0.8083;0.8167;0.8250;0.8333;0.8417;0.8500;0.8583;0.8667;0.8750;0.8833;0.8917;0.9000;0.9083;0.9167;0.9250;0.9333;0.9417;0.9500;0.9583;0.9667;0.9750;0.9833;0.9917;1.0000" values="0.000 0.000;-0.034 0.225;-0.138 0.841;-0.318 1.735;-0.443 2.272;-0.501 2.505;-0.524 2.592;-0.510 2.538;-0.464 2.357;-0.394 2.067;-0.308 1.690;-0.216 1.251;-0.126 0.778;-0.045 0.298;0.023 -0.164;0.078 -0.585;0.119 -0.945;0.147 -1.229;0.165 -1.428;0.174 -1.538;0.176 -1.559;0.171 -1.497;0.159 -1.360;0.141 -1.163;0.116 -0.920;0.085 -0.646;0.050 -0.359;0.011 -0.075;-0.029 0.192;-0.066 0.428;-0.099 0.625;-0.126 0.774;-0.143 0.872;-0.152 0.917;-0.151 0.912;-0.141 0.859;-0.124 0.765;-0.102 0.638;-0.076 0.487;-0.049 0.321;-0.023 0.151;0.002 -0.015;0.024 -0.168;0.042 -0.301;0.056 -0.408;0.066 -0.487;0.072 -0.534;0.074 -0.550;0.072 -0.536;0.067 -0.494;0.059 -0.430;0.048 -0.349;0.036 -0.255;0.022 -0.154;0.008 -0.053;-0.006 0.043;-0.019 0.130;-0.031 0.203;-0.040 0.261;-0.046 0.301;-0.049 0.322;-0.050 0.325;-0.047 0.310;-0.043 0.281;-0.036 0.239;-0.028 0.187;-0.019 0.130;-0.010 0.070;-0.002 0.010;0.007 -0.045;0.014 -0.094;0.019 -0.135;0.024 -0.165;0.026 -0.185;0.027 -0.193;0.027 -0.191;0.025 -0.179;0.023 -0.159;0.019 -0.131;0.014 -0.099;0.009 -0.064;0.004 -0.028;-0.001 0.006;-0.006 0.038;-0.010 0.065;-0.013 0.087;-0.015 0.103;-0.017 0.112;-0.017 0.115;-0.017 0.111;-0.015 0.102;-0.013 0.089;-0.011 0.071;-0.008 0.051;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000;0.000 0.000"/><g><animateTransform attributeName="transform" type="rotate" dur="5.5s" begin="indefinite" calcMode="linear" keyTimes="0.0000;0.0083;0.0167;0.0250;0.0333;0.0417;0.0500;0.0583;0.0667;0.0750;0.0833;0.0917;0.1000;0.1083;0.1167;0.1250;0.1333;0.1417;0.1500;0.1583;0.1667;0.1750;0.1833;0.1917;0.2000;0.2083;0.2167;0.2250;0.2333;0.2417;0.2500;0.2583;0.2667;0.2750;0.2833;0.2917;0.3000;0.3083;0.3167;0.3250;0.3333;0.3417;0.3500;0.3583;0.3667;0.3750;0.3833;0.3917;0.4000;0.4083;0.4167;0.4250;0.4333;0.4417;0.4500;0.4583;0.4667;0.4750;0.4833;0.4917;0.5000;0.5083;0.5167;0.5250;0.5333;0.5417;0.5500;0.5583;0.5667;0.5750;0.5833;0.5917;0.6000;0.6083;0.6167;0.6250;0.6333;0.6417;0.6500;0.6583;0.6667;0.6750;0.6833;0.6917;0.7000;0.7083;0.7167;0.7250;0.7333;0.7417;0.7500;0.7583;0.7667;0.7750;0.7833;0.7917;0.8000;0.8083;0.8167;0.8250;0.8333;0.8417;0.8500;0.8583;0.8667;0.8750;0.8833;0.8917;0.9000;0.9083;0.9167;0.9250;0.9333;0.9417;0.9500;0.9583;0.9667;0.9750;0.9833;0.9917;1.0000" values="-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.002 64 25.5;-0.339 64 25.5;-1.183 64 25.5;-2.389 64 25.5;-3.038 64 25.5;-3.336 64 25.5;-3.438 64 25.5;-3.353 64 25.5;-3.098 64 25.5;-2.701 64 25.5;-2.192 64 25.5;-1.605 64 25.5;-0.978 64 25.5;-0.346 64 25.5;0.258 64 25.5;0.804 64 25.5;1.268 64 25.5;1.631 64 25.5;1.882 64 25.5;2.017 64 25.5;2.036 64 25.5;1.948 64 25.5;1.764 64 25.5;1.501 64 25.5;1.179 64 25.5;0.820 64 25.5;0.444 64 25.5;0.072 64 25.5;-0.276 64 25.5;-0.584 64 25.5;-0.839 64 25.5;-1.031 64 25.5;-1.155 64 25.5;-1.210 64 25.5;-1.197 64 25.5;-1.123 64 25.5;-0.996 64 25.5;-0.826 64 25.5;-0.625 64 25.5;-0.406 64 25.5;-0.182 64 25.5;0.035 64 25.5;0.234 64 25.5;0.406 64 25.5;0.544 64 25.5;0.644 64 25.5;0.703 64 25.5;0.721 64 25.5;0.699 64 25.5;0.643 64 25.5;0.557 64 25.5;0.449 64 25.5;0.325 64 25.5;0.193 64 25.5;0.061 64 25.5;-0.065 64 25.5;-0.178 64 25.5;-0.274 64 25.5;-0.348 64 25.5;-0.398 64 25.5;-0.424 64 25.5;-0.426 64 25.5;-0.406 64 25.5;-0.365 64 25.5;-0.309 64 25.5;-0.241 64 25.5;-0.165 64 25.5;-0.086 64 25.5;-0.008 64 25.5;0.064 64 25.5;0.128 64 25.5;0.180 64 25.5;0.219 64 25.5;0.244 64 25.5;0.254 64 25.5;0.250 64 25.5;0.233 64 25.5;0.206 64 25.5;0.169 64 25.5;0.127 64 25.5;0.081 64 25.5;0.034 64 25.5;-0.011 64 25.5;-0.053 64 25.5;-0.088 64 25.5;-0.116 64 25.5;-0.136 64 25.5;-0.148 64 25.5;-0.151 64 25.5;-0.146 64 25.5;-0.133 64 25.5;-0.115 64 25.5;-0.092 64 25.5;-0.066 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5;-0.000 64 25.5"/><line x1="64" y1="25.5" x2="64" y2="38" stroke-width="2"/><polygon points="64,38 53.3,56.6 74.7,56.6" stroke="none"/></g></g></g></svg>
@@ -898,7 +917,7 @@ html.gal-open{overflow:hidden}
   // keep the sculpture's light in the page's theme (system setting or an explicit data-theme)
   const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
   const isDark = () => { const t = root.getAttribute('data-theme'); return t ? t === 'dark' : mq.matches; };
-  const sendTheme = () => { send({type:'theme', dark:isDark(), shadow:getComputedStyle(root).getPropertyValue('--cast-shadow').trim()}); paintWorld(); if (typeof queueBackdrop === 'function') queueBackdrop(100); };
+  const sendTheme = () => { send({type:'theme', dark:isDark(), shadow:getComputedStyle(root).getPropertyValue('--cast-shadow').trim()}); paintWorld(); try { edgeKick(); } catch(e) {} if (typeof queueBackdrop === 'function') queueBackdrop(100); };
 
   /* ── watercolor world ──
      A few broad horizontal washes in quiet purples, laid in translucent passes so their edges stay soft, with faint horizontal
@@ -925,10 +944,42 @@ html.gal-open{overflow:hidden}
       if (p === 0){ c.strokeStyle = rgba(col, a*.3); c.lineWidth = 1; c.stroke(); }   // the darker rim a drying wash leaves
     }
   }
+  /* ── the hero's edge, deepening as the page scrolls ──
+     The lower part of the watercolor carries a little of three glow colours, laid with the same brush. The hero is drawn
+     `depth + expand` taller than it looks and the mask uncovers that extra texture as you scroll, so the curve itself deepens.
+     depth: how far the curve already reaches at rest; expand: how much more it reaches once you have scrolled `range` px;
+     width: the curve's width (% of the page); soft: its feathered edge (px); strength: how much glow colour is mixed in;
+     edge: how strongly the far-edge colour (c3, warmed by c4) is laid along the very bottom;
+     rim: how tall the glow bands are; ease: how much the edge lags the scroll (0 = none). */
+  const EDGE = {
+    light:{ strength:.4, edge:1, expand:172, range:1200, width:58, depth:24, soft:138, rim:70, ease:1, c1:'#C5C4F2', c2:'#B0CDF1', c3:'#FCD8E0', c4:'#FFEFCF' },
+    dark: { strength:.59, edge:.6, expand:162, range:560, width:75, depth:20, soft:220, rim:70, ease:.5, c1:'#365CBD', c2:'#699FCB', c3:'#4B3F72', c4:'' }
+  };
+  const EC = () => EDGE[isDark() ? 'dark' : 'light'];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let edgeP = 0, edgeRaf = 0, edgeLast = 0, edgeMax = -1;
+  function edgeLayout(){   // the extra height and the curve's shape; the world repaints when this changes
+    const e = EC(), m = Math.round(e.depth + e.expand);
+    hero.style.setProperty('--ew', e.width + '%'); hero.style.setProperty('--soft', e.soft + 'px');
+    if (m !== edgeMax){ edgeMax = m; hero.style.setProperty('--edge-max', m + 'px'); }
+  }
+  function edgeFrame(t){
+    const e = EC(), dt = Math.min(.05, (t - (edgeLast || t))/1000) || .016; edgeLast = t;
+    const goal = window.heroEdge && heroEdge.pin != null ? heroEdge.pin : reduceMotion.matches ? 1 : 1 - (1 - Math.min(1, Math.max(0, scrollY / e.range)))**3;   // reduced motion: simply the full curve
+    edgeP += (goal - edgeP) * (e.ease <= 0 ? 1 : 1 - Math.exp(-dt / (e.ease * .45)));
+    hero.style.setProperty('--edge', (e.depth + e.expand * edgeP).toFixed(1) + 'px');
+    edgeRaf = Math.abs(goal - edgeP) > .0008 ? requestAnimationFrame(edgeFrame) : (edgeLast = 0, 0);
+  }
+  const edgeKick = () => { if (!edgeRaf && (scrollY < EC().range + innerHeight || window.heroEdge && heroEdge.pin != null)) edgeRaf = requestAnimationFrame(edgeFrame); };
+  addEventListener('scroll', edgeKick, {passive:true});
+  // the preview's lab changes these live
+  window.heroEdge = { cfg:EDGE, pin:null, update(){ edgeLayout(); painted = ''; paintWorld(); edgeKick(); if (typeof queueBackdrop === 'function') queueBackdrop(0); } };
+
   let painted = '';
   function paintWorld(){
-    const W = Math.round(hero.clientWidth), H = Math.round(hero.clientHeight), dark = isDark();
-    const key = W + 'x' + Math.round(H/40) + dark; if (!W || !H || key === painted) return; painted = key;
+    edgeLayout();
+    const W = Math.round(hero.clientWidth), H = Math.round(hero.clientHeight), dark = isDark(), E = EC();
+    const key = W + 'x' + Math.round(H/40) + dark + JSON.stringify(E); if (!W || !H || key === painted) return; painted = key;
     const P = dark ? PAL.dark : PAL.light;
     // sky: a quiet vertical gradient, five broad washes, faint horizontal streaks
     wash.width = W; wash.height = H; let c = wash.getContext('2d'), r = rng(20261103);
@@ -959,6 +1010,34 @@ html.gal-open{overflow:hidden}
     band(c, W, y0 - th*2.6, y0 + th*1.6, P.stroke, dark ? .12 : .18, r, 8);   // a wide, washed-out glow
     band(c, W, y0 - th*1.1, y0 + th*.7, P.stroke, dark ? .26 : .3, r, 8);     // the body of the wash
     band(c, W, y0 - th*.4, y0 + th*.3, P.stroke, dark ? .3 : .34, r, 6);      // its brighter core
+    // the edge glow, mixed into the bottom of the sky: nothing in the upper 60%, then the three colours, deepest at the edge
+    if (E.strength > 0){
+      c = wash.getContext('2d'); r = rng(4242);
+      const H0 = H - edgeMax, y60 = H0*.6, k = E.rim/70, s = E.strength;
+      g = c.createLinearGradient(0, y60, 0, H);   // an even underlay, so the uncovered edge is never a different colour
+      g.addColorStop(0, rgba(E.c1, 0)); g.addColorStop(.45, rgba(E.c2, s*.35)); g.addColorStop(1, rgba(E.c3, s*.55));
+      c.fillStyle = g; c.fillRect(0, y60, W, H - y60);
+      band(c, W, H0*.66, H0*.66 + 70*k, E.c1, s*.5, r, 5);
+      band(c, W, H0*.8, H0*.8 + 80*k, E.c2, s*.6, r, 5);
+      band(c, W, H0*.92, H0*.92 + 90*k + edgeMax*.6, E.c3, s*.7, r, 5);
+      band(c, W, H0 - 30*k, H + 20, E.c3, s*.45, r, 6);
+      // the far edge in its own colour, at its own strength (`edge`): mixed in at `strength`, lavender turns rose into purple;
+      // c4, if set, warms the very bottom (rose into peach)
+      g = c.createLinearGradient(0, H0 - 60*k, 0, H);
+      g.addColorStop(0, rgba(E.c3, 0)); g.addColorStop(.35, rgba(E.c3, .7*E.edge)); g.addColorStop(1, rgba(E.c3, .9*E.edge));
+      c.fillStyle = g; c.fillRect(0, H0 - 60*k, W, H - H0 + 60*k);
+      if (E.c4){
+        g = c.createLinearGradient(0, H0, 0, H);
+        g.addColorStop(0, rgba(E.c4, 0)); g.addColorStop(.6, rgba(E.c4, .55*E.edge)); g.addColorStop(1, rgba(E.c4, .75*E.edge));
+        c.fillStyle = g; c.fillRect(0, H0, W, H - H0);
+        band(c, W, H0 + (H - H0)*.4, H + 10, E.c4, .35*E.edge, r, 5);
+      }
+      for (let i = 0, n = Math.round((H - y60)/9); i < n; i++){   // the same faint horizontal streaks, in the glow colours
+        const yy = y60 + r()*(H - y60), nn = noise1(r), amp = 1.5 + r()*3, col = [E.c1, E.c2, E.c3][i % 3];
+        c.beginPath(); for (let x = 0; x <= W; x += 12) c.lineTo(x, yy + amp*nn(x/W*4));
+        c.strokeStyle = rgba(col, (.03 + r()*.05) * s * ((yy - y60)/(H - y60))); c.lineWidth = .6 + r()*1.4; c.stroke();
+      }
+    }
   }
   /* The horizon is a fixed place in the layout, the same for every sculpture:
      landscape, midway between the button and the bottom row; portrait, just above the role line.
@@ -1012,7 +1091,7 @@ html.gal-open{overflow:hidden}
   let bdEnv = false;
   function queueBackdrop(ms, env = true){ bdEnv = bdEnv || env; clearTimeout(bdTimer); bdTimer = setTimeout(() => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { const e = bdEnv; bdEnv = false; sendBackdrop(e); }), ms); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sendLayout);
-  paintWorld(); sendLayout();
+  paintWorld(); sendLayout(); edgeKick();
   if ('ResizeObserver' in window) new ResizeObserver(() => requestAnimationFrame(() => { paintWorld(); sendLayout(); queueBackdrop(250); })).observe(hero);
   frame.addEventListener('load', sendTheme);
   if (mq.addEventListener) mq.addEventListener('change', sendTheme);
@@ -1191,6 +1270,83 @@ html.gal-open{overflow:hidden}
   };
   if (matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference)').matches) startGlow();
   window.glowStart = startGlow;
+
+  // liquid light in the project covers: a handful of soft colour pools on a flow field, stirred by the cursor
+  if (matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference)').matches) {
+    const COLS = ['#EEDDF6', '#B0CDF1', '#FCD8E0', '#92BAEC', '#FFE1C0', '#EDEEFE', '#C5C4F2'];   // lilac, mist blue, rose, cornflower, peach, ice, hero lavender
+    const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    document.querySelectorAll('.p-visual.cover').forEach(cov => {
+      let cv = null, g, W = 0, H = 0, raf = 0, last = 0, mx = .5, my = .5, pmx = .5, pmy = .5, inside = false, fade = 0, T = Math.random() * 100, B = [];
+      const S = 5;   // draw at 1/5 size: soft light needs no detail, and the CSS blur smooths it
+      const setup = () => {
+        if (!cv) { cv = document.createElement('canvas'); cv.className = 'cover-light'; cv.setAttribute('aria-hidden', 'true'); cov.prepend(cv); g = cv.getContext('2d'); }
+        const r = cov.getBoundingClientRect(); W = Math.max(8, Math.round(r.width / S)); H = Math.max(8, Math.round(r.height / S)); cv.width = W; cv.height = H;
+        if (!B.length) B = COLS.map((c, i) => ({ c:hex(c), x:Math.random(), y:Math.random(), vx:0, vy:0, r:.32 + Math.random() * .22, ph:i * 1.7 }));
+      };
+      const frame = t => {
+        const dt = Math.min(.05, (t - (last || t)) / 1000) || .016; last = t; T += dt;
+        const sx = (mx - pmx) / Math.max(dt, .008), sy = (my - pmy) / Math.max(dt, .008); pmx = mx; pmy = my;   // the cursor's own velocity
+        fade += ((inside ? 1 : 0) - fade) * (1 - Math.exp(-dt / .5));
+        for (const b of B) {
+          // a slow swirling current (two crossed sine fields read as a curl), a gentle pull toward the cursor, and a stir from its motion
+          const fx = Math.sin(b.y * 5.1 + T * .7 + b.ph) + .6 * Math.sin(b.y * 2.3 - T * .45), fy = Math.cos(b.x * 4.7 - T * .6 + b.ph) + .6 * Math.cos(b.x * 2.1 + T * .5);
+          const dx = mx - b.x, dy = my - b.y, d2 = dx * dx + dy * dy, near = Math.exp(-d2 / .06);
+          b.vx += (fx * .18 + dx * .35 * inside + sx * near * 1.6) * dt; b.vy += (fy * .18 + dy * .35 * inside + sy * near * 1.6) * dt;
+          b.vx *= Math.exp(-dt * 1.6); b.vy *= Math.exp(-dt * 1.6);
+          b.x += b.vx * dt; b.y += b.vy * dt;
+          if (b.x < -.1 || b.x > 1.1) b.vx *= -.8, b.x = Math.min(1.1, Math.max(-.1, b.x));
+          if (b.y < -.1 || b.y > 1.1) b.vy *= -.8, b.y = Math.min(1.1, Math.max(-.1, b.y));
+        }
+        g.clearRect(0, 0, W, H);
+        const R = Math.max(W, H);
+        for (const b of B) {
+          const x = b.x * W, y = b.y * H, rr = b.r * R * (1 + .08 * Math.sin(T * 1.3 + b.ph)), gr = g.createRadialGradient(x, y, 0, x, y, rr);
+          gr.addColorStop(0, `rgba(${b.c},.85)`); gr.addColorStop(.5, `rgba(${b.c},.4)`); gr.addColorStop(1, `rgba(${b.c},0)`);
+          g.fillStyle = gr; g.fillRect(0, 0, W, H);
+        }
+        const lx = mx * W, ly = my * H, lr = R * .38, wl = g.createRadialGradient(lx, ly, 0, lx, ly, lr);   // the light the cursor carries in
+        wl.addColorStop(0, 'rgba(255,255,255,.9)'); wl.addColorStop(.4, 'rgba(255,255,255,.35)'); wl.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = wl; g.fillRect(0, 0, W, H);
+        raf = (inside || fade > .01) ? requestAnimationFrame(frame) : (last = 0, 0);
+      };
+      const pos = e => { const r = cov.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width; my = (e.clientY - r.top) / r.height; };
+      cov.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; setup(); pos(e); pmx = mx; pmy = my; inside = true; cov.classList.add('lit');
+        for (const b of B) if (fade < .05) { b.x = mx + (Math.random() - .5) * .5; b.y = my + (Math.random() - .5) * .5; }   // the light pours in from where the cursor entered
+        if (!raf) raf = requestAnimationFrame(frame); });
+      cov.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') pos(e); }, {passive:true});
+      cov.addEventListener('pointerleave', () => { inside = false; cov.classList.remove('lit'); });
+    });
+  }
+
+  // the footer's top edge: the hero's edge, mirrored. Same colours; it rises over the whole last stretch of scrolling
+  // (range 0: from the moment the footer appears until the page ends)
+  {
+    const foot = document.querySelector('.site-foot');
+    const FOOT = {
+      light:{ strength:.4, edge:1, expand:140, range:0, width:58, depth:16, soft:120, c2:'#B0CDF1', c3:'#FCD8E0', c4:'#FFEFCF' },
+      dark: { strength:.59, edge:.6, expand:140, range:0, width:75, depth:16, soft:180, c2:'#699FCB', c3:'#4B3F72', c4:'' }
+    };
+    const dk = () => { const t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+    const ra = (h, a) => h ? `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a.toFixed(3)})` : 'transparent';
+    const rm = matchMedia('(prefers-reduced-motion: reduce)');
+    let fp = 0, fr = 0, fl = 0;
+    const style = () => { const F = FOOT[dk() ? 'dark' : 'light'];
+      foot.style.setProperty('--fe-max', Math.round(F.depth + F.expand) + 'px'); foot.style.setProperty('--few', F.width + '%'); foot.style.setProperty('--fsoft', F.soft + 'px');
+      foot.style.setProperty('--fg-4', ra(F.c4 || F.c3, (F.c4 ? .75 : .9) * F.edge)); foot.style.setProperty('--fg-3', ra(F.c3, .7 * F.edge)); foot.style.setProperty('--fg-2', ra(F.c2, .35 * F.strength)); return F; };
+    const step = t => {
+      const F = FOOT[dk() ? 'dark' : 'light'], dt = Math.min(.05, (t - (fl || t)) / 1000) || .016; fl = t;
+      const fb = foot.getBoundingClientRect(), seen = innerHeight - fb.top, rng = F.range || Math.max(200, Math.min(fb.height, document.documentElement.scrollHeight - innerHeight - (fb.top + scrollY - innerHeight))), x = Math.min(1, Math.max(0, seen / rng)), goal = rm.matches ? 1 : x * x * (3 - 2 * x);   // even all the way to the bottom of the page
+      fp += (goal - fp) * (1 - Math.exp(-dt / .25));
+      foot.style.setProperty('--fe', (F.depth + F.expand * fp).toFixed(1) + 'px');
+      fr = Math.abs(goal - fp) > .0008 ? requestAnimationFrame(step) : (fl = 0, 0);
+    };
+    if (foot) {
+      style(); requestAnimationFrame(step);
+      addEventListener('scroll', () => { if (!fr) fr = requestAnimationFrame(step); }, {passive:true});
+      new MutationObserver(() => { style(); if (!fr) fr = requestAnimationFrame(step); }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', style);
+    }
+  }
 
   // layout grid overlay: G key or footer toggle
   const ov = document.getElementById('overlay'), tg = document.getElementById('gridToggle');
