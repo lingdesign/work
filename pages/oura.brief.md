@@ -4,7 +4,7 @@ status: draft, waiting for Ling's approval
 jd: pages/oura.jd.md
 
 # Checked by rule on every build (landing page and every page it links to; visible text, alt text, labels)
-avoid: patient, patients, New York, NYC
+avoid: patient, patients, New York, NYC, eight years
 # words in screenshots are read too; a hit there is reported, since images can't be reworded by the build
 avoid-in-images: patient, patients
 

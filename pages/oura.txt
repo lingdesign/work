@@ -21,6 +21,9 @@ order: goals, provider, monument
 title: Senior product designer
 field: in healthcare
 place: none
+# Oura's own wording for shared lines ("- old >> new")
+edits:
+- Over eight years, I’ve designed consumer apps >> I’ve designed consumer apps
 focus: shaping [daily habits](goals), [progress tracking](goals) and [onboarding](monument), grounded in member research and data
 
 lines:
