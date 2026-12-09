@@ -111,7 +111,7 @@ def fill_intro(t, slots, where):
     An empty value empties the slot: its space or comma goes too, and an empty place hides the pin with it."""
     for key, value in slots.items():
         t, n = re.subn(rf'<span data-slot="{key}">.*?</span>', (lambda m, v=value: f'<span data-slot="{key}">{v}</span>'), t, count=1, flags=re.S)
-        if n != 1: raise BuildError(f"{where}: intro slot '{key}' not found")
+        if n != 1 and key != "focus-short": raise BuildError(f"{where}: intro slot '{key}' not found")   # focus-short: only once the main site has it
     m = re.search(r'<p class="hero-sub intro">(.*?)</p>', t, re.S)
     full = re.sub(r'<span data-slot="focus-short">.*?</span>', "", m.group(1), flags=re.S)
     short = re.sub(r'<span data-slot="focus">.*?</span>', "", m.group(1), flags=re.S)
