@@ -100,6 +100,12 @@ if __name__ == "__main__":
             for w in olds:
                 if re.search(rf"(?i)\b{w}s?\b", text):
                     problems.append(f"{src.stem}: links to {href}, which still says \"{w}\"")
+    # each company's brief: words it doesn't use, in the text and inside screenshots (brief_check.py)
+    import brief_check
+    found, warnings = brief_check.run(pathlib.Path(__file__).parent)
+    problems += found
+    if warnings:
+        print("\n".join("warning: " + w for w in warnings))
     if problems:
         print("\n".join(problems)); sys.exit(f"{len(problems)} problem(s)")
     print("all pages pass")

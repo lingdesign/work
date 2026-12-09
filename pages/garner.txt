@@ -11,6 +11,18 @@ hello: Hi, I'm Ling. I design consumer health apps that feel calm and clear, fro
 
 order: goals, monument, provider
 
+# intro line under the headline (README: Hero intro line). Staff role, so "Product designer" (never a level she hasn't held)
+title: Product designer
+field: in healthcare
+focus: shaping [onboarding](monument), [daily goals](goals) and [notifications](provider), grounded in research and data
+
+# Garner's own wording for shared lines, from the brief review (pages/garner.brief.md)
+edits:
+- Over eight years, I’ve designed consumer apps >> I’ve designed consumer apps
+- My onboarding redesign made one crucial change to the payment page, resulting in 25% more covered new patients making it to their first visit. >> My onboarding redesign, including the payment page: 25% more covered new patients made it to their first visit.
+- I redesigned the payment page and moved it to the end of onboarding, >> I redesigned the payment page, now at the end of onboarding,
+- From one nudge to a notification system, built in code. >> From one nudge to one pattern, built in code.
+
 lines:
 - Redesigned onboarding and its payment page: 25% more insured users reached a first visit.
 - Redesigned onboarding for a recovery treatment service, signup-to-paid from 26.7% to 56%.

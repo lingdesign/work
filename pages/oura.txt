@@ -17,6 +17,12 @@ hello: Hi, I'm Ling. I design consumer mobile apps that are beautiful, intention
 
 order: goals, provider, monument
 
+# intro line under the headline (README: Hero intro line); "in healthcare" is Ling's own choice for this page
+title: Senior product designer
+field: in healthcare
+place: none
+focus: shaping [daily habits](goals), [progress tracking](goals) and [onboarding](monument), grounded in member research and data
+
 lines:
 - Redesigned daily goals for long-term retention, building DAU on real progress.
 - Designed daily habits around people's emotional connection with their provider.

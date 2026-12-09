@@ -37,20 +37,20 @@ def edit_once(text, old, new, where):
 
 def parse_page(path):
     """key: value lines, '- ' list items under 'lines:', '#' comments. Straight quotes become curly."""
-    page, key = {"lines": []}, None
+    page, key = {"lines": [], "edits": []}, None
     for n, raw in enumerate(path.read_text().splitlines(), 1):
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
         if line.startswith("- "):
-            if key != "lines":
-                raise BuildError(f"{path.name}:{n}: a '- ' item outside 'lines:'")
-            page["lines"].append(curly(line[2:].strip()))
+            if key not in ("lines", "edits"):
+                raise BuildError(f"{path.name}:{n}: a '- ' item outside 'lines:' or 'edits:'")
+            page[key].append(curly(line[2:].strip()))
             continue
         if ":" not in line:
             raise BuildError(f"{path.name}:{n}: expected 'key: value'")
         key, value = (s.strip() for s in line.split(":", 1))
-        if key != "lines":
+        if key not in ("lines", "edits"):
             page[key] = curly(value)
     for need in ["headline", "headline2", "hello", "order"]:
         if not page.get(need):
@@ -207,6 +207,13 @@ def company_page(work_html, slug, page):
     if n != 1: raise BuildError(f"{where}: bio not found")
 
     t = header_role(t, page, where)
+    # optional: this company's own wording for lines of the shared page ("- old >> new"); the build stops if the
+    # old wording is gone from the main site, so a change there never slips past unseen
+    for e in page["edits"]:
+        if " >> " not in e:
+            raise BuildError(f"{where}: an edit needs 'old >> new'")
+        old, new = e.split(" >> ", 1)
+        t = edit_once(t, old, new, f"{where}: edit")
     t = swap_words(t, page.get("swap", ""))
     # optional footer line, in place of the one every /work page shares
     if page.get("footer"):

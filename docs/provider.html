@@ -635,6 +635,25 @@ html.gal-open{overflow:hidden}
 @media (min-width:1024px){ .overlay span:nth-child(n+9){display:block} }
 
 @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+/* the intro line under the title: who, where, and what the work is about, with links into the case studies */
+.intro{margin:0;max-width:34em;font-family:var(--text);font-size:var(--fs-body);line-height:1.55;color:var(--ink);text-wrap:pretty}
+@media (min-width:768px){ .intro{font-size:var(--fs-lead);line-height:1.5} }
+.intro a{position:relative;color:inherit;font-weight:500;white-space:nowrap;text-decoration:none;
+  background:linear-gradient(currentColor,currentColor) no-repeat;background-size:0% 1px;background-position:var(--ux,50%) calc(100% - .04em);transition:background-size .7s cubic-bezier(.2,.7,.2,1)}
+.intro a:hover,.intro a:focus-visible{background-size:100% 1px}   /* the underline grows out both ways from where the pointer came in (the centre by keyboard) */
+/* the project's balance icon opens at the end of the link on hover */
+.i-ic{display:inline-block;height:1lh;width:0;margin-left:0;vertical-align:top;opacity:0;transform-origin:50% 80%;
+  transition:width .55s cubic-bezier(.2,.7,.2,1),margin-left .55s cubic-bezier(.2,.7,.2,1),opacity .4s ease .1s}
+.intro a:hover .i-ic,.intro a:focus-visible .i-ic{width:.62lh;margin-left:.3em;opacity:1}   /* the icon opens its own room at the end of the link */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){ .intro a:hover .i-ic{animation:i-rock 2.4s cubic-bezier(.3,.1,.3,1) .2s} }
+@keyframes i-rock{0%{rotate:0deg}18%{rotate:7deg}40%{rotate:-4.5deg}62%{rotate:2deg}82%{rotate:-.8deg}100%{rotate:0deg}}
+.intro.entering{animation:side-in 1.4s cubic-bezier(.2,.7,.2,1) .75s both}   /* follows the title on the same path, as the first sentence used to */
+.hero .top .role:not(.where){display:none}   /* home only: the intro line says who; the top bar says where. Case pages keep the full role */
+.where{display:none} .hero .top .where{display:block}
+.where .pin{margin:0 .5em}   /* the separator dot on its stem, between who and where */
+.w-based{display:none}
+.where:has([data-slot="place"]:empty) .pin{display:none}   /* /work, a role outside New York: the name only */
+@media (max-width:639px){ .w-name,.where .pin{display:none!important} .w-based{display:inline} .where:has([data-slot="place"]:empty){display:none} }   /* phones: no room beside the logo, so "Based in New York" only */
 </style>
 <style>
 /* Case study layout: the same 4 / 8 / 12 grid. Desktop: a label rail in columns 1–3, the reading column in 4–10,
@@ -767,6 +786,7 @@ html.gal-open{overflow:hidden}
 .cs-kicker{grid-column:1 / -1;margin:0;color:var(--ink-2)}
 .cs-text{grid-column:1 / -1;display:flex;flex-direction:column;gap:var(--s-5)}
 .cs-sec h2{margin:0;max-width:26ch}
+.ap{letter-spacing:-.13em}   /* curly apostrophe in Idealist: close the gap before the next letter */
 .cs-body{display:flex;flex-direction:column;gap:var(--s-4);max-width:34em}   /* about 70 characters a line */
 .cs-body p{margin:0}
 .cs-fig{grid-column:1 / -1;margin:var(--s-5) 0 0;display:flex;flex-direction:column;gap:var(--s-3)}
@@ -847,7 +867,32 @@ html.gal-open{overflow:hidden}
 .q-tail{position:absolute;width:38px;height:57px;fill:#fff;left:calc(50% - 19px);top:-47px;transform:rotate(90deg)}   /* phones above it: the tail points up */
 .q-who{align-self:stretch;display:flex;align-items:center;justify-content:flex-start;gap:var(--s-3);text-align:left}   /* one line, from the left edge, like the quote */
 .q-av{box-sizing:border-box;width:44px;height:44px;margin:-2px;border:2px solid #fff;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 1px 3px rgba(23,21,31,.12)}
-.q-av.lq{background:#fff!important}   /* ring is a border on the photo itself, so the two always share a centre; white (not the blurred preview) behind the photo's own round edge */
+.q-av.lq{background:#fff!important}   /* white (not the blurred preview) behind the photo's own round edge */
+.jr{position:relative;overflow:hidden;border-radius:var(--radius);container-type:inline-size;--z:2.1;--ay:.5} .jr + .jr{margin-top:var(--s-5)}
+.jr-veil{position:absolute;inset:0;border-radius:var(--radius);background:rgba(58,62,92,.22);opacity:0;transition:opacity 1.4s ease}
+.jr-lens{position:absolute;width:31cqw;aspect-ratio:1;right:2.5cqw;top:calc((36.5cqw - 31cqw) / 2);border-radius:50%;overflow:hidden;background:#fff;
+  box-shadow:0 1px 2px rgba(40,38,80,.10),0 10px 24px rgba(40,38,80,.10),0 28px 64px rgba(40,38,80,.16);
+  --dx:36;transform:translateX(calc(var(--dx) * 1cqw));transition:--dx 2.6s cubic-bezier(.65,0,.35,1) .2s}   /* waits just past the right edge of the board, clipped, then glides in (ease in and out) */
+@property --dx{syntax:'<number>';inherits:true;initial-value:0}   /* the lens offset; animated so the picture in the glass travels as the lens moves (at .3 of its speed, so the glass never runs past the edge of the board) */
+.jr-mag{position:absolute;inset:0;background:var(--src) no-repeat #F3F2F8;
+  background-size:calc(var(--z) * 100cqw) auto;
+  background-position:calc(15.5cqw - var(--z) * (var(--fx) * 100cqw + var(--dx) * .3cqw)) calc(var(--ay) * 31cqw - var(--z) * var(--fy) * 36.5cqw);}
+/* liquid glass edge (like iOS): the rim bends the picture more than the centre, a thin bright highlight runs along the
+   top-left and bottom-right of the edge, and the glass catches a soft inner glow */
+.jr-rim{--z:calc(var(--zz) * 1.04);position:absolute;inset:0;background:var(--src) no-repeat;
+  background-size:calc(var(--z) * 100cqw) auto;
+  background-position:calc(15.5cqw - var(--z) * (var(--fx) * 100cqw + var(--dx) * .3cqw)) calc(var(--ay) * 31cqw - var(--z) * var(--fy) * 36.5cqw);
+  filter:blur(2.5px) saturate(1.3) brightness(1.08);
+  -webkit-mask:radial-gradient(circle closest-side,transparent 87%,rgba(0,0,0,.7) 93%,#000 98%);mask:radial-gradient(circle closest-side,transparent 87%,rgba(0,0,0,.7) 93%,#000 98%)}
+.jr-shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 3px 4px 6px -2px rgba(255,255,255,.9),inset -3px -4px 8px -3px rgba(255,255,255,.7),
+    inset 0 0 22px rgba(255,255,255,.28),inset 0 -10px 24px -14px rgba(40,38,80,.18);
+  background:radial-gradient(ellipse 46% 22% at 32% 12%,rgba(255,255,255,.38),transparent 70%)}
+.jr-shine::after{content:"";position:absolute;inset:0;border-radius:50%;padding:1.5px;
+  background:conic-gradient(from 200deg,rgba(255,255,255,.1),rgba(255,255,255,.95) 60deg,rgba(255,255,255,.15) 120deg,rgba(255,255,255,.05) 180deg,rgba(255,255,255,.7) 240deg,rgba(255,255,255,.1) 300deg,rgba(255,255,255,.1));
+  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.jr.lit .jr-veil{opacity:1} .jr.lit .jr-lens{--dx:0}
+@media (prefers-reduced-motion:reduce){ .jr-veil,.jr-lens{transition:none} }
 .cs-before .q-av,.cb-web img.q-av{box-sizing:border-box;width:44px;height:44px;flex:none;margin:-2px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 3px rgba(23,21,31,.12)}   /* not the portal screenshot's sizing */
 .q-who b + span{font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase}
 .cs-qcard.bubble blockquote p{font-size:var(--fs-body)} .cs-qcard.bubble .q-icon{width:48px;height:48px} .cs-qcard.bubble figcaption{color:#5D5970} .cs-qcard.bubble .q-icon{color:#4A4FC8}
@@ -1002,6 +1047,21 @@ html[data-depth="tldr"] .dive-only,html[data-depth="dive"] .tldr-only{display:no
 .depth-tg.ready .dp-bead{transition:transform .5s cubic-bezier(.3,1.45,.5,1)}
 html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
 @media (prefers-reduced-motion:reduce){.depth-tg .dp-bead{transition:none!important}}
+/* Dive in lets a few pearly bubbles rise from the switch: soft, slow, iridescent, gone in under two seconds */
+.dp-bub{position:fixed;left:0;top:0;z-index:60;pointer-events:none;border-radius:50%;width:var(--d);height:var(--d);margin:calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 14%,rgba(255,255,255,0) 30%),
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,0) 54%,rgba(255,255,255,.5) 70%,rgba(255,255,255,0) 72%),
+    conic-gradient(from var(--h),var(--bc1,#C5C4F2),var(--bc2,#92BAEC),var(--bc3,#EEDDF6),var(--bc4,#F4B9C9),var(--bc5,#F7DBA5),var(--bc1,#C5C4F2));
+  -webkit-mask:radial-gradient(circle,rgba(0,0,0,.18) 0 52%,#000 68%,#000 70%,transparent 71%);mask:radial-gradient(circle,rgba(0,0,0,.18) 0 52%,#000 68%,#000 70%,transparent 71%);
+  box-shadow:var(--bsh,0 1px 3px rgba(104,92,214,.22));opacity:0;animation:dp-rise var(--t) cubic-bezier(.33,.6,.4,1) var(--w) forwards,dp-sway calc(var(--t) * .55) ease-in-out var(--w) infinite alternate}
+/* light paper: deeper pearl colours and a faint shadow so they read; dark: the palest pearls, glowing */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dp-bub{--bc1:#EEDDF6;--bc2:#B0CDF1;--bc3:#EDEEFE;--bc4:#FCD8E0;--bc5:#FFEFCF;--bsh:0 0 6px rgba(176,205,241,.35)}}
+:root[data-theme="dark"] .dp-bub{--bc1:#EEDDF6;--bc2:#B0CDF1;--bc3:#EDEEFE;--bc4:#FCD8E0;--bc5:#FFEFCF;--bsh:0 0 6px rgba(176,205,241,.35)}
+/* rise: the upward travel eases out evenly, while a separate slow sway (its own animation) moves side to side, so the path is a
+   smooth curve with no corners */
+@keyframes dp-rise{0%{opacity:0;translate:0 0;scale:.5}10%{opacity:.95;scale:1}80%{opacity:.8}100%{opacity:0;translate:0 var(--y);scale:1.08}}
+@keyframes dp-sway{0%,100%{margin-left:calc(var(--d) / -2)}50%{margin-left:calc(var(--d) / -2 + var(--s))}}
+@media (prefers-reduced-motion:reduce){.dp-bub{display:none}}
 /* switching TLDR ⇄ Dive in, calmly. Nothing jumps and no text slides: the new text is laid out in its final place at once,
    and the old text stays exactly where it was, on top of it, fading away while the new fades in (a crossfade in place).
    Only the space the text takes changes, gently, so whatever is below glides. Headings and eyebrows never move. */
@@ -1146,7 +1206,7 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
     <section class="cs-sec grid" aria-labelledby="s7">
       <p class="cs-kicker">07<i class="dot"></i>What shipped</p>
       <div class="cs-text">
-        <h2 id="s7">What’s due comes first, then the opportunity worth acting on</h2>
+        <h2 id="s7">What<span class="ap">’</span>s due comes first, then the opportunity worth acting on</h2>
         <div class="cs-body dive-only"><p>We landed on the final design for three reasons: Providers can reach it from every page. It takes no space when there’s nothing to do. And the badge calls their attention without interrupting what they’re doing.</p><p>Inside To-do, what’s due comes first, then the top opportunity. Opportunities are batched into one item, so providers never see a pile of optional tasks.</p><p>I coded the pattern into our design system with Claude Code, so the next ask becomes a new item, not a new component.</p></div><div class="cs-body tldr-only"><p>To-dos open from the bell on every page, take no space when empty, and batch opportunities so they never pile up. I coded the pattern into our design system.</p></div>
       </div>
       <figure class="cs-fig"><div class="td-ship"><div class="cover cover-sky cs-screen tall" role="img" aria-label="To-dos: two chart notes with time left before they lock, license information due before removal, then top opportunities: follow up with 3 clients who haven’t booked again."><span class="stage" aria-hidden="true"><img style="--lq:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4WAoAAAAQAAAAEwAAFgAAQUxQSB0AAAABF/Ds/4iIwSDbSD2FIzq4x3+AiP5ncSCYn8FAcQBWUDggRgAAAPADAJ0BKhQAFwA+7WquUKmmJCKoCqkwHYlpAAAxZiH9VrkMClJc1AAA/vHpMsVvtogQZ0H9/t3EFK6uXnHEIcEowY8z4AA=)" class="cs-ui lq" src="assets/provider/todos.webp" alt="" width="900" height="1038" loading="lazy" decoding="async"></span></div><p class="td-note"><b>Batched</b>Opportunities are grouped into one item, so a provider never faces a pile of optional tasks.</p></div><div class="cs-gap"></div><div class="cs-before cs-sky td-vid" role="group" aria-label="A provider dismisses Sabrina’s follow-up opportunity from To-dos with the bell icon; it leaves the list and a message says all opportunities are on the Insights page."><video class="onboard" src="assets/provider/todos-dismiss.mp4" poster="assets/provider/todos-dismiss-poster.jpg" width="1440" height="900" muted loop playsinline preload="metadata"></video></div></figure>
@@ -1191,7 +1251,7 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
 
 <footer class="site-foot" id="contact">
   <div class="wrap grid">
-    <h2><span class="headshot"><img style="--lq:url(data:image/webp;base64,UklGRjQBAABXRUJQVlA4WAoAAAAQAAAAEwAAEwAAQUxQSEgAAAABR0AmYJk0lwL6CSIiQjNPDdjEttWIYIISCahAAwKiBNrMEw6bt4/ov4Cg0AMzlJ0AkDTL2Ig+1qLBFQm/MHHF0Y2jQ3K/xgFWUDggxgAAALAFAJ0BKhQAFAA+7XCwUqmmJKKoCAEwHYlkAJ0y67hr7WEs1tDqps6gz+zjTiyOQsRFB9GlAAD+17ZH+LNbddTgh47xPCOUljQnjLU3f20Clftqn5mkm4eVWKZGdEANgzpWWvlUf34hfDmPbkvYTaFfvguAOtkvV7Jj2ZwqAnvXAgvadu5DM+LRHgAVzv3q+GmvSqsBf3M/9OL4mvRkvfAZvl2x+vkMHAqYfZhAkLjdXsy0fgZHmk+qkQYGUlOFDHb72QAAAA==)" class="lq" src="assets/headshot.webp" alt="Ling-Hsuan Wang" width="275" height="275" loading="lazy" decoding="async"></span><span>Let’s talk about your product.</span></h2>
+    <h2><span class="headshot"><img style="--lq:url(data:image/webp;base64,UklGRjQBAABXRUJQVlA4WAoAAAAQAAAAEwAAEwAAQUxQSEgAAAABR0AmYJk0lwL6CSIiQjNPDdjEttWIYIISCahAAwKiBNrMEw6bt4/ov4Cg0AMzlJ0AkDTL2Ig+1qLBFQm/MHHF0Y2jQ3K/xgFWUDggxgAAALAFAJ0BKhQAFAA+7XCwUqmmJKKoCAEwHYlkAJ0y67hr7WEs1tDqps6gz+zjTiyOQsRFB9GlAAD+17ZH+LNbddTgh47xPCOUljQnjLU3f20Clftqn5mkm4eVWKZGdEANgzpWWvlUf34hfDmPbkvYTaFfvguAOtkvV7Jj2ZwqAnvXAgvadu5DM+LRHgAVzv3q+GmvSqsBf3M/9OL4mvRkvfAZvl2x+vkMHAqYfZhAkLjdXsy0fgZHmk+qkQYGUlOFDHb72QAAAA==)" class="lq" src="assets/headshot.webp" alt="Ling-Hsuan Wang" width="275" height="275" loading="lazy" decoding="async"></span><span>Let<span class="ap">’</span>s talk about your product.</span></h2>
     <p class="foot-note">I’m looking for my next Staff or Senior role on a team building products people rely on. Always happy to talk about product, design, and creative practice.</p>
     <div class="contact">
       <p class="contact-links"><a class="addr" id="addr" href="mailto:linghsuanwang@gmail.com">linghsuanwang@gmail.com</a><i class="dot"></i><a href="https://www.linkedin.com/in/wendylingwang/" target="_blank" rel="noopener">LinkedIn</a></p>
@@ -1539,6 +1599,8 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
   });
   // desktop: the cards arrive art side up, rise in turn, then turn over; afterwards they float and lean toward the pointer
   if (still) document.querySelectorAll('.qc-icon svg').forEach(v => v.pauseAnimations && v.pauseAnimations());   // the icons sway on their own; hold them still
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('lit'), still ? 0 : 900); io.unobserve(e.target); } }), {threshold:.6});
+    document.querySelectorAll('.jr').forEach(j => io.observe(j)); } else document.querySelectorAll('.jr').forEach(j => j.classList.add('lit'));
   document.querySelectorAll('.qs-desk').forEach(d => {
     if (still) { d.classList.add('in', 'dealt', 'ready'); return; }
     const deal = () => { d.classList.add('in'); setTimeout(() => d.classList.add('dealt'), 900); setTimeout(() => d.classList.add('ready'), 2700); };
@@ -1637,13 +1699,27 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
     const u = new URL(location.href); u.searchParams.delete('view'); history.replaceState(null, '', u);
     if (anchor) { const [h, off] = anchor, dy = Math.round(h.getBoundingClientRect().top - off); if (dy) scrollBy(0, dy); }   // sections further away switch now: hold the place
   };
+  // a few pearly bubbles rising from the button, like the first breath of a dive
+  const bubbles = el => {
+    if (still.matches) return;
+    const r = el.getBoundingClientRect(), n = 11;
+    for (let i = 0; i < n; i++) {
+      const d = 5 + Math.random() ** 1.6 * 15, b = document.createElement('i');
+      b.className = 'dp-bub'; b.setAttribute('aria-hidden', 'true');
+      b.style.cssText = `left:${r.left + r.width * (.25 + Math.random() * .5)}px;top:${r.top + r.height * .4}px;--d:${d.toFixed(1)}px;` +
+        `--x:${((Math.random() - .5) * 60).toFixed(0)}px;--y:${-(90 + Math.random() * 160 + d * 4).toFixed(0)}px;--s:${((Math.random() < .5 ? -1 : 1) * (6 + Math.random() * 10)).toFixed(0)}px;` +
+        `--t:${(1.8 + Math.random() * 1).toFixed(2)}s;--w:${(i * 45 + Math.random() * 60).toFixed(0)}ms;--h:${(Math.random() * 360).toFixed(0)}deg`;
+      document.body.appendChild(b);
+      b.addEventListener('animationend', () => b.remove());
+    }
+  };
   sync(); requestAnimationFrame(() => tgs.forEach(t => t.classList.add('ready')));
   // every ask and approach card on the desk takes the height of the tallest
   const faces = [...document.querySelectorAll('.qs-desk .q3-text')];
   const even = () => { faces.forEach(f => f.style.minHeight = ''); const h = Math.max(...faces.map(f => f.offsetHeight)); faces.forEach(f => f.style.minHeight = h + 'px'); };
   if (faces.length) { even(); addEventListener('resize', even); document.fonts && document.fonts.ready.then(even); }
   btns.forEach(b => {
-    b.addEventListener('click', () => set(b.dataset.depth));
+    b.addEventListener('click', () => { if (b.dataset.depth === 'dive' && root.dataset.depth !== 'dive') bubbles(b); set(b.dataset.depth); });
     b.addEventListener('keydown', e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
       e.preventDefault(); const own = [...b.parentNode.querySelectorAll('button')]; const n = own[(own.indexOf(b) + k + own.length) % own.length];
       set(n.dataset.depth); n.focus(); });
