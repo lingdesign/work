@@ -83,7 +83,7 @@ def work_page(main_index):
 
 # ── the intro line under the headline (README, "Hero intro line") ─────────────
 
-LINKS = {"goals": "goals.html", "provider": "provider.html", "monument": "monument.html"}   # [words](goals#s7) in a focus line
+LINKS = {name: "#" + pid for name, pid in PROJECTS.items()}   # [words](goals) in a focus line: glides to that project's cover on the page
 NOT_HELD = re.compile(r"\b(staff|principal|lead|head|director|manager)\b", re.I)          # titles Ling hasn't held at this level
 INTRO_MAX = 150                                                                             # characters, so it stays at two lines on a laptop
 
@@ -114,9 +114,8 @@ def intro_slots(page, where):
         slots["place"] = "" if none(page["place"]) else esc(page["place"])
     if "focus" in page:
         def link(m):
-            target = m.group(2).split("#")
-            if target[0] not in LINKS: raise BuildError(f"{where}: focus link '{m.group(2)}' must be one of {', '.join(LINKS)} (optionally #s1, #s2 …)")
-            return f'<a href="{LINKS[target[0]]}{"#" + target[1] if len(target) > 1 else ""}">{m.group(1)}</a>'
+            if m.group(2) not in LINKS: raise BuildError(f"{where}: focus link '{m.group(2)}' must be one of {', '.join(LINKS)}")
+            return f'<a href="{LINKS[m.group(2)]}">{m.group(1)}</a>'
         f = page["focus"].strip().rstrip(".")
         slots["focus"] = " " + re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, esc(f))
     return slots

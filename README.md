@@ -29,7 +29,7 @@ goals: …                          (optional: a different one-liner for a proje
 title: Senior product designer    (the intro line under the headline: see below)
 field: in consumer mobile apps
 place: none                       (the top bar: see below)
-focus: shaping [activation](monument#s2), [daily goals](goals#s7) and [expert tools](provider), grounded in member research and data
+focus: shaping [activation](monument), [daily goals](goals) and [expert tools](provider), grounded in member research and data
 ```
 
 Lines starting with `#` are notes and never appear on the page. Keep the company's name out of the
@@ -64,7 +64,7 @@ Shape: `shaping [area](link), [area](link) and [area](link), grounded in [who] r
 2. **Two or three areas, never more.** Past three it reads as a tag list. Order them by what the post weighs most.
    Where the role spans both sides (users and the people serving them), let the areas show both, as the main
    site does with core patient experience and clinician tools.
-3. **Every area links to the case study that proves it** (table below). If no section proves an area, drop it.
+3. **Every area links to the project that proves it** (table below). If no project proves an area, drop it.
 4. **End with ", grounded in research and data"**, naming whom when the post has a word for its people:
    "grounded in member research and data", "grounded in user research and data". Plain "research and data" is
    fine. Keep "data": it's the hiring signal the case studies back (drop-offs, the 36 to-dos, 1 in 2).
@@ -72,29 +72,22 @@ Shape: `shaping [area](link), [area](link) and [area](link), grounded in [who] r
 6. **Whole line under 150 characters**, so it holds two lines on a laptop (the build stops past that). Read it
    aloud: it should go in one breath, with no comma before "shaping".
 
-Links: `goals`, `provider` or `monument`, with an optional section (`goals#s7`).
+Links: `goals`, `provider` or `monument`. Each one glides down to that project's cover on the same page (the cover
+sums the case study up at a glance), never straight into the case study.
 
-| Link | Shows |
-| --- | --- |
-| `monument#s2` … `#s5` | Onboarding: a lengthy, confusing sign-up redesigned; drop-offs found in data; one action at a time |
-| `monument#s6` | Insurance versus self-pay, stating the price and what insurance saves |
-| `monument#s7` | Booking: pick a time before paying |
-| `monument#s8` | Onboarding outcome: more people reached a first appointment, sooner |
-| `goals` | The core patient experience: goals between appointments, from research to outcome |
-| `goals#s2` | Patient research (journey maps): the prize draw people chased instead of their health |
-| `goals#s3` | Tools for dietitians (experts) to write goals |
-| `goals#s4`, `#s5` | Personalised goals per condition; small steps over time (habit, motion) |
-| `goals#s6` | Build trade-offs: finding where engineering cost really was |
-| `goals#s7` | Outcome: progress for patients and their dietitian; reviews |
-| `provider` (`#s1` … `#s9`) | Clinician tools: appointment blade, to-dos center, self-service licences, prototyped in code |
+| Link | Cover | What it backs |
+| --- | --- | --- |
+| `monument` | Onboarding redesign for alcohol recovery treatment | Onboarding, sign-up and activation, drop-off analysis, insurance and price, booking |
+| `goals` | Goals redesign | The core patient experience: goals between appointments, habits, progress for patients and their dietitian, patient research, tools for dietitians to write goals |
+| `provider` | Designing for what providers need next | Clinician and expert tools: appointment blade, to-dos and notifications, self-service licences, prototyped in code |
 
 Examples:
 
-- Healthcare, New York, patient app: `field: in healthcare` · `focus: shaping [onboarding](monument#s2), [care plans](goals#s4) and [progress tracking](goals#s7), grounded in patient research and data`
+- Healthcare, New York, patient app: `field: in healthcare` · `focus: shaping [onboarding](monument), [care plans](goals) and [progress tracking](goals), grounded in patient research and data`
 - Consumer mobile app, remote: `field: in consumer mobile apps` · `place: none` ·
-  `focus: shaping [activation](monument#s2), [daily habits](goals#s5) and [progress tracking](goals#s7), grounded in user research and data`
+  `focus: shaping [activation](monument), [daily habits](goals) and [progress tracking](goals), grounded in user research and data`
 - Tools for professionals, Staff level, New York: `title: Product designer` · `field: none` ·
-  `focus: shaping [workflow tools](provider#s6) for experts and the [people they serve](goals), grounded in research and data`
+  `focus: shaping [workflow tools](provider) for experts and the [people they serve](goals), grounded in research and data`
 
 ## Nightly sync
 
