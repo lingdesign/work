@@ -73,9 +73,9 @@ Shape: `shaping [area](link), [area](link) and [area](link), grounded in [who] r
    aloud: it should go in one breath, with no comma before "shaping".
 
 Links: `goals`, `provider` or `monument`. Each one glides down to that project's cover on the same page (the cover
-sums the case study up at a glance), never straight into the case study. The build gives each link what it has on the main site: bold
+sums the case study up at a glance), never straight into the case study. The build gives each link what it has on the main site: medium-weight
 text, the project's balance icon at the end (onboarding: offset, core patient experience: support, clinician tools:
-rocker), the underline on hover and a small picture of the cover by the pointer. Write only the words.
+rocker), and the underline that grows from the pointer on hover. Write only the words.
 
 | Link | Cover | What it backs |
 | --- | --- | --- |
