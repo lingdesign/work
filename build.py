@@ -12,7 +12,7 @@ nowhere to land stops the build instead of publishing a half-edited page.
 """
 import html, pathlib, re, shutil, sys
 
-from wording import WORK_EDITS, CASE_EDITS, NOINDEX
+from wording import WORK_EDITS, SIDES_EDITS, WORK_INTRO, CASE_EDITS, NOINDEX
 import ogimage
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -52,7 +52,7 @@ def parse_page(path):
         key, value = (s.strip() for s in line.split(":", 1))
         if key != "lines":
             page[key] = curly(value)
-    for need in ["headline", "headline2", "hello", "order", "lines"]:
+    for need in ["headline", "headline2", "hello", "order"]:
         if not page.get(need):
             raise BuildError(f"{path.name}: missing '{need}'")
     page["order"] = [s.strip() for s in page["order"].split(",")]
@@ -73,7 +73,52 @@ def work_page(main_index):
     t = main_index.read_text()
     for old, new in WORK_EDITS:
         t = edit_once(t, old, new, "work landing page")
+    if '<ul class="sides-list">' in t:          # the main site before the intro line
+        for old, new in SIDES_EDITS:
+            t = edit_once(t, old, new, "work landing page")
+    else:
+        t = fill_intro(t, WORK_INTRO, "work landing page")
     return t
+
+
+# ── the intro line under the headline (README, "Hero intro line") ─────────────
+
+LINKS = {"goals": "goals.html", "provider": "provider.html", "monument": "monument.html"}   # [words](goals#s7) in a focus line
+NOT_HELD = re.compile(r"\b(staff|principal|lead|head|director|manager)\b", re.I)          # titles Ling hasn't held at this level
+INTRO_MAX = 150                                                                             # characters, so it stays at two lines on a laptop
+
+def fill_intro(t, slots, where):
+    """Swap the text of each <span data-slot="..."> in the intro line. An empty value empties the slot (its space or comma goes too)."""
+    for key, value in slots.items():
+        t, n = re.subn(rf'<span data-slot="{key}">.*?</span>(?=<span data-slot=|\.</p>)', (lambda m, v=value: f'<span data-slot="{key}">{v}</span>'), t, count=1, flags=re.S)
+        if n != 1: raise BuildError(f"{where}: intro slot '{key}' not found")
+    m = re.search(r'<p class="hero-sub intro">(.*?)</p>', t, re.S)
+    plain = " ".join(re.sub(r"<[^>]+>", "", m.group(1)).split())
+    if len(plain) > INTRO_MAX: raise BuildError(f"{where}: intro line is {len(plain)} characters, keep it under {INTRO_MAX}:\n  {plain}")
+    return t
+
+def intro_slots(page, where):
+    """title / field / place / focus from pages/<name>.txt, as HTML for fill_intro. Missing keys keep /work's defaults."""
+    esc = lambda s: html.escape(s, quote=False)
+    none = lambda v: v.strip().lower() in ("none", "-", "")
+    slots = {}
+    if "title" in page:
+        if NOT_HELD.search(page["title"]): raise BuildError(f"{where}: title '{page['title']}' claims a level Ling hasn't held; use 'Product designer'")
+        slots["title"] = esc(page["title"])
+    if "field" in page:
+        slots["field"] = "" if none(page["field"]) else " " + esc(page["field"])
+    if page.get("location", "").strip().lower() == "hide":
+        slots["place"] = ""
+    if "place" in page:
+        slots["place"] = "" if none(page["place"]) else ", based in " + esc(page["place"])
+    if "focus" in page:
+        def link(m):
+            target = m.group(2).split("#")
+            if target[0] not in LINKS: raise BuildError(f"{where}: focus link '{m.group(2)}' must be one of {', '.join(LINKS)} (optionally #s1, #s2 …)")
+            return f'<a href="{LINKS[target[0]]}{"#" + target[1] if len(target) > 1 else ""}">{m.group(1)}</a>'
+        f = page["focus"].strip().rstrip(".")
+        slots["focus"] = ", " + re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, esc(f))
+    return slots
 
 
 def fit_headline(page_html, where, width="7.2em"):
@@ -132,10 +177,16 @@ def company_page(work_html, slug, page):
                    lambda m: f'<span class="lead">{keep(page["headline"])}</span> <span class="rest">{keep(page["headline2"])}</span>', t)
     if n != 1: raise BuildError(f"{where}: headline not found")
 
-    # rotating lines under the headline
-    items = "\n".join(f'          <li class="side{" on" if i == 0 else ""}">{esc(s)}</li>' for i, s in enumerate(page["lines"]))
-    t, n = re.subn(r'(<ul class="sides-list">\n).*?(\n\s*</ul>)', lambda m: m.group(1) + items + m.group(2), t, flags=re.S)
-    if n != 1: raise BuildError(f"{where}: rotating lines not found")
+    # under the headline: the intro line (its slots), or on the older main site the rotating lines
+    if '<p class="hero-sub intro">' in t:
+        if page["lines"] and not page.get("focus"):
+            print(f"  note: {where} still has 'lines:', which the intro line doesn't use; give it title/field/place/focus (README)")
+        t = fill_intro(t, intro_slots(page, where), where)
+    else:
+        if not page["lines"]: raise BuildError(f"{where}: missing 'lines'")
+        items = "\n".join(f'          <li class="side{" on" if i == 0 else ""}">{esc(s)}</li>' for i, s in enumerate(page["lines"]))
+        t, n = re.subn(r'(<ul class="sides-list">\n).*?(\n\s*</ul>)', lambda m: m.group(1) + items + m.group(2), t, flags=re.S)
+        if n != 1: raise BuildError(f"{where}: rotating lines not found")
 
     # the bio's first paragraph
     t, n = re.subn(r'(<div class="pre-copy">\s*<p class="pre-text">)[^<]*(</p>)',

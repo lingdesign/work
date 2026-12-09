@@ -5,10 +5,6 @@ NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 
 # /work landing page
 WORK_EDITS = [
-  # the rotating line pauses only while a mouse rests on the sentence itself: the line's row spans the whole hero,
-  # and on a phone a tap or scroll over it fired pointerenter with no pointerleave, so it stopped for good
-  ("sides.addEventListener('pointerenter', () => { held = true; restart(); }); sides.addEventListener('pointerleave', () => { held = false; restart(); });",
-   "const hold = sides.querySelector('.sides-list'); hold.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; held = true; restart(); }); hold.addEventListener('pointerleave', () => { held = false; restart(); });"),
   # meta
   ('<meta name="description" content="Ling-Hsuan Wang, product designer in New York. Selected work.">',
    '<meta name="description" content="Ling-Hsuan Wang, senior product designer in New York. Consumer apps and expert tools. Selected work.">'),
@@ -26,17 +22,6 @@ WORK_EDITS = [
   # hero
   ('<span class="lead">Designing for</span> <span class="rest">every side of care.</span>',
    '<span class="lead">Designing products people trust,</span> <span class="rest">from onboarding to daily habit.</span>'),
-  ('aria-label="Sides of care I design for"', 'aria-label="What I’ve designed"'),
-  ('<li class="side on">Simplified onboarding, more patients starting care.</li>',
-   '<li class="side on">Simplified onboarding, signup-to-paid conversion from 26.7% to 56%.</li>'),
-  ('<li class="side">Designed upfront pricing, patients booking at ease.</li>',
-   '<li class="side">Designed upfront pricing, people booking at ease.</li>'),
-  ('<li class="side">Mapped patient and provider journeys, MVPs built around real needs.</li>',
-   '<li class="side">Mapped both sides of the product, MVPs built around real needs.</li>'),
-  ('<li class="side">Visualized progress, keeping patients on track between visits.</li>',
-   '<li class="side">Replaced a prize draw with real progress, a daily habit that counts.</li>'),
-  ('<li class="side">Redesigned provider to-dos, every note on time and every license current.</li>',
-   '<li class="side">Redesigned to-dos for experts, every deadline met.</li>\n          <li class="side">Prototyped in code with Claude, a feature shipped in a day.</li>'),
   # about
   ('<p class="pre-text">Hi, I’m Ling. I make healthcare products work better for the people receiving care, the people delivering it, and the business making it possible.</p>',
    '<p class="pre-text">Hi, I’m Ling. I design products people trust: for the people who use them, the experts who serve them, and the business making it possible.</p>'),
@@ -69,9 +54,6 @@ WORK_EDITS = [
 ]
 
 WORK_EDITS += [
-  # rotating lines under the headline: wrap within the headline's column instead of running under the sculpture
-  ('.sides.rotating .sides-list{display:grid;grid-template-columns:minmax(0,1fr)}',
-   '.sides.rotating .sides-list{display:grid;grid-template-columns:minmax(0,1fr)}\n.hero-sub .sides-list{max-width:56ch}'),
 
   ('<title>Ling-Hsuan Wang</title>', '<title>Ling-Hsuan Wang</title>\n' + NOINDEX),
   ('<meta property="og:image" content="https://lingdesign.github.io/assets/og.jpg">',
@@ -88,3 +70,32 @@ CASE_EDITS = [
   ('I’m looking for my next Staff or Senior role on a team building care people can rely on. Always happy to talk about healthcare products, design, and creative practice.',
    'I’m looking for my next Staff or Senior role on a team building products people rely on. Always happy to talk about product, design, and creative practice.'),
 ]
+
+# rotating lines under the headline (the main site before the intro line replaced them): applied only while they exist
+SIDES_EDITS = [
+  # the rotating line pauses only while a mouse rests on the sentence itself: the line's row spans the whole hero,
+  # and on a phone a tap or scroll over it fired pointerenter with no pointerleave, so it stopped for good
+  ("sides.addEventListener('pointerenter', () => { held = true; restart(); }); sides.addEventListener('pointerleave', () => { held = false; restart(); });",
+   "const hold = sides.querySelector('.sides-list'); hold.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; held = true; restart(); }); hold.addEventListener('pointerleave', () => { held = false; restart(); });"),
+  ('aria-label="Sides of care I design for"', 'aria-label="What I’ve designed"'),
+  ('<li class="side on">Simplified onboarding, more patients starting care.</li>',
+   '<li class="side on">Simplified onboarding, signup-to-paid conversion from 26.7% to 56%.</li>'),
+  ('<li class="side">Designed upfront pricing, patients booking at ease.</li>',
+   '<li class="side">Designed upfront pricing, people booking at ease.</li>'),
+  ('<li class="side">Mapped patient and provider journeys, MVPs built around real needs.</li>',
+   '<li class="side">Mapped both sides of the product, MVPs built around real needs.</li>'),
+  ('<li class="side">Visualized progress, keeping patients on track between visits.</li>',
+   '<li class="side">Replaced a prize draw with real progress, a daily habit that counts.</li>'),
+  ('<li class="side">Redesigned provider to-dos, every note on time and every license current.</li>',
+   '<li class="side">Redesigned to-dos for experts, every deadline met.</li>\n          <li class="side">Prototyped in code with Claude, a feature shipped in a day.</li>'),
+  # rotating lines under the headline: wrap within the headline's column instead of running under the sculpture
+  ('.sides.rotating .sides-list{display:grid;grid-template-columns:minmax(0,1fr)}',
+   '.sides.rotating .sides-list{display:grid;grid-template-columns:minmax(0,1fr)}\n.hero-sub .sides-list{max-width:56ch}'),
+]
+
+# the intro line under the headline (the main site's <p class="hero-sub intro">, one span per slot). /work's own defaults;
+# a company page overrides any of them (README, "Hero intro line"). "" leaves the slot out.
+WORK_INTRO = {
+  "field": "",
+  "focus": ', shaping <a href="monument.html#s2">onboarding</a>, <a href="goals.html">daily habits</a> and <a href="provider.html">expert tools</a> from user research',
+}

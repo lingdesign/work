@@ -25,13 +25,70 @@ headline2: from prototype to production.
 hello: Hi, I'm Ling. …            (the bio's first paragraph)
 order: provider, goals, monument  (which project comes first)
 goals: …                          (optional: a different one-liner for a project)
-lines:
-- One rotating line under the headline.
-- Another.
+
+title: Senior product designer    (the intro line under the headline: see below)
+field: in consumer mobile apps
+place: New York
+focus: shaping [onboarding](monument#s2), [daily goals](goals#s7) and [expert tools](provider) from member research
 ```
 
 Lines starting with `#` are notes and never appear on the page. Keep the company's name out of the
 wording: the address names them, the page doesn't (the check fails if it does).
+
+## Hero intro line
+
+One sentence under the headline that says who Ling is and what her work is about, with links into the case
+studies. It replaces the rotating `lines:` (a page that still has `lines:` builds, with a note, and shows /work's
+default intro). On the main site it reads:
+
+> **Senior product designer** · **in healthcare** · **, based in New York** · **, shaping onboarding, progress tracking and clinician tools from patient and provider research** .
+
+Four slots, each a key in `pages/<name>.txt`. Leave a key out to keep /work's default; write `none` to drop the
+slot (its space or comma goes with it). The build adds the spaces, commas and final full stop.
+
+| Key | Default on /work | Rule |
+| --- | --- | --- |
+| `title` | Senior product designer | Use **Senior product designer** for every senior-level role. For a Staff or Principal role, or a title that doesn't match (Lead, Product Designer II, Design Engineer …), use **Product designer**: never a level Ling hasn't held. The build refuses Staff, Principal, Lead, Head, Director and Manager. |
+| `field` | (none) | **in healthcare** for any healthcare role (care delivery, digital health, health insurance, clinician tools). Otherwise the product category the role works in, only where the case studies back it: **in consumer mobile apps**, **in consumer health**. Use `none` when nothing fits honestly. Starts with "in", lower case. |
+| `place` | New York | **New York** only for roles based in New York, including hybrid. `none` for remote roles and other cities. (`location: hide` also clears it.) |
+| `focus` | shaping onboarding, daily habits and expert tools from user research | What **this role** is about, not a summary of Ling. See below. |
+
+### Writing `focus`
+
+Shape: `shaping [area](link), [area](link) and [area](link) from [who] research`
+
+1. **Read the job post for what the role owns**: the two or three product areas or problems in its first
+   responsibilities and in the team name. Name those, in the post's own words where Ling's work truly matches
+   (a post that says "activation" gets "activation", not "onboarding").
+2. **Two or three areas, never more.** Past three it reads as a tag list. Order them by what the post weighs most.
+3. **Every area links to the case study that proves it** (table below). If no section proves an area, drop it.
+4. **The research clause names whom**: patient and provider, member, user, customer, clinician: the post's word
+   for the people. Keep it; it's how Ling works, and it matches the swap rule (`swap: patient > member`).
+5. **No metrics, no company name, no adjectives** ("delightful", "seamless"). Lower case except proper nouns.
+6. **Whole line under 150 characters** so it holds two lines on a laptop (the build stops past that).
+
+Links: `goals`, `provider` or `monument`, with an optional section (`goals#s7`).
+
+| Link | Shows |
+| --- | --- |
+| `monument#s2` … `#s5` | Onboarding: a lengthy, confusing sign-up redesigned; drop-offs found in data; one action at a time |
+| `monument#s6` | Insurance versus self-pay, stating the price and what insurance saves |
+| `monument#s7` | Booking: pick a time before paying |
+| `monument#s8` | Onboarding outcome: more people reached a first appointment, sooner |
+| `goals#s2` | Patient research (journey maps): the prize draw people chased instead of their health |
+| `goals#s3` | Tools for dietitians (experts) to write goals |
+| `goals#s4`, `#s5` | Personalised goals per condition; small steps over time (habit, motion) |
+| `goals#s6` | Build trade-offs: finding where engineering cost really was |
+| `goals#s7` | Outcome: progress tracking for patients and their dietitian; reviews |
+| `provider` (`#s1` … `#s9`) | Clinician tools: appointment blade, to-dos center, self-service licences, prototyped in code |
+
+Examples:
+
+- Healthcare, New York, patient app: `focus: shaping [onboarding](monument#s2), [care plans](goals#s4) and [progress tracking](goals#s7) from patient research`
+- Consumer mobile app, remote: `field: in consumer mobile apps` · `place: none` ·
+  `focus: shaping [activation](monument#s2), [daily habits](goals#s5) and [progress tracking](goals#s7) from user research`
+- Tools for professionals, Staff level: `title: Product designer` · `field: none` ·
+  `focus: shaping [workflow tools](provider#s6) for experts from customer research`
 
 ## Nightly sync
 
