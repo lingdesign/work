@@ -88,9 +88,10 @@ NOT_HELD = re.compile(r"\b(staff|principal|lead|head|director|manager)\b", re.I)
 INTRO_MAX = 150                                                                             # characters, so it stays at two lines on a laptop
 
 def fill_intro(t, slots, where):
-    """Swap the text of each <span data-slot="..."> in the intro line. An empty value empties the slot (its space or comma goes too)."""
+    """Swap the text of each <span data-slot="..."> (title, field and focus in the intro line; place in the home page's top bar).
+    An empty value empties the slot: its space or comma goes too, and an empty place hides the pin with it."""
     for key, value in slots.items():
-        t, n = re.subn(rf'<span data-slot="{key}">.*?</span>(?=<span data-slot=|\.</p>)', (lambda m, v=value: f'<span data-slot="{key}">{v}</span>'), t, count=1, flags=re.S)
+        t, n = re.subn(rf'<span data-slot="{key}">.*?</span>', (lambda m, v=value: f'<span data-slot="{key}">{v}</span>'), t, count=1, flags=re.S)
         if n != 1: raise BuildError(f"{where}: intro slot '{key}' not found")
     m = re.search(r'<p class="hero-sub intro">(.*?)</p>', t, re.S)
     plain = " ".join(re.sub(r"<[^>]+>", "", m.group(1)).split())
@@ -110,14 +111,14 @@ def intro_slots(page, where):
     if page.get("location", "").strip().lower() == "hide":
         slots["place"] = ""
     if "place" in page:
-        slots["place"] = "" if none(page["place"]) else ", based in " + esc(page["place"])
+        slots["place"] = "" if none(page["place"]) else esc(page["place"])
     if "focus" in page:
         def link(m):
             target = m.group(2).split("#")
             if target[0] not in LINKS: raise BuildError(f"{where}: focus link '{m.group(2)}' must be one of {', '.join(LINKS)} (optionally #s1, #s2 …)")
             return f'<a href="{LINKS[target[0]]}{"#" + target[1] if len(target) > 1 else ""}">{m.group(1)}</a>'
         f = page["focus"].strip().rstrip(".")
-        slots["focus"] = ", " + re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, esc(f))
+        slots["focus"] = " " + re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, esc(f))
     return slots
 
 

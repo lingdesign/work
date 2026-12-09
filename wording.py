@@ -93,9 +93,9 @@ SIDES_EDITS = [
    '.sides.rotating .sides-list{display:grid;grid-template-columns:minmax(0,1fr)}\n.hero-sub .sides-list{max-width:56ch}'),
 ]
 
-# the intro line under the headline (the main site's <p class="hero-sub intro">, one span per slot). /work's own defaults;
+# the intro line under the headline (the main site's <p class="hero-sub intro">, one span per slot; place sits in the top bar). /work's own defaults;
 # a company page overrides any of them (README, "Hero intro line"). "" leaves the slot out.
 WORK_INTRO = {
   "field": "",
-  "focus": ', shaping <a href="monument.html#s2">onboarding</a>, <a href="goals.html">daily habits</a> and <a href="provider.html">expert tools</a> from user research',
+  "focus": ' shaping <a href="monument.html#s2">onboarding</a>, <a href="goals.html">daily habits</a> and <a href="provider.html">expert tools</a>, grounded in user research and data',
 }

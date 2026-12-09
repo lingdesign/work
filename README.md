@@ -28,44 +28,49 @@ goals: …                          (optional: a different one-liner for a proje
 
 title: Senior product designer    (the intro line under the headline: see below)
 field: in consumer mobile apps
-place: New York
-focus: shaping [onboarding](monument#s2), [daily goals](goals#s7) and [expert tools](provider) from member research
+place: none                       (the top bar: see below)
+focus: shaping [activation](monument#s2), [daily goals](goals#s7) and [expert tools](provider), grounded in member research and data
 ```
 
 Lines starting with `#` are notes and never appear on the page. Keep the company's name out of the
 wording: the address names them, the page doesn't (the check fails if it does).
 
-## Hero intro line
+## Hero intro line, and where
 
-One sentence under the headline that says who Ling is and what her work is about, with links into the case
-studies. It replaces the rotating `lines:` (a page that still has `lines:` builds, with a note, and shows /work's
-default intro). On the main site it reads:
+One sentence under the headline that says who Ling is and what her work is about, read in one breath, with links
+into the case studies. Where she's based sits apart, in the top bar. Together they replace the rotating `lines:`
+(a page that still has `lines:` builds, with a note, and shows /work's default intro). On the main site:
 
-> **Senior product designer** · **in healthcare** · **, based in New York** · **, shaping onboarding, progress tracking and clinician tools from patient and provider research** .
+> Top bar: 📍 New York
+> Under the headline: **Senior product designer** · **in healthcare** · **shaping onboarding, core patient experience and clinician tools, grounded in research and data** .
 
 Four slots, each a key in `pages/<name>.txt`. Leave a key out to keep /work's default; write `none` to drop the
-slot (its space or comma goes with it). The build adds the spaces, commas and final full stop.
+slot (its space goes with it). The build adds the spaces and the final full stop.
 
 | Key | Default on /work | Rule |
 | --- | --- | --- |
-| `title` | Senior product designer | Use **Senior product designer** for every senior-level role. For a Staff or Principal role, or a title that doesn't match (Lead, Product Designer II, Design Engineer …), use **Product designer**: never a level Ling hasn't held. The build refuses Staff, Principal, Lead, Head, Director and Manager. |
-| `field` | (none) | **in healthcare** for any healthcare role (care delivery, digital health, health insurance, clinician tools). Otherwise the product category the role works in, only where the case studies back it: **in consumer mobile apps**, **in consumer health**. Use `none` when nothing fits honestly. Starts with "in", lower case. |
-| `place` | New York | **New York** only for roles based in New York, including hybrid. `none` for remote roles and other cities. (`location: hide` also clears it.) |
-| `focus` | shaping onboarding, daily habits and expert tools from user research | What **this role** is about, not a summary of Ling. See below. |
+| `title` | Senior product designer | **Senior product designer** for every senior-level role. For a Staff or Principal role, or a title that doesn't match (Lead, Product Designer II, Design Engineer …), use **Product designer**: never a level Ling hasn't held. The build refuses Staff, Principal, Lead, Head, Director and Manager. |
+| `field` | (none) | **in healthcare** for any healthcare role (care delivery, digital health, health insurance, clinician tools). Otherwise the product category the role works in, only where the case studies back it: **in consumer mobile apps**, **in consumer health**. `none` when nothing fits honestly. Starts with "in", lower case. |
+| `place` | New York | **The top bar, not the sentence.** Keep **New York** only when the role is based in New York, including hybrid. For a remote role or any other city, write `place: none`: the pin and the words disappear from the top bar. (`location: hide` does the same.) When you scan the job post, check its location first. |
+| `focus` | shaping onboarding, daily habits and expert tools, grounded in user research and data | What **this role** is about, not a summary of Ling. See below. |
 
 ### Writing `focus`
 
-Shape: `shaping [area](link), [area](link) and [area](link) from [who] research`
+Shape: `shaping [area](link), [area](link) and [area](link), grounded in [who] research and data`
 
 1. **Read the job post for what the role owns**: the two or three product areas or problems in its first
    responsibilities and in the team name. Name those, in the post's own words where Ling's work truly matches
    (a post that says "activation" gets "activation", not "onboarding").
 2. **Two or three areas, never more.** Past three it reads as a tag list. Order them by what the post weighs most.
+   Where the role spans both sides (users and the people serving them), let the areas show both, as the main
+   site does with core patient experience and clinician tools.
 3. **Every area links to the case study that proves it** (table below). If no section proves an area, drop it.
-4. **The research clause names whom**: patient and provider, member, user, customer, clinician: the post's word
-   for the people. Keep it; it's how Ling works, and it matches the swap rule (`swap: patient > member`).
+4. **End with ", grounded in research and data"**, naming whom when the post has a word for its people:
+   "grounded in member research and data", "grounded in user research and data". Plain "research and data" is
+   fine. Keep "data": it's the hiring signal the case studies back (drop-offs, the 36 to-dos, 1 in 2).
 5. **No metrics, no company name, no adjectives** ("delightful", "seamless"). Lower case except proper nouns.
-6. **Whole line under 150 characters** so it holds two lines on a laptop (the build stops past that).
+6. **Whole line under 150 characters**, so it holds two lines on a laptop (the build stops past that). Read it
+   aloud: it should go in one breath, with no comma before "shaping".
 
 Links: `goals`, `provider` or `monument`, with an optional section (`goals#s7`).
 
@@ -75,20 +80,21 @@ Links: `goals`, `provider` or `monument`, with an optional section (`goals#s7`).
 | `monument#s6` | Insurance versus self-pay, stating the price and what insurance saves |
 | `monument#s7` | Booking: pick a time before paying |
 | `monument#s8` | Onboarding outcome: more people reached a first appointment, sooner |
+| `goals` | The core patient experience: goals between appointments, from research to outcome |
 | `goals#s2` | Patient research (journey maps): the prize draw people chased instead of their health |
 | `goals#s3` | Tools for dietitians (experts) to write goals |
 | `goals#s4`, `#s5` | Personalised goals per condition; small steps over time (habit, motion) |
 | `goals#s6` | Build trade-offs: finding where engineering cost really was |
-| `goals#s7` | Outcome: progress tracking for patients and their dietitian; reviews |
+| `goals#s7` | Outcome: progress for patients and their dietitian; reviews |
 | `provider` (`#s1` … `#s9`) | Clinician tools: appointment blade, to-dos center, self-service licences, prototyped in code |
 
 Examples:
 
-- Healthcare, New York, patient app: `focus: shaping [onboarding](monument#s2), [care plans](goals#s4) and [progress tracking](goals#s7) from patient research`
+- Healthcare, New York, patient app: `field: in healthcare` · `focus: shaping [onboarding](monument#s2), [care plans](goals#s4) and [progress tracking](goals#s7), grounded in patient research and data`
 - Consumer mobile app, remote: `field: in consumer mobile apps` · `place: none` ·
-  `focus: shaping [activation](monument#s2), [daily habits](goals#s5) and [progress tracking](goals#s7) from user research`
-- Tools for professionals, Staff level: `title: Product designer` · `field: none` ·
-  `focus: shaping [workflow tools](provider#s6) for experts from customer research`
+  `focus: shaping [activation](monument#s2), [daily habits](goals#s5) and [progress tracking](goals#s7), grounded in user research and data`
+- Tools for professionals, Staff level, New York: `title: Product designer` · `field: none` ·
+  `focus: shaping [workflow tools](provider#s6) for experts and the [people they serve](goals), grounded in research and data`
 
 ## Nightly sync
 
