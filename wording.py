@@ -97,5 +97,5 @@ SIDES_EDITS = [
 # a company page overrides any of them (README, "Hero intro line"). "" leaves the slot out.
 WORK_INTRO = {
   "field": "",
-  "focus": ' shaping <a href="#p3">onboarding</a>, <a href="#p1">daily habits</a> and <a href="#p2">expert tools</a>, grounded in user research and data',
+  "focus": "shaping [onboarding](monument), [daily habits](goals) and [expert tools](provider), grounded in user research and data",   # [words](project): links as on the main site
 }

@@ -77,15 +77,32 @@ def work_page(main_index):
         for old, new in SIDES_EDITS:
             t = edit_once(t, old, new, "work landing page")
     else:
-        t = fill_intro(t, WORK_INTRO, "work landing page")
+        ANCHORS.update(intro_anchors(t))
+        t = fill_intro(t, {k: (focus_html(v, "wording.py") if k == "focus" else v) for k, v in WORK_INTRO.items()}, "work landing page")
     return t
 
 
 # ── the intro line under the headline (README, "Hero intro line") ─────────────
 
-LINKS = {name: "#" + pid for name, pid in PROJECTS.items()}   # [words](goals) in a focus line: glides to that project's cover on the page
 NOT_HELD = re.compile(r"\b(staff|principal|lead|head|director|manager)\b", re.I)          # titles Ling hasn't held at this level
 INTRO_MAX = 150                                                                             # characters, so it stays at two lines on a laptop
+
+ANCHORS = {}   # project id → (attributes, balance icon) of the main site's intro links, so /work's links look and behave the same
+
+def intro_anchors(t):
+    """The main intro's project links: <a href="#p1" data-peek="…">words<svg …></svg></a> → {"p1": (' data-peek="…"', '<svg …>')}."""
+    m = re.search(r'<p class="hero-sub intro">(.*?)</p>', t, re.S)
+    found = {a.group(1): (a.group(2), a.group(3)) for a in re.finditer(r'<a href="#(p\d)"([^>]*)>[^<]*(<svg.*?</svg>)</a>', m.group(1), re.S)} if m else {}
+    if m and sorted(found) != sorted(PROJECTS.values()): raise BuildError("main site: the intro should link each project once (#p1, #p2, #p3)")
+    return found
+
+def focus_html(text, where):
+    """'shaping [onboarding](monument), …' → the intro's focus slot, each link with its project's icon and cover peek."""
+    def link(m):
+        if m.group(2) not in PROJECTS: raise BuildError(f"{where}: focus link '{m.group(2)}' must be one of {', '.join(PROJECTS)}")
+        pid = PROJECTS[m.group(2)]; attrs, svg = ANCHORS[pid]
+        return f'<a href="#{pid}"{attrs}>{m.group(1)}{svg}</a>'
+    return " " + re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, html.escape(text.strip().rstrip("."), quote=False))
 
 def fill_intro(t, slots, where):
     """Swap the text of each <span data-slot="..."> (title, field and focus in the intro line; place in the home page's top bar).
@@ -113,11 +130,7 @@ def intro_slots(page, where):
     if "place" in page:
         slots["place"] = "" if none(page["place"]) else esc(page["place"])
     if "focus" in page:
-        def link(m):
-            if m.group(2) not in LINKS: raise BuildError(f"{where}: focus link '{m.group(2)}' must be one of {', '.join(LINKS)}")
-            return f'<a href="{LINKS[m.group(2)]}">{m.group(1)}</a>'
-        f = page["focus"].strip().rstrip(".")
-        slots["focus"] = " " + re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, esc(f))
+        slots["focus"] = focus_html(page["focus"], where)
     return slots
 
 
@@ -224,7 +237,7 @@ def company_page(work_html, slug, page):
                f'<meta property="og:image:alt" content="“{attr(title)}” Ling-Hsuan Wang, senior product designer, beside three screens from the Fay Goals redesign.">', t, count=1)
 
     # this page lives one folder down: point its own files back up to /work
-    t = re.sub(r'''((?:src|href|poster)=["'])(?=assets/|(?:goals|provider|monument|sculpture|index)\.html)''', r"\1../", t)
+    t = re.sub(r'''((?:src|href|poster|data-peek)=["'])(?=assets/|(?:goals|provider|monument|sculpture|index)\.html)''', r"\1../", t)
     t = re.sub(r'url\((["\']?)(?=assets/)', r"url(\1../", t)
     return t, title
 
