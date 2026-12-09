@@ -106,6 +106,7 @@ def focus_html(text, where):
     return " " + re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, html.escape(text.strip().rstrip("."), quote=False))
 
 def fill_intro(t, slots, where):
+    slots = dict(slots); auto = slots.pop("_short_auto", False)
     """Swap the text of each <span data-slot="..."> (title, field and focus in the intro line; place in the home page's top bar).
     An empty value empties the slot: its space or comma goes too, and an empty place hides the pin with it."""
     for key, value in slots.items():
@@ -114,7 +115,7 @@ def fill_intro(t, slots, where):
     m = re.search(r'<p class="hero-sub intro">(.*?)</p>', t, re.S)
     full = re.sub(r'<span data-slot="focus-short">.*?</span>', "", m.group(1), flags=re.S)
     short = re.sub(r'<span data-slot="focus">.*?</span>', "", m.group(1), flags=re.S)
-    for name, part, cap in (("intro line", full, INTRO_MAX), ("phone intro line", short, SHORT_MAX)):
+    for name, part, cap in (("intro line", full, INTRO_MAX),) + (() if auto else (("phone intro line", short, SHORT_MAX),)):
         text = " ".join(re.sub(r"<[^>]+>", "", re.sub(r"<svg.*?</svg>", "", part, flags=re.S)).split())
         if len(text) > cap: raise BuildError(f"{where}: {name} is {len(text)} characters, keep it under {cap}:\n  {text}")
     return t
@@ -138,6 +139,7 @@ def intro_slots(page, where):
     if "focus-short" in page:   # phones: plain words, no links; without it phones show the focus line's words
         slots["focus-short"] = "" if none(page["focus-short"]) else " " + html.escape(page["focus-short"].strip().rstrip("."), quote=False)
     elif "focus" in page:
+        slots["_short_auto"] = True   # no phone line written: phones show the focus words, and only the desktop length rule applies
         slots["focus-short"] = re.sub(r"<[^>]+>", "", re.sub(r"<svg.*?</svg>", "", slots["focus"], flags=re.S))
     return slots
 
@@ -202,6 +204,8 @@ def company_page(work_html, slug, page):
     if '<p class="hero-sub intro">' in t:
         if page["lines"] and not page.get("focus"):
             print(f"  note: {where} still has 'lines:', which the intro line doesn't use; give it title/field/place/focus (README)")
+        if page.get("focus") and "focus-short" not in page:
+            print(f"  note: {where} has no 'focus-short:', so phones show the full focus line; add one (README)")
         t = fill_intro(t, intro_slots(page, where), where)
     else:
         if not page["lines"]: raise BuildError(f"{where}: missing 'lines'")
