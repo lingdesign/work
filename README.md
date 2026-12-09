@@ -41,7 +41,7 @@ One sentence under the headline that says who Ling is and what her work is about
 into the case studies. Where she's based sits apart, in the top bar. Together they replace the rotating `lines:`
 (a page that still has `lines:` builds, with a note, and shows /work's default intro). On the main site:
 
-> Top bar: 📍 New York
+> Top bar: Ling-Hsuan Wang 📍 New York (on phones: Based in New York)
 > Under the headline: **Senior product designer** · **in healthcare** · **shaping onboarding, core patient experience and clinician tools, grounded in research and data** .
 
 Four slots, each a key in `pages/<name>.txt`. Leave a key out to keep /work's default; write `none` to drop the
@@ -51,7 +51,7 @@ slot (its space goes with it). The build adds the spaces and the final full stop
 | --- | --- | --- |
 | `title` | Senior product designer | **Senior product designer** for every senior-level role. For a Staff or Principal role, or a title that doesn't match (Lead, Product Designer II, Design Engineer …), use **Product designer**: never a level Ling hasn't held. The build refuses Staff, Principal, Lead, Head, Director and Manager. |
 | `field` | (none) | **in healthcare** for any healthcare role (care delivery, digital health, health insurance, clinician tools). Otherwise the product category the role works in, only where the case studies back it: **in consumer mobile apps**, **in consumer health**. `none` when nothing fits honestly. Starts with "in", lower case. |
-| `place` | New York | **The top bar, not the sentence.** Keep **New York** only when the role is based in New York, including hybrid. For a remote role or any other city, write `place: none`: the pin and the words disappear from the top bar. (`location: hide` does the same.) When you scan the job post, check its location first. |
+| `place` | New York | **The top bar, not the sentence.** The top bar reads "Ling-Hsuan Wang 📍 New York" ("Based in New York" on phones). Keep **New York** only when the role is based in New York, including hybrid. For a remote role or any other city, write `place: none`: the pin and the city disappear and the name stays (on phones the line goes). (`location: hide` does the same.) When you scan the job post, check its location first. |
 | `focus` | shaping onboarding, daily habits and expert tools, grounded in user research and data | What **this role** is about, not a summary of Ling. See below. |
 
 ### Writing `focus`
