@@ -86,6 +86,7 @@ def work_page(main_index):
 
 NOT_HELD = re.compile(r"\b(staff|principal|lead|head|director|manager)\b", re.I)          # titles Ling hasn't held at this level
 INTRO_MAX = 150                                                                             # characters, so it stays at two lines on a laptop
+SHORT_MAX = 115                                                                             # the phone line: three lines on a phone
 
 ANCHORS = {}   # project id → (attributes, balance icon) of the main site's intro links, so /work's links look and behave the same
 
@@ -111,8 +112,11 @@ def fill_intro(t, slots, where):
         t, n = re.subn(rf'<span data-slot="{key}">.*?</span>', (lambda m, v=value: f'<span data-slot="{key}">{v}</span>'), t, count=1, flags=re.S)
         if n != 1: raise BuildError(f"{where}: intro slot '{key}' not found")
     m = re.search(r'<p class="hero-sub intro">(.*?)</p>', t, re.S)
-    plain = " ".join(re.sub(r"<[^>]+>", "", m.group(1)).split())
-    if len(plain) > INTRO_MAX: raise BuildError(f"{where}: intro line is {len(plain)} characters, keep it under {INTRO_MAX}:\n  {plain}")
+    full = re.sub(r'<span data-slot="focus-short">.*?</span>', "", m.group(1), flags=re.S)
+    short = re.sub(r'<span data-slot="focus">.*?</span>', "", m.group(1), flags=re.S)
+    for name, part, cap in (("intro line", full, INTRO_MAX), ("phone intro line", short, SHORT_MAX)):
+        text = " ".join(re.sub(r"<[^>]+>", "", re.sub(r"<svg.*?</svg>", "", part, flags=re.S)).split())
+        if len(text) > cap: raise BuildError(f"{where}: {name} is {len(text)} characters, keep it under {cap}:\n  {text}")
     return t
 
 def intro_slots(page, where):
@@ -131,6 +135,10 @@ def intro_slots(page, where):
         slots["place"] = "" if none(page["place"]) else esc(page["place"])
     if "focus" in page:
         slots["focus"] = focus_html(page["focus"], where)
+    if "focus-short" in page:   # phones: plain words, no links; without it phones show the focus line's words
+        slots["focus-short"] = "" if none(page["focus-short"]) else " " + html.escape(page["focus-short"].strip().rstrip("."), quote=False)
+    elif "focus" in page:
+        slots["focus-short"] = re.sub(r"<[^>]+>", "", re.sub(r"<svg.*?</svg>", "", slots["focus"], flags=re.S))
     return slots
 
 

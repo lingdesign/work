@@ -30,6 +30,7 @@ title: Senior product designer    (the intro line under the headline: see below)
 field: in consumer mobile apps
 place: none                       (the top bar: see below)
 focus: shaping [activation](monument), [daily goals](goals) and [expert tools](provider), grounded in member research and data
+focus-short: shaping member and coach experiences, grounded in research and data   (phones)
 ```
 
 Lines starting with `#` are notes and never appear on the page. Keep the company's name out of the
@@ -42,9 +43,10 @@ into the case studies. Where she's based sits apart, in the top bar. Together th
 (a page that still has `lines:` builds, with a note, and shows /work's default intro). On the main site:
 
 > Top bar: Ling-Hsuan Wang 📍 New York (on phones: Based in New York)
-> Under the headline: **Senior product designer** · **in healthcare** · **shaping onboarding, core patient experience and clinician tools, grounded in research and data** .
+> Under the headline, desktop: **Senior product designer** · **in healthcare** · **shaping onboarding, core patient experience and clinician tools, grounded in research and data** .
+> Under the headline, phones: **Senior product designer** · **in healthcare** · **shaping patient and clinician experiences, grounded in research and data** .
 
-Four slots, each a key in `pages/<name>.txt`. Leave a key out to keep /work's default; write `none` to drop the
+Five slots, each a key in `pages/<name>.txt`. Leave a key out to keep /work's default; write `none` to drop the
 slot (its space goes with it). The build adds the spaces and the final full stop.
 
 | Key | Default on /work | Rule |
@@ -53,6 +55,7 @@ slot (its space goes with it). The build adds the spaces and the final full stop
 | `field` | (none) | **in healthcare** for any healthcare role (care delivery, digital health, health insurance, clinician tools). Otherwise the product category the role works in, only where the case studies back it: **in consumer mobile apps**, **in consumer health**. `none` when nothing fits honestly. Starts with "in", lower case. |
 | `place` | New York | **The top bar, not the sentence.** The top bar reads "Ling-Hsuan Wang 📍 New York" ("Based in New York" on phones). Keep **New York** only when the role is based in New York, including hybrid. For a remote role or any other city, write `place: none`: the pin and the city disappear and the name stays (on phones the line goes). (`location: hide` does the same.) When you scan the job post, check its location first. |
 | `focus` | shaping onboarding, daily habits and expert tools, grounded in user research and data | What **this role** is about, not a summary of Ling. See below. |
+| `focus-short` | shaping user and expert experiences, grounded in research and data | **Phones only**, plain words, no links (people scroll on a phone, they rarely tap). Two sides of the product, not a list: `shaping [who] and [who] experiences, grounded in research and data`, in the post's words for its people (patient and clinician, member and coach, customer and expert). The whole phone line stays under 115 characters, three lines on a phone. Leave it out and phones show the `focus` line's words without links. |
 
 ### Writing `focus`
 

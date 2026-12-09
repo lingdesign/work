@@ -98,4 +98,5 @@ SIDES_EDITS = [
 WORK_INTRO = {
   "field": "",
   "focus": "shaping [onboarding](monument), [daily habits](goals) and [expert tools](provider), grounded in user research and data",   # [words](project): links as on the main site
+  "focus-short": " shaping user and expert experiences, grounded in research and data",   # phones: plain words
 }
