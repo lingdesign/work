@@ -553,7 +553,7 @@ html.sv-open{overflow:hidden}
 html.gal-open{overflow:hidden}
 @media (min-width:1024px){ .gal{padding:var(--s-8) var(--s-9) var(--s-6)} }
 
-.pill .ext{width:14px;height:14px}
+.bi.out{rotate:-45deg}   /* leaves the site: the forward arrow from the balance set, turned up and out */
 
 /* ── footer ── */
 /* the footer sits in the hero's world (its painted washes, captured as world-light / world-dark), with the hero's grain,
@@ -622,7 +622,7 @@ html.gal-open{overflow:hidden}
    like coloured liquid, stirred by the cursor's movement, with the brightest light where the cursor is. Behind the phones
    and under the cover's grain; mouse only; off for reduced motion. */
 .cover-light{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s ease;filter:blur(14px);transform:scale(1.06)}
-.p-visual.lit .cover-light{opacity:var(--cl-o,.85)}
+.p-visual.lit .cover-light,.cs-hero.lit .cover-light,.mo-hero.lit .cover-light{opacity:var(--cl-o,.85)}   /* also the case studies' title shots */
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--cl-o:.7} }
 :root[data-theme="dark"]{--cl-o:.7}
 
@@ -636,6 +636,8 @@ html.gal-open{overflow:hidden}
 
 @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
 /* the intro line under the title: who, where, and what the work is about, with links into the case studies */
+.intro [data-slot="focus-short"]{display:none}
+@media (max-width:639px){ .intro [data-slot="focus"]{display:none} .intro [data-slot="focus-short"]{display:inline} }   /* phones: a shorter line, no links (people scroll there, they rarely tap) */
 .intro{margin:0;max-width:34em;font-family:var(--text);font-size:var(--fs-body);line-height:1.55;color:var(--ink);text-wrap:pretty}
 @media (min-width:768px){ .intro{font-size:var(--fs-lead);line-height:1.5} }
 .intro a{position:relative;color:inherit;font-weight:500;white-space:nowrap;text-decoration:none;
@@ -681,6 +683,14 @@ html.gal-open{overflow:hidden}
 .cs-tag{position:absolute;left:var(--s-4);top:var(--s-4);z-index:2;font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.85);color:#17151F;padding:var(--s-1) var(--s-2);border-radius:999px}
 .cs-ui{display:block;width:auto;height:auto;max-width:88cqw;max-height:86cqh;border-radius:min(14px, 2cqw);background:#fff;
   box-shadow:0 2.4cqh 7cqh rgba(104,92,214,.22), 0 2px 6px rgba(104,92,214,.08)}
+/* the glass rim, as on the provider cover: a translucent white frame with a bright inner edge, the shadow on the rim */
+.cs-screen .rim{display:block;padding:1.1cqw;border-radius:2.3cqw;background:rgba(255,255,255,.55);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 2.4cqh 7cqh rgba(104,92,214,.22),0 2px 6px rgba(104,92,214,.08)}
+.cs-screen .rim .cs-ui{box-shadow:none;border-radius:1.2cqw;max-width:calc(88cqw - 2.2cqw);max-height:calc(86cqh - 2.2cqw)}
+.cs-screen.tall .rim .cs-ui{max-height:calc(90cqh - 2.2cqw)} .cs-screen.wide .rim .cs-ui{width:calc(80cqw - 2.2cqw)}
+/* no box: the framed screen straight on the page */
+.cs-screen.bare{background:none;overflow:visible;aspect-ratio:1600/1000} .cs-screen.bare::after{display:none}
+.cs-screen.bare .rim{padding:1cqw;border-radius:2.2cqw} .cs-screen.bare .rim .cs-ui{max-width:none;max-height:none;width:98cqw}   /* frame and corners scale with the picture, so its own rounded corners stay inside the clip at any size */
 .cs-screen.tall .cs-ui{height:auto;max-height:90cqh}   /* tall panels fill the height, but never stretch when the width is the limit */
 .cs-screen.wide .cs-ui{width:80cqw}
 /* the notification system: two levels, examples in each. Always on the light glow, so colours are fixed */
@@ -782,6 +792,14 @@ html.gal-open{overflow:hidden}
 .cs-stats-wide{margin-top:var(--s-6)} .cs-stats-wide .cs-stat span{max-width:28em}   /* a single figure: more room above, two wide lines */
 .cs-clips{display:grid;gap:var(--s-4)} @media (min-width:1024px){ .cs-clips{grid-template-columns:repeat(2,minmax(0,1fr))} } .cs-clip-tag{margin:0 0 var(--s-2);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)} .cs-clip video{display:block;width:100%;height:auto;border-radius:var(--radius);box-shadow:0 0 0 1px var(--line)}
 .cs-plain img{display:block;width:100%;height:auto;border-radius:var(--radius)}
+/* Monument: the boards' dark green is keyed out; the gradient sits behind them (one of three, picked in the preview) */
+/* Monument: the boards are cut out of their flat backgrounds (tools/key_boards.py). The new screens sit on the home
+   cover's own background, cream centre and ice edges with its grain; the old ones on the grey grid of the other case studies */
+.mo-bg{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--radius);background:radial-gradient(ellipse 62% 66% at 50% 50%,#FFEFCF 0%,#F6EEE4 38%,#EEEEF6 72%,#EAEDFD 100%)}
+.mo-bg::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.45;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -1.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mo-old{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--radius);background:#EEEEF1}
+.mo-bg img,.mo-old img{position:relative;z-index:1}
+.cs-tagged{position:relative} .cs-plain .cb-tag{z-index:2}
 .cs-sec{padding-top:var(--section);row-gap:var(--s-5)}
 .cs-kicker{grid-column:1 / -1;margin:0;color:var(--ink-2)}
 .cs-text{grid-column:1 / -1;display:flex;flex-direction:column;gap:var(--s-5)}
@@ -852,9 +870,9 @@ html.gal-open{overflow:hidden}
 /* before: the same grey ground, grain and 32px grid as the figure's Before pane, so "grey = before" reads across the page */
 .cs-before{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius);background:#EEEEF1;color:#17151F;container-type:inline-size;
   display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--s-6);padding:var(--s-8) var(--s-5) var(--s-6)}
-.cs-before::before,.cs-before::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.cs-before::before{opacity:.3;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
-.cs-before::after{background-image:linear-gradient(rgba(23,21,31,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,31,.025) 1px,transparent 1px);background-size:32px 32px;background-position:center;
+.cs-before::before,.cs-before::after,.mo-old::before,.mo-old::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.cs-before::before,.mo-old::before{opacity:.3;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
+.cs-before::after,.mo-old::after{background-image:linear-gradient(rgba(23,21,31,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,31,.025) 1px,transparent 1px);background-size:32px 32px;background-position:center;
   /* the grid fades out over its last 40px at every edge, so the panel edge never cuts it into a ragged line */
   -webkit-mask:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent),linear-gradient(to bottom,transparent,#000 40px,#000 calc(100% - 40px),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent),linear-gradient(to bottom,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-composite:intersect}
 .cs-before + .cs-before{margin-top:var(--s-4)}
@@ -1008,6 +1026,48 @@ html.gal-open{overflow:hidden}
 .cs-live-card .caps{margin:0;flex:1 1 100%}
 .cs-live-line{margin:0;font-size:var(--fs-lead);line-height:1.35;flex:1 1 20em}
 .cs-live-btns{display:flex;flex-wrap:wrap;gap:var(--s-3)} .cs-live-btns .pill{margin:0}
+/* get the app, full width: the title and buttons on one line, then Fay's App Store images across the page, quieted, with
+   the patients' reviews over them as the centre of attention. The reviews arrive one after another; the store row drifts a
+   little slower than the page. Reviews in a row, equal heights. Phones: the reviews only. */
+.cs-live{padding-top:var(--section);overflow:hidden;width:100vw;margin-left:calc(50% - 50vw)}   /* full width: out of the page's columns */
+[data-lvw="col"] .lv-stage{width:min(var(--content), 100% - 2 * var(--margin));margin-inline:auto}   /* column: same width as the sections above; the five images fit it exactly */
+[data-lvw="col"] .lv-shots{gap:var(--s-4)} [data-lvw="col"] .lv-s{width:calc((100% - 4 * var(--s-4)) / 5)}
+[data-lvw="col"] .lv-stage{--lvw:calc((min(var(--content), 100vw - 2 * var(--margin)) - 4 * var(--s-4)) / 5)}
+.cs-index{transition:opacity .6s ease} html.lv-full .cs-index{opacity:0;pointer-events:none}   /* the side index steps aside while this full-width section is on screen */
+.lv-head .cs-live-btns{justify-content:center;margin-top:var(--s-4)}   /* the buttons right under the title */
+.lv-stage{padding-bottom:var(--s-7)}   /* keeps the reviews' shadows inside the section */
+.lv-head{display:flex;flex-direction:column;align-items:center;text-align:center}   /* the title and the buttons under it, centred */
+.lv-head{width:min(var(--content), 100% - 2 * var(--margin));margin-inline:auto}   /* the page's own grid: title on the text column, buttons end where the sections above end */
+.lv-title{margin:0;font-family:var(--display);font-weight:400;font-size:var(--fs-h2);line-height:1.08;letter-spacing:-.01em}
+.lv-stage{position:relative;display:grid;margin-top:var(--s-6);--lvp:.5;--lvw:clamp(200px, 19vw, 290px);--lvt:calc(var(--lvw) * .64)}   /* --lvt: below each image's title and line under it */
+.lv-shots{display:flex;justify-content:center;gap:var(--s-4);pointer-events:none;translate:0 calc((.5 - var(--lvp)) * 60px);height:calc(var(--lvw) * 1.98);overflow:hidden;
+  -webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.lv-s{flex:none;width:var(--lvw);height:auto;align-self:flex-start;opacity:.42}
+.lv-shots .lv-3{opacity:.62}   /* Goals, a little clearer than the rest */
+/* the store row and the reviews share one cell: the reviews start below the store titles, and the section grows to fit them, so nothing can spill past it */
+.lv-shots,.lv-reviews{grid-area:1 / 1}
+.lv-reviews{position:relative;z-index:2;pointer-events:none;padding-top:calc(var(--lvt) + 12px)}
+.lv-reviews .ocr{position:relative;width:min(360px, (100% - 2 * var(--s-5)) / 3);color:#17151F;transition-property:opacity,translate,scale,box-shadow,color;padding:var(--s-5);pointer-events:auto;
+  box-shadow:0 1px 2px rgba(23,21,31,.05),0 20px 50px rgba(60,52,140,.18);
+  opacity:0;translate:0 36px;transition:opacity .9s ease,translate 1.4s cubic-bezier(.2,.7,.2,1),scale .9s cubic-bezier(.2,.7,.2,1),box-shadow .9s ease}
+.lv-reviews .ocr blockquote p{font-size:var(--fs-body)}
+/* every review the same height whatever its length: stars and store on top, the quote under them, the name on the bottom */
+.lv-reviews .ocr{display:flex;flex-direction:column;box-sizing:border-box;min-height:var(--ocrh, 0px)} .lv-reviews .ocr figcaption{margin-top:auto;padding-top:var(--s-3)}
+.lv-reviews .ocr-top{align-items:flex-start} .lv-reviews .ocr-stars{display:block;height:1.05em;width:auto;margin-top:.02em} .lv-reviews .ocr-store{display:block} .lv-reviews .ocr-store[src$="appstore.png"]{height:13.5px;margin-top:3px}   /* the App Store wordmark is set larger than Google Play's: brought down so the two read as one size */   /* the stars' and the logo's tops on one line */
+.lv-in .lv-reviews .ocr{opacity:1;translate:0 0}
+.lv-in .lv-reviews .ocr:nth-child(1){transition-delay:.2s} .lv-in .lv-reviews .ocr:nth-child(2){transition-delay:.75s} .lv-in .lv-reviews .ocr:nth-child(3){transition-delay:1.3s}
+@media (prefers-reduced-motion:reduce){ .lv-reviews .ocr{transition:none;opacity:1;translate:0 0} .lv-shots{translate:none} }
+/* 1 · Row: three reviews side by side across the top of the store row */
+[data-live="a"] .lv-reviews{display:flex;justify-content:center;align-items:flex-start;gap:var(--s-5)}
+@media (max-width:1023px){   /* below laptop width the store images get too small to read: just the reviews */
+  .lv-shots{display:none} .lv-reviews{padding-top:0;padding-inline:var(--margin)} .lv-reviews .ocr{width:auto;flex:1 1 0;min-width:0}
+}
+@media (max-width:899px){   /* narrower: the reviews stacked, on the page margin */
+  .lv-shots{display:none}
+  .lv-reviews,[data-live] .lv-reviews{position:static;display:flex;flex-direction:column;align-items:stretch;gap:var(--s-4);padding:0}
+  .lv-reviews .ocr,[data-live] .lv-reviews .ocr{position:relative;width:auto;min-height:0;flex:none}
+}
+}
 @media (min-width:1024px){ .cs-live-card{grid-column:4 / span 9;padding:var(--s-7)} }
 /* the license screen, redrawn as markup so it stays sharp at any size */
 .lic-ui{display:block;background:#fff;border-radius:12px;padding:6% 7%;box-shadow:0 0 0 1px rgba(23,21,31,.06),0 1px 2px rgba(23,21,31,.04),0 6px 16px rgba(104,92,214,.1);
@@ -1127,7 +1187,7 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
 
   <div class="grid">
     <figure class="cs-fig" style="margin:0">
-      <div class="cover cover-sky cs-screen cs-hero" role="img" aria-label="The provider home with To-dos open from the bell: chart notes before they lock, license information before removal, and a client to follow up with."><span class="stage" aria-hidden="true"><img style="--lq:url(data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABQAwCdASoUAAwAPu1iqU2ppaOiMAgBMB2JaQAAetGq4PTgAAD+8JGpYNFZUS1Bpd2xabOwpOhB7AAA)" class="cs-ui lq" src="assets/provider/home-todos.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span></div>
+      <div class="cover cover-sky cs-screen cs-hero bare" role="img" aria-label="The provider home with To-dos open from the bell: chart notes before they lock, license information before removal, and a client to follow up with."><span class="stage" aria-hidden="true"><span class="rim"><img style="--lq:url(data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABQAwCdASoUAAwAPu1iqU2ppaOiMAgBMB2JaQAAetGq4PTgAAD+8JGpYNFZUS1Bpd2xabOwpOhB7AAA)" class="cs-ui lq" src="assets/provider/home-todos.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span></span></div>
       <figcaption>The provider home, with To-dos open from the bell.</figcaption>
     </figure>
   </div>
@@ -1153,7 +1213,7 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
         <h2 id="s2">One more item would have buried it, so I redesigned the appointment blade</h2>
         <div class="cs-body dive-only"><p>From interviewing providers and talking with the provider team, I knew the appointment blade on the calendar is the page providers look at most: they manage appointments and join calls from it. But it had been asked to hold so many actions and so much information that one more item would be easy to miss. The design team had wanted to redesign it for a long time; it had never been the priority.</p><p>In the second week, I hosted a jam with the design team to redesign it around the clearest main task a provider has at any moment, and got it approved by the PM. Who and when come first, then the one action that matters now, Join call, then chart notes. Nudges sit apart, at the bottom.</p></div><div class="cs-body tldr-only"><p>The appointment blade is the page providers look at most, and it was too full for one more item. I redesigned it around the one action that matters now: who, then Join call, then chart notes.</p></div>
       </div>
-      <figure class="cs-fig"><div class="ba-row"><div class="cs-before" role="group" aria-label="Before: the old appointment blade with the new nudge and reminder added on, at a laptop’s screen height. The fixed Edit appointment bar sits right under Join appointment, and the client falls below the screen."><p class="cb-tag">Before<i class="dot"></i>Adding to the old blade</p><div class="ba-shot"><img style="--lq:url(data:image/webp;base64,UklGRiABAABXRUJQVlA4WAoAAAAQAAAAEwAANwAAQUxQSEwAAAABX6CmkRQ4fAcd1a8DDYggIuJpekNdF0JVbdsQDWRQQQgNNCCBFhLI8AoM6nnvy/gX0f8JQB5TaEPJEoxP2JU8RKi5TFO0RnRB6RcOVlA4IK4AAACQBgCdASoUADgAPu1kqU6ppaOiMBgKATAdiWcA0QgREfM/3P7OLxdScGd5/QVt3vhSYyIM6fslEXNZB/uwAP7wOdGBH7KfvT4cyWdLr+35t+IOGKPXKrtNmmTTsKvBm2Z+xHR8kHXJTI+fx7NnG9HJcOGcrXzYMlUcHxJ++2Eq4WPoX0suMoF9oQjHz/9ONXpRlO+wMQ+x9vkThvFsjwB/ydbePsLV/PsBZTV+AAA=)" class="lq" src="assets/provider/blade-crowded-fold.webp" alt="" width="700" height="1944" loading="lazy" decoding="async"><i class="ba-fold" aria-hidden="true"><span>Laptop screen ends</span></i></div><p class="st-l">No client on screen<span class="lp-note">The fixed Edit bar crowds Join appointment</span></p></div><div class="cs-before cs-sky" role="group" aria-label="After: the redesigned blade at the same height. The client comes first, Join call sits in the middle, and the health profile nudge at the bottom, all on screen."><p class="cb-tag">After<i class="dot"></i>Redesigned</p><div class="ba-shot"><img style="--lq:url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBQCdASoUACwAPu1ip02ppaMiMBqqqTAdiWUAAD2ty8niy2Zd/axI2sFQpgscTxaIAAAAAP7wOcbhmlf8JyB+bOx19M0NRVuVxHXt9en8g7MERGqf0gfcBOIV/xYZ9x7OUd2xMaQTpadws5bPw2PVk5wR21Jtb6HtQumAN4S0FJWXgAA=)" class="lq" src="assets/provider/blade-after-panel.webp" alt="" width="700" height="1547" loading="lazy" decoding="async"><i class="ba-fold ba-fold-ok" aria-hidden="true"></i></div><p class="st-l">The client first, Join call in the middle<span class="lp-note">Everything a provider needs fits on screen</span></p></div></div><figcaption>The same screen height. Before, the fixed Edit bar crowds Join appointment and the client falls off screen. After, the blade starts with who the appointment is with.</figcaption></figure>
+      <figure class="cs-fig"><div class="ba-row"><div class="cs-before" role="group" aria-label="Before: the old appointment blade with the new nudge and reminder added on, at a laptop’s screen height. The fixed Edit appointment bar sits right under Join appointment, and the client falls below the screen."><p class="cb-tag">Before<i class="dot"></i>Adding to the old blade</p><div class="ba-shot"><img src="assets/provider/blade-crowded-fold.webp" alt="" width="700" height="1944" loading="lazy" decoding="async"><i class="ba-fold" aria-hidden="true"><span>Laptop screen ends</span></i></div><p class="st-l">No client on screen<span class="lp-note">The fixed Edit bar crowds Join appointment</span></p></div><div class="cs-before cs-sky" role="group" aria-label="After: the redesigned blade at the same height. The client comes first, Join call sits in the middle, and the health profile nudge at the bottom, all on screen."><p class="cb-tag">After<i class="dot"></i>Redesigned</p><div class="ba-shot"><img style="--lq:url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBQCdASoUACwAPu1ip02ppaMiMBqqqTAdiWUAAD2ty8niy2Zd/axI2sFQpgscTxaIAAAAAP7wOcbhmlf8JyB+bOx19M0NRVuVxHXt9en8g7MERGqf0gfcBOIV/xYZ9x7OUd2xMaQTpadws5bPw2PVk5wR21Jtb6HtQumAN4S0FJWXgAA=)" class="lq" src="assets/provider/blade-after-panel.webp" alt="" width="700" height="1547" loading="lazy" decoding="async"><i class="ba-fold ba-fold-ok" aria-hidden="true"></i></div><p class="st-l">The client first, Join call in the middle<span class="lp-note">Everything a provider needs fits on screen</span></p></div></div><figcaption>The same screen height. Before, the fixed Edit bar crowds Join appointment and the client falls off screen. After, the blade starts with who the appointment is with.</figcaption></figure>
     </section>
     <section class="cs-sec grid" aria-labelledby="s3">
       <p class="cs-kicker">03<i class="dot"></i>States</p>
@@ -1169,7 +1229,7 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
         <h2 id="s4">Engineering moved it to v2, so I built it</h2>
         <div class="cs-body dive-only"><p>Engineering gently pushed the redesign to a future version. Rather than wait, I built it in our codebase with Claude Code and merged it to production myself, so engineers could stay on planned work. Here, taking on development was the fastest way to the right result.</p></div><div class="cs-body tldr-only"><p>Engineering moved the redesign to v2, so I built it with Claude Code and merged it to production myself.</p></div>
       </div>
-      <figure class="cs-fig"><div class="cover cover-sky cs-screen " role="img" aria-label="The provider calendar with the redesigned appointment blade open: the client, the appointment and Join call, chart notes, and the health profile nudge at the bottom."><span class="stage" aria-hidden="true"><img style="--lq:url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAgCdASoUAAwAPu1kqk4ppaQiMAgBMB2JaQAAetFAAAD+8Kj0thrUWfzHtJgMH1qdRyvOXgA=)" class="cs-ui lq" src="assets/provider/blade-after.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span></div><figcaption>The appointment blade in production, open from the provider calendar.</figcaption></figure>
+      <figure class="cs-fig"><div class="cover cover-sky cs-screen " role="img" aria-label="The provider calendar with the redesigned appointment blade open: the client, the appointment and Join call, chart notes, and the health profile nudge at the bottom."><span class="stage" aria-hidden="true"><span class="rim"><img style="--lq:url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAgCdASoUAAwAPu1kqk4ppaQiMAgBMB2JaQAAetFAAAD+8Kj0thrUWfzHtJgMH1qdRyvOXgA=)" class="cs-ui lq" src="assets/provider/blade-after.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span></span></div><figcaption>The appointment blade in production, open from the provider calendar.</figcaption></figure>
     </section>
     <section class="cs-sec grid" aria-labelledby="s5">
       <p class="cs-kicker">05<i class="dot"></i>The data</p>
@@ -1193,7 +1253,7 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
 <tr><th scope="row">90th percentile</th><td>19</td><td>8</td></tr>
 <tr><th scope="row">Most</th><td><b>36</b></td><td>54</td></tr></tbody></table></div><figcaption>Clients who had at least one appointment and hadn’t booked again, counted per provider.</figcaption></figure></div></div>
       </div>
-      <figure class="dive-only cs-fig"><div class="cs-before fs-panel" role="group" aria-label="A concept that was not built: a nudge when a client left a 5-star review, beside why I set it aside."><p class="cb-tag">Considered<i class="dot"></i>Not built</p><div class="fs-row"><span class="fs-card"><img style="--lq:url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4WAoAAAAQAAAAEwAAAwAAQUxQSDoAAAABV6CgbRum+xfS+NMajYiIXz3RoEmCYgBAoy6FHHqGkEIUGWz/Ycxg4yyHiP5PQNZulzKMLlOc+9tnVlA4IDgAAABwAwCdASoUAAQAPu1kqU2ppaQiMAgBMB2JaQAAXBvXOD5jGAAA/u1ye3Zu2auGswdfw8mRQAAAAA==)" class="lq" src="assets/provider/five-star.webp" alt="Sabrina left you a 5-star review. Send a quick note to keep her on track." width="880" height="198" loading="lazy" decoding="async"></span><figure class="cs-qcard bubble fs-why"><svg class="q-tail" viewBox="0 0 38 57" aria-hidden="true" focusable="false"><path d="M38 0 H37 C37 17.16 19.6 28.78 3.8 22.22 L2.02 21.48 C0.88 21 0.06 22.6 1.11 23.25 L27.54 39.63 C33.43 43.28 37 49.71 37 56.63 V57 H38 Z"/></svg><blockquote><p>60% of clients never leave a rating, so 87% of providers would have none to act on. The few who would see one are already doing well.</p></blockquote><figcaption>Why I set it aside</figcaption></figure></div></div><figcaption>A nudge from 5-star reviews: it reached too few clients, and the wrong providers.</figcaption></figure>
+      <figure class="dive-only cs-fig"><div class="cs-before fs-panel" role="group" aria-label="A concept that was not built: a nudge when a client left a 5-star review, beside why I set it aside."><p class="cb-tag">Considered<i class="dot"></i>Not built</p><div class="fs-row"><span class="fs-card"><img src="assets/provider/five-star.webp" alt="Sabrina left you a 5-star review. Send a quick note to keep her on track." width="880" height="198" loading="lazy" decoding="async"></span><figure class="cs-qcard bubble fs-why"><svg class="q-tail" viewBox="0 0 38 57" aria-hidden="true" focusable="false"><path d="M38 0 H37 C37 17.16 19.6 28.78 3.8 22.22 L2.02 21.48 C0.88 21 0.06 22.6 1.11 23.25 L27.54 39.63 C33.43 43.28 37 49.71 37 56.63 V57 H38 Z"/></svg><blockquote><p>60% of clients never leave a rating, so 87% of providers would have none to act on. The few who would see one are already doing well.</p></blockquote><figcaption>Why I set it aside</figcaption></figure></div></div><figcaption>A nudge from 5-star reviews: it reached too few clients, and the wrong providers.</figcaption></figure>
     </section>
     <section class="cs-sec grid" aria-labelledby="s6">
       <p class="cs-kicker">06<i class="dot"></i>The system</p>
@@ -1201,7 +1261,7 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
         <h2 id="s6">I lobbied for a To-dos center, not one more to-do</h2>
         <div class="cs-body dive-only"><p>One to-do would have been the first of many: a license project had asked for a one-time modal, and expiring insurance needed a reminder too. So I lobbied to build To-dos as a whole, with a definition backed by the data. A to-do is required, with a deadline that affects care or claims, like a chart note before it locks, license details before removal or expiring insurance; it’s orange. An opportunity is a helpful next step that can wait or be dismissed, like following up with a client; it’s green.</p><p>Then I explored where they should live: as a page in the sidebar, as a line beside the bell, and right under the practice metric an opportunity could improve, like a follow-up beside client return rate.</p></div><div class="cs-body tldr-only"><p>I lobbied for a To-dos center instead of one more to-do: required items with a deadline in orange, optional opportunities in green.</p></div>
       </div>
-      <figure class="cs-fig"><div class="cs-before it-panel" role="group" aria-label="Where I explored placing to-dos and opportunities, magnified on the provider home: 1, a To do page in the sidebar; 2, a one-line to-do summary beside the bell; 3, opportunities right under the practice metrics they could improve."><p class="cb-tag">Iterations<i class="dot"></i>Where it lives</p><img style="--lq:url(data:image/webp;base64,UklGRiABAABXRUJQVlA4WAoAAAAQAAAAEwAADAAAQUxQSLAAAAANgFvbtmpl7Svju//8V8EvgALowmJPPacBjRl04BAyyIkISd259x28hoiYAEAAPq+NJU/y65sBsB+Zi4FkPpZAVt3tm4Czff8WdjYgGeUhAiiV8Dych3ecSw9VE4BI4VWIorjvev6ZSbBUKj2hf9QrPr+PjmCZnx4C4wspXF3Xablffi2VRJw6KS12TBCHAcBM6eblbfoGg9JerXAgQAhAVs04AFEy7Ae8X5ZNQOE+AFZQOCBKAAAAMAMAnQEqFAANAD7tYqlNqaWkIjAIATAdiWljPgA95PZWgAD+8GMYzsTZ4LGn9bxXH1dBUe4YiZYX94TbDfCYPQww2K0jMAgQAAA=)" class="it-map lq" src="assets/provider/it-map.webp" alt="" width="2688" height="1808" loading="lazy" decoding="async"><ol class="it-key"><li>A To do page in the sidebar</li><li>A one-line summary beside the bell</li><li>Opportunities under the metric they could improve</li></ol></div><figcaption>Three places I explored, magnified on the provider home.</figcaption></figure>
+      <figure class="cs-fig"><div class="cs-before it-panel" role="group" aria-label="Where I explored placing to-dos and opportunities, magnified on the provider home: 1, a To do page in the sidebar; 2, a one-line to-do summary beside the bell; 3, opportunities right under the practice metrics they could improve."><p class="cb-tag">Iterations<i class="dot"></i>Where it lives</p><img class="it-map" src="assets/provider/it-map.webp" alt="" width="2688" height="1808" loading="lazy" decoding="async"><ol class="it-key"><li>A To do page in the sidebar</li><li>A one-line summary beside the bell</li><li>Opportunities under the metric they could improve</li></ol></div><figcaption>Three places I explored, magnified on the provider home.</figcaption></figure>
     </section>
     <section class="cs-sec grid" aria-labelledby="s7">
       <p class="cs-kicker">07<i class="dot"></i>What shipped</p>
@@ -1209,7 +1269,7 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
         <h2 id="s7">What<span class="ap">’</span>s due comes first, then the opportunity worth acting on</h2>
         <div class="cs-body dive-only"><p>We landed on the final design for three reasons: Providers can reach it from every page. It takes no space when there’s nothing to do. And the badge calls their attention without interrupting what they’re doing.</p><p>Inside To-do, what’s due comes first, then the top opportunity. Opportunities are batched into one item, so providers never see a pile of optional tasks.</p><p>I coded the pattern into our design system with Claude Code, so the next ask becomes a new item, not a new component.</p></div><div class="cs-body tldr-only"><p>To-dos open from the bell on every page, take no space when empty, and batch opportunities so they never pile up. I coded the pattern into our design system.</p></div>
       </div>
-      <figure class="cs-fig"><div class="td-ship"><div class="cover cover-sky cs-screen tall" role="img" aria-label="To-dos: two chart notes with time left before they lock, license information due before removal, then top opportunities: follow up with 3 clients who haven’t booked again."><span class="stage" aria-hidden="true"><img style="--lq:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4WAoAAAAQAAAAEwAAFgAAQUxQSB0AAAABF/Ds/4iIwSDbSD2FIzq4x3+AiP5ncSCYn8FAcQBWUDggRgAAAPADAJ0BKhQAFwA+7WquUKmmJCKoCqkwHYlpAAAxZiH9VrkMClJc1AAA/vHpMsVvtogQZ0H9/t3EFK6uXnHEIcEowY8z4AA=)" class="cs-ui lq" src="assets/provider/todos.webp" alt="" width="900" height="1038" loading="lazy" decoding="async"></span></div><p class="td-note"><b>Batched</b>Opportunities are grouped into one item, so a provider never faces a pile of optional tasks.</p></div><div class="cs-gap"></div><div class="cs-before cs-sky td-vid" role="group" aria-label="A provider dismisses Sabrina’s follow-up opportunity from To-dos with the bell icon; it leaves the list and a message says all opportunities are on the Insights page."><video class="onboard" src="assets/provider/todos-dismiss.mp4" poster="assets/provider/todos-dismiss-poster.jpg" width="1440" height="900" muted loop playsinline preload="metadata"></video></div></figure>
+      <figure class="cs-fig"><div class="td-ship"><div class="cover cover-sky cs-screen tall" role="img" aria-label="To-dos: two chart notes with time left before they lock, license information due before removal, then top opportunities: follow up with 3 clients who haven’t booked again."><span class="stage" aria-hidden="true"><span class="rim"><img class="cs-ui" src="assets/provider/todos.webp" alt="" width="900" height="1038" loading="lazy" decoding="async"></span></span></div><p class="td-note"><b>Batched</b>Opportunities are grouped into one item, so a provider never faces a pile of optional tasks.</p></div><div class="cs-gap"></div><div class="cs-before cs-sky td-vid" role="group" aria-label="A provider dismisses Sabrina’s follow-up opportunity from To-dos with the bell icon; it leaves the list and a message says all opportunities are on the Insights page."><video class="onboard" src="assets/provider/todos-dismiss.mp4" poster="assets/provider/todos-dismiss-poster.jpg" width="1440" height="900" muted loop playsinline preload="metadata"></video></div></figure>
     </section>
     <section class="cs-sec grid" aria-labelledby="s8">
       <p class="cs-kicker">08<i class="dot"></i>Prototyping with AI</p>
@@ -1240,9 +1300,9 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
     </div>
     <a class="p-visual cover cs-next-cover cover-monument" href="monument.html" tabindex="-1" aria-hidden="true" data-label="Onboarding redesign case study">
           <span class="stage" aria-hidden="true">
-            <img style="--lq:url(data:image/webp;base64,UklGRtQAAABXRUJQVlA4WAoAAAAQAAAAEwAAEwAAQUxQSDsAAAABN0CQbeMz7ms+1YiIgHaoCQCkYf6rABUo4W0I+6eA0z+i/xPwEsY+ipPdgpVwM/g2blYbKU52X059AABWUDggcgAAAHAEAJ0BKhQAFAA+7WiuUKmlpCKoCqkwHYllAMssEibPmplzyQ6Tsv+iK/sAAP0BMtiGZLWgarTEZAguP3acvs8WMFuJnNzXVCNwTAlVpdZLsTh75fsbyOgz+kjeErcGbul+iSSV7ESnPorQ381rLgAAAA==)" class="tile lq" src="assets/monument/tile-1.webp" alt="" width="600" height="598" loading="lazy" decoding="async">
-            <img style="--lq:url(data:image/webp;base64,UklGRvoAAABXRUJQVlA4WAoAAAAQAAAAEwAAEwAAQUxQSD0AAAABN6CQbQSIaNbDvEcjIuL/MVATAEjD/FcBKlDC2xD2TwGnf0T/J+AljH0UJ7sFK+Fm8G3crDZSnOy+nPoAAFZQOCCWAAAAsAQAnQEqFAAUAD7tZKtPqaUjojAYCAEwHYllAMHMEDfsB5INMvyfrvEUl00dAAD+4arg0SQZW0v6c8XbPAIQdTqk7T3+qqwwl1Unsa5zWNg5Hd+B7DNFkdOXOJXHJ32QbYrukAcJtjB+6gnwggujs2iIP2yxNWYfhNc0xf0d3zoKLiuO/V9IWsLo8HKcln19Y8uxAAAA)" class="tile lq" src="assets/monument/tile-2.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
-            <img style="--lq:url(data:image/webp;base64,UklGRsoAAABXRUJQVlA4WAoAAAAQAAAAEwAAEwAAQUxQSDsAAAABN0CQbeMz7ms+1YiIgHaoCQCkYf6rABUo4W0I+6eA0z+i/xPwEsY+ipPdgpVwM/g2blYbKU52X059AABWUDggaAAAAJAEAJ0BKhQAFAA+7WqvUKmlpCKoCqkwHYlpAAAudKLrDiLHLdA3nrOk/xf2AAD+8ds1479RwiXVwNEIlbBx+yey1Uafsk1H8JnmLeK71DnRWE7EZ9BDYFDKcdDmbKCCIkVojz7MAAAA)" class="tile lq" src="assets/monument/tile-3.webp" alt="" width="600" height="598" loading="lazy" decoding="async">
+            <img class="tile" src="assets/monument/tile-1.webp" alt="" width="600" height="598" loading="lazy" decoding="async">
+            <img class="tile" src="assets/monument/tile-2.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+            <img class="tile" src="assets/monument/tile-3.webp" alt="" width="600" height="598" loading="lazy" decoding="async">
           </span>
           <span class="sr">Three moments from the new onboarding: create an account, choose doctor or therapist appointments at $25 each, then pay for the appointment you picked.</span>
         </a>
@@ -1251,7 +1311,7 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
 
 <footer class="site-foot" id="contact">
   <div class="wrap grid">
-    <h2><span class="headshot"><img style="--lq:url(data:image/webp;base64,UklGRjQBAABXRUJQVlA4WAoAAAAQAAAAEwAAEwAAQUxQSEgAAAABR0AmYJk0lwL6CSIiQjNPDdjEttWIYIISCahAAwKiBNrMEw6bt4/ov4Cg0AMzlJ0AkDTL2Ig+1qLBFQm/MHHF0Y2jQ3K/xgFWUDggxgAAALAFAJ0BKhQAFAA+7XCwUqmmJKKoCAEwHYlkAJ0y67hr7WEs1tDqps6gz+zjTiyOQsRFB9GlAAD+17ZH+LNbddTgh47xPCOUljQnjLU3f20Clftqn5mkm4eVWKZGdEANgzpWWvlUf34hfDmPbkvYTaFfvguAOtkvV7Jj2ZwqAnvXAgvadu5DM+LRHgAVzv3q+GmvSqsBf3M/9OL4mvRkvfAZvl2x+vkMHAqYfZhAkLjdXsy0fgZHmk+qkQYGUlOFDHb72QAAAA==)" class="lq" src="assets/headshot.webp" alt="Ling-Hsuan Wang" width="275" height="275" loading="lazy" decoding="async"></span><span>Let<span class="ap">’</span>s talk about your product.</span></h2>
+    <h2><span class="headshot"><img src="assets/headshot.webp" alt="Ling-Hsuan Wang" width="275" height="275" loading="lazy" decoding="async"></span><span>Let<span class="ap">’</span>s talk about your product.</span></h2>
     <p class="foot-note">I’m looking for my next Staff or Senior role on a team building products people rely on. Always happy to talk about product, design, and creative practice.</p>
     <div class="contact">
       <p class="contact-links"><a class="addr" id="addr" href="mailto:linghsuanwang@gmail.com">linghsuanwang@gmail.com</a><i class="dot"></i><a href="https://www.linkedin.com/in/wendylingwang/" target="_blank" rel="noopener">LinkedIn</a></p>
@@ -1431,7 +1491,7 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
   if (matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference)').matches) {
     const COLS = ['#EEDDF6', '#B0CDF1', '#FCD8E0', '#92BAEC', '#FFE1C0', '#EDEEFE', '#C5C4F2'];   // lilac, mist blue, rose, cornflower, peach, ice, hero lavender
     const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-    document.querySelectorAll('.p-visual.cover').forEach(cov => {
+    document.querySelectorAll('.p-visual.cover, .cs-hero, .mo-hero').forEach(cov => {
       let cv = null, g, W = 0, H = 0, raf = 0, last = 0, mx = .5, my = .5, pmx = .5, pmy = .5, inside = false, fade = 0, T = Math.random() * 100, B = [];
       const S = 5;   // draw at 1/5 size: soft light needs no detail, and the CSS blur smooths it
       const setup = () => {
@@ -1482,24 +1542,26 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
       light:{ strength:.4, edge:1, expand:140, range:0, width:58, depth:16, soft:120, c2:'#B0CDF1', c3:'#FCD8E0', c4:'#FFEFCF' },
       dark: { strength:.59, edge:.6, expand:140, range:0, width:75, depth:16, soft:180, c2:'#699FCB', c3:'#4B3F72', c4:'' }
     };
+    const footK = () => Math.min(1, Math.max(.35, innerWidth / 1280));   // as the hero's fitK: depth and feather follow the screen (case pages have no hero script)
     const dk = () => { const t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
     const ra = (h, a) => h ? `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a.toFixed(3)})` : 'transparent';
     const rm = matchMedia('(prefers-reduced-motion: reduce)');
     let fp = 0, fr = 0, fl = 0;
     const style = () => { const F = FOOT[dk() ? 'dark' : 'light'];
-      foot.style.setProperty('--fe-max', Math.round(F.depth + F.expand) + 'px'); foot.style.setProperty('--few', F.width + '%'); foot.style.setProperty('--fsoft', F.soft + 'px');
+      foot.style.setProperty('--fe-max', Math.round((F.depth + F.expand) * footK()) + 'px'); foot.style.setProperty('--few', F.width + '%'); foot.style.setProperty('--fsoft', (F.soft * footK()).toFixed(1) + 'px');
       foot.style.setProperty('--fg-4', ra(F.c4 || F.c3, (F.c4 ? .75 : .9) * F.edge)); foot.style.setProperty('--fg-3', ra(F.c3, .7 * F.edge)); foot.style.setProperty('--fg-2', ra(F.c2, .35 * F.strength)); return F; };
     const step = t => {
       const F = FOOT[dk() ? 'dark' : 'light'], dt = Math.min(.05, (t - (fl || t)) / 1000) || .016; fl = t;
       const fb = foot.getBoundingClientRect(), seen = innerHeight - fb.top, rng = F.range || Math.max(200, Math.min(fb.height, document.documentElement.scrollHeight - innerHeight - (fb.top + scrollY - innerHeight))), x = Math.min(1, Math.max(0, seen / rng)), goal = rm.matches ? 1 : x * x * (3 - 2 * x);   // even all the way to the bottom of the page
       fp += (goal - fp) * (1 - Math.exp(-dt / .25));
-      foot.style.setProperty('--fe', (F.depth + F.expand * fp).toFixed(1) + 'px');
+      foot.style.setProperty('--fe', ((F.depth + F.expand * fp) * footK()).toFixed(1) + 'px');
       fr = Math.abs(goal - fp) > .0008 ? requestAnimationFrame(step) : (fl = 0, 0);
     };
     if (foot) {
       style(); requestAnimationFrame(step);
       addEventListener('scroll', () => { if (!fr) fr = requestAnimationFrame(step); }, {passive:true});
       new MutationObserver(() => { style(); if (!fr) fr = requestAnimationFrame(step); }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+      addEventListener('resize', () => style(), {passive:true});
       matchMedia('(prefers-color-scheme: dark)').addEventListener('change', style);
     }
   }
