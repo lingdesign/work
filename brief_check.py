@@ -50,6 +50,17 @@ def run(root):
             for w in avoid:
                 for m in re.finditer(rf"(?i)(?<![\w-]){re.escape(w)}(?![\w-])", text):
                     problems.append(f'{slug}: {name} says "{m.group(0)}": …{text[max(0, m.start() - 50):m.end() + 30].strip()}…')
+            # labels a script draws on the page (quoted strings in the page's own scripts)
+            for rel in sorted(set(re.findall(r'<script[^>]*\bsrc="([^":]+\.js)"', src))):
+                js = (page.parent / rel).resolve()
+                if not js.exists():
+                    continue
+                for q in re.findall(r'"(?:[^"\\\n]|\\.)*"', js.read_text()):
+                    if q.startswith('"data:'):
+                        continue
+                    for w in avoid:
+                        if re.search(rf"(?i)(?<![\w-]){re.escape(w)}(?![\w-])", q):
+                            problems.append(f"{slug}: {name} draws {q[:60]} from the script {js.name}")
             for rel in sorted(set(re.findall(r'<img[^>]*\bsrc="([^"]+)"', src))) if avoid_img else []:
                 img = (page.parent / rel).resolve()
                 if not img.exists() or img.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp"):

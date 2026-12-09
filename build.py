@@ -303,6 +303,15 @@ def main(main_dir):
                 c = re.sub(r"""((?:src|href|poster)=["'])(?=assets/|sculpture\.html)""", r"\1../", c)
                 c = re.sub(r'url\((["\']?)(?=assets/)', r"url(\1../", c)
                 c = re.sub(r'href="index\.html', 'href="./', c)
+                # labels drawn by a script (e.g. the Goals flow: "Patient", "Patient app") get the company's words too:
+                # swap inside the script's quoted strings only, and serve that copy from the company's folder
+                for js in sorted(set(re.findall(r'<script src="\.\./(assets/[^"]+\.js)"', c))):
+                    code = (OUT / js).read_text()
+                    swapped = re.sub(r'"(?:[^"\\\n]|\\.)*"', lambda m: swap_words(m.group(0), page.get("swap", "")) if not m.group(0).startswith('"data:') else m.group(0), code)
+                    if swapped != code:
+                        name = js.replace("assets/", "").replace("/", "-")
+                        (OUT / slug / name).write_text(swapped)
+                        c = c.replace(f'<script src="../{js}"', f'<script src="{name}"')
                 (OUT / slug / f).write_text(c)
             out_html = re.sub(r'href="\.\./(' + "|".join(re.escape(f) for f in CASE_STUDIES) + ')', r'href="\1', out_html)
         (OUT / slug / "index.html").write_text(fit_headline(out_html, f"pages/{slug}.txt", page.get("headline-width", "7.2em")))
