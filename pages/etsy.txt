@@ -17,7 +17,7 @@ order: monument, goals, provider
 # intro line under the headline (README: Hero intro line). Staff role, so "Product designer"
 title: Product designer
 field: in consumer mobile apps
-focus: shaping [checkout](monument), [what keeps people coming back](goals) and [tools for the other side](provider), grounded in research and data
+focus: shaping [onboarding and payment](monument), [daily habits](goals) and [expert tools](provider), grounded in research and data
 
 # Etsy's own wording for shared lines ("- old >> new")
 edits:
