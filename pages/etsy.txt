@@ -1,16 +1,30 @@
 # Etsy · Staff Product Designer, Buyer · NYC
 # The post asks for: native mobile depth, discovery to checkout, visual and interaction craft, experimentation,
 # workshops that align teams, motion and generative AI, high-traffic consumer commerce.
-# Gap: high-traffic discovery and commerce at scale.
+# Recruiter's brief (Dec 2026), same role: help buyers discover, evaluate, purchase, and continue engaging with the
+# unique items and people they find on the site; areas such as Listings, Landings, Post-Purchase, or Conversations & Co-Creation.
+# Gap: high-traffic discovery and commerce at scale; no custom-order or co-creation work.
 
-headline: Designing for
+headline: Designing for every step,
 # the second half is long, so it gets a wider measure than the default 7.2em
-headline-width: 9em
-headline2: every step from first look to checkout.
+headline-width: 11em
+headline2: from first look to long after checkout.
 
-hello: Hi, I'm Ling. I design consumer mobile experiences end to end, using research and data to find what's in people's way, and craft to make the next step feel simple and trustworthy.
+hello: Hi, I'm Ling. I design consumer mobile experiences end to end, using research and data to find what's in people's way, and craft to make the next step feel clear and trustworthy.
 
 order: monument, goals, provider
+
+# intro line under the headline (README: Hero intro line). Staff role, so "Product designer"
+title: Product designer
+field: in consumer mobile apps
+focus: shaping [checkout](monument), [what keeps people coming back](goals) and [tools for the other side](provider), grounded in research and data
+
+# Etsy's own wording for shared lines ("- old >> new")
+edits:
+- Over eight years, I’ve designed consumer apps >> I’ve designed consumer apps
+
+# not a healthcare company: the people she designed for are members
+swap: patient > member
 
 lines:
 - Redesigned onboarding for a recovery treatment service, signup-to-paid from 26.7% to 56%.
@@ -19,3 +33,8 @@ lines:
 - Brought five teams together to find why people dropped out of onboarding.
 - Directed an onboarding animation with a motion contractor, from storyboard to build.
 - Prototyped AI-assisted goal writing in code, so the team reacted to working versions.
+
+# Etsy's own case study changes ("- file: old >> new")
+case-edits:
+- monument.html: make the path from sign-up to treatment simple, >> make the path from sign-up to treatment easy,
+- goals.html: </head> >> <style>/* Etsy: no Fay store images behind the reviews (insurers, conditions, a dietitian's photo); just the reviews, as on phones */ .lv-shots{display:none} @media (min-width:900px){ .lv-reviews{padding-top:0;padding-inline:var(--margin)} .lv-reviews .ocr{width:auto;flex:1 1 0;min-width:0} }</style></head>

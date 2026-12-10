@@ -336,7 +336,8 @@ def main(main_dir):
                 (OUT / slug / f).write_text(c)
             out_html = re.sub(r'href="\.\./(' + "|".join(re.escape(f) for f in CASE_STUDIES) + ')', r'href="\1', out_html)
         (OUT / slug / "index.html").write_text(fit_headline(out_html, f"pages/{slug}.txt", page.get("headline-width", "7.2em")))
-        images.append((OUT / slug / "og.jpg", title))
+        # a headline whose first part ends in a comma breaks there in the preview too, as on the page
+        images.append((OUT / slug / "og.jpg", page["headline"] + "\n" + page["headline2"] if page["headline"].rstrip().endswith(",") else title))
         print(f"  /work/{slug}/")
 
     ogimage.render(images)
