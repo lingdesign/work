@@ -30,3 +30,7 @@ lines:
 - Used data to show one requested to-do would pile up 36 at once, then redefined it.
 - Built the provider appointment redesign in Claude Code and merged it to production myself.
 - Led 4 designers and an engineer to build a security company's first design system.
+
+# Garner's own case study wording ("- file: old >> new"), matching its edited provider card
+case-edits:
+- goals.html: From one nudge to a notification system providers can act on. >> From one nudge to one pattern providers can act on.

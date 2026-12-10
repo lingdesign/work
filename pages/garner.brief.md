@@ -4,7 +4,7 @@ status: draft, waiting for Ling's approval
 jd: pages/garner.jd.md
 
 # Checked by rule on every build (landing page and every page it links to; visible text, alt text, labels)
-avoid: eight years, one crucial change, moved it to the end of onboarding
+avoid: eight years, one crucial change, moved it to the end of onboarding, a notification system providers
 # words in screenshots are read too; a hit there is reported, since images can't be reworded by the build
 avoid-in-images:
 # OPEN for Ling: Garner says "members" 14 times in the post and "patients" once (its data set). Swap patient > member

@@ -33,3 +33,7 @@ lines:
 - Directed an onboarding animation that sets a calm pace, our engineer's favorite screen.
 - Saved a celebration animation from the cut by working out the technical fix with our engineers.
 - Built the provider appointment redesign in Claude Code and merged it to production myself.
+
+# Oura's own case study changes ("- file: old >> new")
+case-edits:
+- goals.html: </head> >> <style>/* Oura: no Fay store images behind the reviews (insurers, conditions, a dietitian's photo); just the reviews, as on phones */ .lv-shots{display:none} @media (min-width:900px){ .lv-reviews{padding-top:0;padding-inline:var(--margin)} .lv-reviews .ocr{width:auto;flex:1 1 0;min-width:0} }</style></head>

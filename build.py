@@ -37,20 +37,20 @@ def edit_once(text, old, new, where):
 
 def parse_page(path):
     """key: value lines, '- ' list items under 'lines:', '#' comments. Straight quotes become curly."""
-    page, key = {"lines": [], "edits": []}, None
+    page, key = {"lines": [], "edits": [], "case-edits": []}, None
     for n, raw in enumerate(path.read_text().splitlines(), 1):
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
         if line.startswith("- "):
-            if key not in ("lines", "edits"):
-                raise BuildError(f"{path.name}:{n}: a '- ' item outside 'lines:' or 'edits:'")
+            if key not in ("lines", "edits", "case-edits"):
+                raise BuildError(f"{path.name}:{n}: a '- ' item outside 'lines:', 'edits:' or 'case-edits:'")
             page[key].append(curly(line[2:].strip()))
             continue
         if ":" not in line:
             raise BuildError(f"{path.name}:{n}: expected 'key: value'")
         key, value = (s.strip() for s in line.split(":", 1))
-        if key not in ("lines", "edits"):
+        if key not in ("lines", "edits", "case-edits"):
             page[key] = curly(value)
     for need in ["headline", "headline2", "hello", "order"]:
         if not page.get(need):
@@ -308,7 +308,7 @@ def main(main_dir):
         if letter_src.exists():
             out_html = add_letter(out_html, letter_src, slug)
         (OUT / slug).mkdir()
-        if page.get("swap") or page.get("location", "").strip().lower() == "hide":
+        if page.get("swap") or page["case-edits"] or page.get("location", "").strip().lower() == "hide":
             # this company gets its own copies of the case studies, with its words, one folder down
             for f in CASE_STUDIES:
                 c = swap_words(header_role((OUT / f).read_text(), page, f"{slug}/{f}"), page.get("swap", ""))
@@ -324,6 +324,15 @@ def main(main_dir):
                         name = js.replace("assets/", "").replace("/", "-")
                         (OUT / slug / name).write_text(swapped)
                         c = c.replace(f'<script src="../{js}"', f'<script src="{name}"')
+                # this company's own wording or styles for a case study ("- goals.html: old >> new"); stops if the old is gone
+                for e in page["case-edits"]:
+                    target, _, rule = e.partition(": ")
+                    if target.strip() != f:
+                        continue
+                    if " >> " not in rule:
+                        raise BuildError(f"pages/{slug}.txt: a case edit needs 'file.html: old >> new'")
+                    old_t, new_t = rule.split(" >> ", 1)
+                    c = edit_once(c, old_t, new_t, f"{slug}/{f}: case edit")
                 (OUT / slug / f).write_text(c)
             out_html = re.sub(r'href="\.\./(' + "|".join(re.escape(f) for f in CASE_STUDIES) + ')', r'href="\1', out_html)
         (OUT / slug / "index.html").write_text(fit_headline(out_html, f"pages/{slug}.txt", page.get("headline-width", "7.2em")))
