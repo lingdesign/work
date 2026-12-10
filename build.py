@@ -250,8 +250,14 @@ def company_page(work_html, slug, page):
                   f'<meta property="og:url" content="{BASE_URL}{slug}/">', where)
     t = edit_once(t, '<meta property="og:image" content="https://lingdesign.github.io/work/assets/og.jpg">',
                   f'<meta property="og:image" content="{BASE_URL}{slug}/og.jpg">', where)
-    t = re.sub(r'<meta property="og:title" content="[^"]*">',
-               f'<meta property="og:title" content="Ling-Hsuan Wang · {attr(title.rstrip("."))}">', t, count=1)
+    # the same full headline, with plain spaces, wherever an app may read a page's title: og:title, twitter:title
+    # and the page title itself (some link cards skip og:title and read the page title or the first heading)
+    plain = "Ling-Hsuan Wang · " + attr(title.replace("\u00a0", " ").rstrip("."))
+    t = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{plain}">', t, count=1)
+    t = edit_once(t, "<title>Ling-Hsuan Wang</title>", f"<title>{plain}</title>", f"{where}: page title")
+    t = re.sub(r'<meta name="twitter:title" content="[^"]*">\n?', "", t)
+    t = t.replace(f'<meta property="og:title" content="{plain}">',
+                  f'<meta property="og:title" content="{plain}">\n<meta name="twitter:title" content="{plain}">', 1)
     t = re.sub(r'<meta property="og:image:alt" content="[^"]*">',
                f'<meta property="og:image:alt" content="“{attr(title)}” Ling-Hsuan Wang, senior product designer, beside three screens from the Fay Goals redesign.">', t, count=1)
 
