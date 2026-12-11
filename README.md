@@ -140,3 +140,10 @@ longer finds its text on the main site.
 
 When a role closes for good, keep its page a few months (recruiters reopen links), then delete its
 `pages/` file and add a redirect to /work.
+
+### Link preview
+
+Every page's link card reads **Ling-Hsuan Wang Portfolio**. The line under it: "Senior Product Designer based in New York";
+if the page hides the city (`place: none` or `location: hide`), "Senior Product Designer in consumer healthcare" when
+its `field` is healthcare, otherwise the page's headline. Set in the page title, og:, twitter: and description tags,
+plus a first heading only screen readers and link cards see (some apps read the first heading instead of the tags).

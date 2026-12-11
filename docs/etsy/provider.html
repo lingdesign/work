@@ -800,8 +800,6 @@ html.gal-open{overflow:hidden}
 .mo-old{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--radius);background:#EEEEF1}
 .mo-bg img,.mo-old img{position:relative;z-index:1}
 .cs-tagged{position:relative} .cs-plain .cb-tag{z-index:2}
-@media (max-width:639px){ .cs-plain .cb-tag{position:relative;left:auto;top:auto;display:block;padding:var(--s-4) var(--s-4) 0} }   /* phones: the tag takes its own line above the board, clear of the screens */
-.mo-fade img{-webkit-mask-image:linear-gradient(to bottom,#000 86%,transparent 97%);mask-image:linear-gradient(to bottom,#000 86%,transparent 97%)}   /* the old long screen runs past the board: fade it out rather than cut a sentence */
 .cs-sec{padding-top:var(--section);row-gap:var(--s-5)}
 .cs-kicker{grid-column:1 / -1;margin:0;color:var(--ink-2)}
 .cs-text{grid-column:1 / -1;display:flex;flex-direction:column;gap:var(--s-5)}

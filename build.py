@@ -189,6 +189,26 @@ def header_role(t, page, where):
     return t
 
 
+CARD_TITLE = "Ling-Hsuan Wang Portfolio"
+
+
+def link_card(t, line, where):
+    """What a link card shows: the same title on every page, then one line. Set in every tag an app may read (page
+    title, og:, twitter:, description), plus a first heading that only screen readers and link cards see, since some
+    apps skip the tags and take the page's first heading."""
+    line = html.escape(line.rstrip("."), quote=True)
+    t = re.sub(r"<title>[^<]*</title>", f"<title>{CARD_TITLE}</title>", t, count=1)
+    for name, value in (("og:title", CARD_TITLE), ("og:description", line)):
+        t = re.sub(rf'<meta property="{name}" content="[^"]*">', f'<meta property="{name}" content="{value}">', t, count=1)
+    t = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{line}">', t, count=1)
+    t = re.sub(r'<meta name="twitter:(?:title|description)" content="[^"]*">\n?', "", t)
+    t = edit_once(t, f'<meta property="og:title" content="{CARD_TITLE}">',
+                  f'<meta property="og:title" content="{CARD_TITLE}">\n<meta name="twitter:title" content="{CARD_TITLE}">\n<meta name="twitter:description" content="{line}">', f"{where}: card tags")
+    t = re.sub(r'<h1 class="card-title"[^>]*>[^<]*</h1>', "", t)
+    t = edit_once(t, '<h1 class="headline"', f'<h1 class="card-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{CARD_TITLE}</h1><h1 class="headline"', f"{where}: card heading")
+    return t
+
+
 def company_page(work_html, slug, page):
     t, where = work_html, f"pages/{slug}.txt"
     esc = lambda s: html.escape(s, quote=False)
@@ -250,14 +270,14 @@ def company_page(work_html, slug, page):
                   f'<meta property="og:url" content="{BASE_URL}{slug}/">', where)
     t = edit_once(t, '<meta property="og:image" content="https://lingdesign.github.io/work/assets/og.jpg">',
                   f'<meta property="og:image" content="{BASE_URL}{slug}/og.jpg">', where)
-    # the same full headline, with plain spaces, wherever an app may read a page's title: og:title, twitter:title
-    # and the page title itself (some link cards skip og:title and read the page title or the first heading)
-    plain = "Ling-Hsuan Wang · " + attr(title.replace("\u00a0", " ").rstrip("."))
-    t = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{plain}">', t, count=1)
-    t = edit_once(t, "<title>Ling-Hsuan Wang</title>", f"<title>{plain}</title>", f"{where}: page title")
-    t = re.sub(r'<meta name="twitter:title" content="[^"]*">\n?', "", t)
-    t = t.replace(f'<meta property="og:title" content="{plain}">',
-                  f'<meta property="og:title" content="{plain}">\n<meta name="twitter:title" content="{plain}">', 1)
+    # link card text (README: Link preview): the same title everywhere; the line under it is her title and city,
+    # her title and industry where the role isn't in New York, or else this page's headline
+    if page.get("place", "").strip().lower() not in ("none", "") or page.get("location", "").strip().lower() == "hide":
+        line = ("Senior Product Designer in consumer healthcare" if "health" in page.get("field", "").lower()
+                else title.replace("\u00a0", " "))
+    else:
+        line = "Senior Product Designer based in New York"
+    t = link_card(t, line, where)
     t = re.sub(r'<meta property="og:image:alt" content="[^"]*">',
                f'<meta property="og:image:alt" content="“{attr(title)}” Ling-Hsuan Wang, senior product designer, beside three screens from the Fay Goals redesign.">', t, count=1)
 
@@ -303,7 +323,7 @@ def main(main_dir):
         p.write_text(t)
 
     work_html = work_page(main_dir / "index.html")
-    (OUT / "index.html").write_text(fit_headline(work_html, "index.html"))
+    (OUT / "index.html").write_text(fit_headline(link_card(work_html, "Senior Product Designer based in New York", "index.html"), "index.html"))
     images = [(OUT / "assets" / "og.jpg", "Designing products people trust, from onboarding to daily habit.")]
 
     for src in sorted(p for p in (ROOT / "pages").glob("*.txt") if not p.name.endswith(".letter.txt")):
