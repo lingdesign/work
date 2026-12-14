@@ -990,6 +990,7 @@ html.gal-open{overflow:hidden}
 .st-shot{display:block;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(23,21,31,.06),0 10px 26px rgba(40,60,120,.18)}
 .st-shot img{display:block;width:100%;height:auto}
 .lic-solo{max-width:34em}
+.lic-solo .cs-qcard blockquote p{max-width:none}   /* a solo quote fills its card: the 30ch cap left a third of the card empty */
 .lp{margin:0;display:flex;flex-direction:column;align-items:center;gap:var(--s-3)}
 .cs-before .lp .phone{--w:40cqw}
 @container (min-width:640px){ .lp-row{gap:var(--s-8)} .cs-before .lp .phone{--w:23cqw} }
@@ -1134,6 +1135,10 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
 .ix-depth .depth-tg{height:30px;padding:3px}
 .ix-depth .depth-tg button{min-width:0;padding:0 10px;line-height:24px;font-size:var(--fs-label)}
 .ix-depth .depth-tg .dp-bead{top:3px;left:3px;height:24px;width:calc(50% - 3px)}
+</style><style id="justify-css">
+.jx{text-wrap:wrap}
+.jl{white-space:nowrap}
+@media print{.jx .jl{white-space:normal;word-spacing:normal!important;letter-spacing:normal!important;margin-left:0!important}}
 </style>
 </head>
 <body>
@@ -1739,6 +1744,5 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
       set(n.dataset.depth); n.focus(); });
   });
 })();
-</script>
-</body>
+</script></body>
 </html>
