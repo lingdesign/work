@@ -284,6 +284,9 @@ def company_page(work_html, slug, page):
     # this page lives one folder down: point its own files back up to /work
     t = re.sub(r'''((?:src|href|poster|data-peek)=["'])(?=assets/|(?:goals|provider|monument|sculpture|index)\.html)''', r"\1../", t)
     t = re.sub(r'url\((["\']?)(?=assets/)', r"url(\1../", t)
+    # justified text (main site DESIGN.md) runs on /work's own pages only for now: company pages and their case study
+    # copies keep ragged text until their tailored wording gets its own check, so drop the script rather than load it from ../
+    t = re.sub(r'<script type="module" id="justify-js">.*?</script>\n?', "", t, count=1, flags=re.S)
     return t, title
 
 
@@ -341,6 +344,8 @@ def main(main_dir):
                 c = re.sub(r"""((?:src|href|poster)=["'])(?=assets/|sculpture\.html)""", r"\1../", c)
                 c = re.sub(r'url\((["\']?)(?=assets/)', r"url(\1../", c)
                 c = re.sub(r'href="index\.html', 'href="./', c)
+                # company copies keep ragged text for now, like the company landing pages (see company_page)
+                c = re.sub(r'<script type="module" id="justify-js">.*?</script>\n?', "", c, count=1, flags=re.S)
                 # labels drawn by a script (e.g. the Goals flow: "Patient", "Patient app") get the company's words too:
                 # swap inside the script's quoted strings only, and serve that copy from the company's folder
                 for js in sorted(set(re.findall(r'<script src="\.\./(assets/[^"]+\.js)"', c))):
