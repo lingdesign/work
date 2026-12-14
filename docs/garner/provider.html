@@ -1813,5 +1813,9 @@ html[data-depth="dive"] .depth-tg .dp-bead{transform:translateX(100%)}
   stack.addEventListener('click', cycle);
   stack.tabIndex = 0; stack.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycle(); } });
 })();
-</script></body>
+</script><script type="module" id="justify-js">
+import { start } from '../assets/justify.js';
+start();
+</script>
+</body>
 </html>
