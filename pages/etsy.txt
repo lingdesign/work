@@ -10,7 +10,7 @@ headline: Designing for every step,
 headline-width: 11em
 headline2: from first look to long after checkout.
 
-hello: Hi, I'm Ling. I design consumer mobile experiences end to end, using research and data to find what's in people's way, and craft to make the next step feel clear and trustworthy.
+hello: Hi, I'm Ling. I design consumer mobile apps end to end, using research and data to find what's in people's way, and craft to make the next step feel clear and trustworthy.
 
 order: monument, goals, provider
 
