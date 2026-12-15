@@ -9,11 +9,12 @@
 // are set upfront, so the switch's crossfade measures final heights. A resize re-sets the column; a font that finishes loading late re-sets all.
 //
 // Limits (Ling, Dec 14: a squeezed line reads as crowded): word gaps never go under 80% of a normal space, letters
-// move at most 0.3px either way, and no line, the last one included, runs past the column. The final sub-pixel correction
+// move at most 0.5px either way, and no line, the last one included, runs past the column. The final sub-pixel correction
 // keeps to the same 80% floor: a line within 1px of the edge stops at the limit, a line further off goes back to ragged. If the best breaks break a
-// limit, the paragraph is tried with one more line; if that fails too, it stays ragged. Gaps may open past 150% (loose)
-// when nothing better exists. A block marked data-pull="N" (the homepage intro and summaries) may pull its right edge
+// limit, the paragraph is tried with one more line; if that fails too, it stays ragged. Gaps never open past the ceiling
+// (150% for intro-size text, 170% for summary-size text, see CEIL); a gap over 150% still counts as loose. A block marked data-pull="N" (the homepage intro and summaries) may pull its right edge
 // in by up to N px, to the widest width where none of its paragraphs has a loose line; all its paragraphs share it.
+// If no width within N px keeps every line under the ceiling, it may pull in further (EXTEND), just far enough.
 import { prepare, addKerning, breakLines, getLineText } from './vendor/fast-justify/index.js';
 
 const state = {
@@ -22,8 +23,13 @@ const state = {
   minWidth: 520,         // px of column: phones (about 350–390px) stay ragged
   hang: true,            // closing punctuation and opening quotes hang a little into the margins
 };
-const RULE = { shrink: 0.2, letterSpacing: 0.3 };   // see Limits above
+const RULE = { shrink: 0.2, letterSpacing: 0.5 };   // see Limits above
 const LOOSE = 0.5;                                  // a gap over 150% of a space counts as loose
+// Ceiling (Ling, Dec 14: "intro ceiling 150%, summary ceiling 170%", scaled by text size): no word gap opens past it.
+// Small text can take wider gaps than large text: 170% at 15.6px and below, 150% at 19.2px and above, in between on a straight line.
+const CEIL = { small: [15.6, 0.7], large: [19.2, 0.5] };
+const ceilFor = px => { const [a, ca] = CEIL.small, [b, cb] = CEIL.large; return px <= a ? ca : px >= b ? cb : ca + (cb - ca) * (px - a) / (b - a); };
+const EXTEND = 0.2;   // a block may pull in past its data-pull, up to a fifth of its column, only as far as the ceiling needs
 
 const ORIG = new WeakMap();   // p → its original text
 const SET = new WeakMap();    // p → { key, w, lines, fixed }
@@ -77,12 +83,13 @@ const prepared = (text, font, ls) => {
 };
 
 // lines within the limits, or null
-const fits = (L, w, sp) => L.every(l => l.endOffset === undefined && l.residual > -0.01
-  && l.wordSpacing >= -RULE.shrink * sp - 1e-6 && !(l.isLast && l.naturalWidth > w + l.endHang + 0.5));
-const solve = (pr, sp, w, bo) => {
+const fits = (L, w, sp, cap) => L.every(l => l.endOffset === undefined && l.residual > -0.01
+  && l.wordSpacing >= -RULE.shrink * sp - 1e-6 && (l.isLast || l.wordSpacing <= cap * sp + 1e-6) && !(l.isLast && l.naturalWidth > w + l.endHang + 0.5));
+const solve = (pr, sp, w, bo, cap) => {
+  bo = { ...bo, stretch: Math.min(bo.stretch ?? 0.6, cap) };   // tell the line breaker where the ceiling is, so it looks for breaks under it
   const L = breakLines(pr, w, bo).lines;
-  if (fits(L, w, sp)) return L;
-  try { const L2 = breakLines(pr, w, { ...bo, lineCount: L.length + 1 }).lines; if (fits(L2, w, sp)) return L2; } catch (e) { /* no such setting */ }
+  if (fits(L, w, sp, cap)) return L;
+  try { const L2 = breakLines(pr, w, { ...bo, lineCount: L.length + 1 }).lines; if (fits(L2, w, sp, cap)) return L2; } catch (e) { /* no such setting */ }
   return null;
 };
 const worstGap = (L, sp) => L.reduce((m, l) => l.isLast ? m : Math.max(m, l.wordSpacing / sp), 0);
@@ -123,7 +130,7 @@ const own = p => {
 const specOf = p => {
   const cs = getComputedStyle(p), base = baseLs(cs);
   const [{ pr, sp }, key] = prepared(textOf(p), fontOf(cs), base);
-  return { p, pr, sp, base, key };
+  return { p, pr, sp, base, key, cap: ceilFor(parseFloat(cs.fontSize)) };
 };
 
 const setOne = p => {
@@ -132,10 +139,10 @@ const setOne = p => {
   if (!isOn(w)) { if (state.mode === 'off' || w > 0) restore(p); return; }   // w = 0: not laid out, leave as is
   const g = specOf(p), k = `${g.key}|${state.hang ? 1 : 0}`, cur = SET.get(p);
   if (cur && cur.key === k && cur.w === w) return;
-  const lines = solve(g.pr, g.sp, w, options());
+  const lines = solve(g.pr, g.sp, w, options(), g.cap);
   if (!lines) { restore(p); return; }
   render(p, g.pr, lines, g.base);
-  SET.set(p, { key: k, w, col: w, lines, sp: g.sp, fixed: false });
+  SET.set(p, { key: k, w, col: w, lines, sp: g.sp, cap: g.cap, fixed: false });
 };
 
 // a block that may pull its right edge in: all its paragraphs share the widest width with no loose line
@@ -150,13 +157,16 @@ const setBlock = (host, ps, pull) => {
   ps.forEach((p, i) => { p.style.maxWidth = prev[i]; });
   if (!isOn(col)) { if (state.mode === 'off' || col > 0) ps.forEach(restore); return; }
   const specs = ps.map(specOf), bo = options();
-  const k = `${specs.map(g => g.key).join('||')}|${state.hang ? 1 : 0}|${pull}`;
+  const k = `${specs.map(g => g.key).join('||')}|${state.hang ? 1 : 0}|${pull}|${EXTEND}`;
   if (ps.every(p => { const c = SET.get(p); return c && c.key === k && c.col === col; })) return;
   let best = null;
-  for (let d = 0; d <= pull; d++) {
+  // within data-pull: the widest width with no loose line, else the least loose; past it (EXTEND), only as far as the ceiling needs
+  const reach = Math.max(pull, Math.floor(col * EXTEND));
+  for (let d = 0; d <= reach; d++) {
+    if (d > pull && best) break;
     const w = Math.floor(col) - d, sets = [];
     let worst = 0;
-    for (const g of specs) { const L = solve(g.pr, g.sp, w, bo); if (!L) { worst = Infinity; break; } sets.push(L); worst = Math.max(worst, worstGap(L, g.sp)); }
+    for (const g of specs) { const L = solve(g.pr, g.sp, w, bo, g.cap); if (!L) { worst = Infinity; break; } sets.push(L); worst = Math.max(worst, worstGap(L, g.sp)); }
     if (worst === Infinity) continue;
     if (!best || worst < best.worst) best = { w, sets, worst };
     if (worst <= LOOSE) break;
@@ -165,7 +175,7 @@ const setBlock = (host, ps, pull) => {
   specs.forEach((g, i) => {
     render(g.p, g.pr, best.sets[i], g.base);
     g.p.style.maxWidth = best.w + 'px';
-    SET.set(g.p, { key: k, w: best.w, col, lines: best.sets[i], sp: g.sp, fixed: false });
+    SET.set(g.p, { key: k, w: best.w, col, lines: best.sets[i], sp: g.sp, cap: g.cap, fixed: false });
   });
 };
 
@@ -200,7 +210,9 @@ const correct = () => {
       const ws = ln.wordSpacing + delta / gaps;
       const floor = -RULE.shrink * j.st.sp;   // gaps never go under 80%, the correction included
       if (ws < floor && (floor - ws) * gaps > 1) { restore(j.p); break; }   // reaching the edge would squeeze past the limit
-      s.style.wordSpacing = Math.max(ws, floor).toFixed(3) + 'px';   // within 1px of the edge: stop at the limit, a hair short
+      const ceil = j.st.cap * j.st.sp;   // nor over the ceiling
+      if (ws > ceil && (ws - ceil) * gaps > 1) { restore(j.p); break; }
+      s.style.wordSpacing = Math.min(Math.max(ws, floor), ceil).toFixed(3) + 'px';   // within 1px of the edge: stop at the limit, a hair short
     }
     if (SET.has(j.p)) j.st.fixed = true;
   }
