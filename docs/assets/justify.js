@@ -9,7 +9,8 @@
 // are set upfront, so the switch's crossfade measures final heights. A resize re-sets the column; a font that finishes loading late re-sets all.
 //
 // Limits (Ling, Dec 14: a squeezed line reads as crowded): word gaps never go under 80% of a normal space, letters
-// move at most 0.3px either way, and no line, the last one included, runs past the column. If the best breaks break a
+// move at most 0.3px either way, and no line, the last one included, runs past the column. The final sub-pixel correction
+// keeps to the same 80% floor: a line within 1px of the edge stops at the limit, a line further off goes back to ragged. If the best breaks break a
 // limit, the paragraph is tried with one more line; if that fails too, it stays ragged. Gaps may open past 150% (loose)
 // when nothing better exists. A block marked data-pull="N" (the homepage intro and summaries) may pull its right edge
 // in by up to N px, to the widest width where none of its paragraphs has a loose line; all its paragraphs share it.
@@ -197,8 +198,9 @@ const correct = () => {
       const gaps = (s.textContent.match(/ /g) || []).length;
       if (!gaps || Math.abs(delta) <= 0.2) continue;
       const ws = ln.wordSpacing + delta / gaps;
-      if (ws < -(RULE.shrink + 0.05) * j.st.sp) { restore(j.p); break; }   // the nudge would squeeze past the limit
-      s.style.wordSpacing = ws.toFixed(3) + 'px';
+      const floor = -RULE.shrink * j.st.sp;   // gaps never go under 80%, the correction included
+      if (ws < floor && (floor - ws) * gaps > 1) { restore(j.p); break; }   // reaching the edge would squeeze past the limit
+      s.style.wordSpacing = Math.max(ws, floor).toFixed(3) + 'px';   // within 1px of the edge: stop at the limit, a hair short
     }
     if (SET.has(j.p)) j.st.fixed = true;
   }

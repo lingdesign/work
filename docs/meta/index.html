@@ -332,6 +332,11 @@ html .rv.rv-in .pre-facts::before{transform:none;transition:transform 1.1s cubic
   .p-facts .dl{grid-column:5 / -1}
   .p-facts .cta{grid-column:1 / -1}
 }
+@media (min-width:640px) and (max-width:1023px){   /* small tablets and tablets: give justified text enough line length to set evenly */
+  .pre{grid-column:1 / -1}                                   /* the intro takes the full width */
+  .p-facts > p{grid-column:1 / span 6}                       /* the summary takes 6 of 8 columns */
+  .p-facts .dl{grid-column:1 / -1}                           /* the facts move below it */
+}
 @media (min-width:1024px){
   .project{padding-block:var(--s-8) var(--section);row-gap:var(--s-6);
     grid-template-areas:
